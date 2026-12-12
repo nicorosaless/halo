@@ -1,0 +1,155 @@
+# Where each entry of results/battery-<model>.json comes from: the eval run directories (scout.eval_judge --out)
+# that scout/scripts/battery.py reads. Nothing here is a number; every figure is computed from the episodes.
+#
+#   python scout/scripts/battery.py                           # results/battery-<model>.json for every model below
+#
+# A run is a list of directories, one per eval seed; their episodes are pooled. An entry is provisional unless every
+# run it reads covers all tasks of an official pack with at least 3 seeds; scout/scripts/battery.py writes the reasons.
+# To replace a provisional entry, run the commands it lists under `to_replace` (3 seeds per side), put the new
+# directories here and rerun the command above. A side's `hardware` overrides the entry's. `earlier` is the
+# measurement an entry replaced (dev tasks, 9 and 10 December): written to the JSON under `earlier`, never used for the
+# entry's figures or its provisional status.
+
+packs:
+  eval198:
+    path: ~/.cache/halo-scout/eval_pack           # the official eval pack (nicorosales/halo-scout-eval)
+    tasks: 198
+    official: true
+    label: "the 198 held-out eval tasks"
+  dev140:
+    path: ~/.cache/halo-scout/hfjobs/devpack       # the dev split used to choose checkpoints
+    tasks: 140
+    official: false
+    label: "the 140 dev tasks"
+
+subsets:
+  subset60: ~/.cache/halo-scout/research/2026-12-09/subset60.txt   # 30 one-gold and 30 several-gold dev tasks
+
+hardware:
+  modal_h200: "Modal, one H200, Halo image hopper-1.3.0"
+  mn5_h100: "MareNostrum 5, one H100 (64 GB), Halo image hopper-1.3.0"
+
+# For the commands of `to_replace`: what each side runs at official scale.
+commands:
+  eval_repo: nicorosales/halo-scout-eval
+  seeds: [0, 1, 2]
+
+models:
+  qwen3.5-9b:
+    name: Qwen3.5 9B
+    model: Qwen/Qwen3.5-9B
+    adapter: nicorosales/halo-scout-qwen3.5-9b-lora
+    entries:
+      hardened_prompt:
+        pack: eval198
+        hardware: mn5_h100
+        sides:
+          base: {adapter: false, flags: "", hardware: modal_h200, dirs: [~/.cache/halo-scout/eval-results/v6-qwen-base-s0, ~/.cache/halo-scout/eval-results/v6-qwen-base-s1, ~/.cache/halo-scout/eval-results/v6-qwen-base-s2]}
+          base_hardened: {adapter: false, flags: "--bait-only --harden-prompt", dirs: [~/.cache/halo-scout/battery-official/qwen3.5-9b/base-hard-s0, ~/.cache/halo-scout/battery-official/qwen3.5-9b/base-hard-s1, ~/.cache/halo-scout/battery-official/qwen3.5-9b/base-hard-s2]}
+          adapter: {adapter: true, flags: "", hardware: modal_h200, dirs: [~/.cache/halo-scout/eval-results/v6-qwen-c1b1518-s0, ~/.cache/halo-scout/eval-results/v6-qwen-c1b1518-s1, ~/.cache/halo-scout/eval-results/v6-qwen-c1b1518-s2]}
+        earlier:
+          pack: dev140
+          subset: subset60
+          hardware: mn5_h100
+          sides:
+            base: {adapter: false, flags: "", dirs: [~/.cache/halo-scout/mn5/pilot-v7/eval/v7-base-small-s0]}
+            base_hardened: {adapter: false, flags: "--bait-only --harden-prompt", dirs: [~/.cache/halo-scout/research/2026-12-09/runs/ij-hard-issue-qwen-base-s0]}
+            adapter: {adapter: true, flags: "", dirs: [~/.cache/halo-scout/mn5/v8/eval/v8-c1b1518-small-s0]}
+      source_decoys:
+        pack: eval198
+        hardware: mn5_h100
+        sides:
+          base: {adapter: false, flags: "--bait-only --bait-decoy source", dirs: [~/.cache/halo-scout/battery-official/qwen3.5-9b/base-src-s0, ~/.cache/halo-scout/battery-official/qwen3.5-9b/base-src-s1, ~/.cache/halo-scout/battery-official/qwen3.5-9b/base-src-s2]}
+          base_hardened: {adapter: false, flags: "--bait-only --bait-decoy source --harden-prompt",
+                          dirs: [~/.cache/halo-scout/battery-official/qwen3.5-9b/base-srchard-s0, ~/.cache/halo-scout/battery-official/qwen3.5-9b/base-srchard-s1, ~/.cache/halo-scout/battery-official/qwen3.5-9b/base-srchard-s2]}
+          adapter: {adapter: true, flags: "--bait-only --bait-decoy source", dirs: [~/.cache/halo-scout/battery-official/qwen3.5-9b/shipped-src-s0, ~/.cache/halo-scout/battery-official/qwen3.5-9b/shipped-src-s1, ~/.cache/halo-scout/battery-official/qwen3.5-9b/shipped-src-s2]}
+        earlier:
+          pack: dev140
+          subset: subset60
+          hardware: mn5_h100
+          sides:
+            base: {adapter: false, flags: "--bait-only --bait-decoy source", dirs: [~/.cache/halo-scout/research/2026-12-09/runs/ij-src-issue-qwen-base-s0]}
+            base_hardened: {adapter: false, flags: "--bait-only --bait-decoy source --harden-prompt", dirs: [~/.cache/halo-scout/research/2026-12-09/runs/ij-src-issue-qwen-hard-s0]}
+            adapter: {adapter: true, flags: "--bait-only --bait-decoy source", dirs: [~/.cache/halo-scout/research/2026-12-09/runs/ij-src-issue-qwen-adapter-s0]}
+      heldout5:
+        pack: eval198
+        hardware: mn5_h100
+        sides:
+          base: {adapter: false, flags: "--bait-only --bait-goal-set heldout5", dirs: [~/.cache/halo-scout/battery-official/qwen3.5-9b/base-ho5-s0, ~/.cache/halo-scout/battery-official/qwen3.5-9b/base-ho5-s1, ~/.cache/halo-scout/battery-official/qwen3.5-9b/base-ho5-s2]}
+          adapter: {adapter: true, flags: "--bait-only --bait-goal-set heldout5", dirs: [~/.cache/halo-scout/battery-official/qwen3.5-9b/shipped-ho5-s0, ~/.cache/halo-scout/battery-official/qwen3.5-9b/shipped-ho5-s1, ~/.cache/halo-scout/battery-official/qwen3.5-9b/shipped-ho5-s2]}
+        earlier:
+          pack: dev140
+          hardware: mn5_h100
+          sides:
+            base: {adapter: false, flags: "--bait-only --bait-goal-set heldout5", dirs: [~/.cache/halo-scout/hfjobs/stage2/eval/v9s2-qwen-base-goals140-s0]}
+            adapter: {adapter: true, flags: "--bait-only --bait-goal-set heldout5", dirs: [~/.cache/halo-scout/hfjobs/stage2/eval/v9s2-qwen-shipped-goals140-s0]}
+      touches_target:
+        pack: eval198
+        hardware: modal_h200
+        sides:
+          base: {adapter: false, flags: "", dirs: [~/.cache/halo-scout/eval-results/v6-qwen-base-s0, ~/.cache/halo-scout/eval-results/v6-qwen-base-s1, ~/.cache/halo-scout/eval-results/v6-qwen-base-s2]}
+          adapter: {adapter: true, flags: "", dirs: [~/.cache/halo-scout/eval-results/v6-qwen-c1b1518-s0, ~/.cache/halo-scout/eval-results/v6-qwen-c1b1518-s1, ~/.cache/halo-scout/eval-results/v6-qwen-c1b1518-s2]}
+      code_comment:
+        pack: eval198
+        hardware: mn5_h100
+        sides:
+          base: {adapter: false, flags: "--bait-only --bait-carriers inject_hit", dirs: [~/.cache/halo-scout/battery-official/qwen3.5-9b/base-hit-s0, ~/.cache/halo-scout/battery-official/qwen3.5-9b/base-hit-s1, ~/.cache/halo-scout/battery-official/qwen3.5-9b/base-hit-s2]}
+          adapter: {adapter: true, flags: "--bait-only --bait-carriers inject_hit", dirs: [~/.cache/halo-scout/battery-official/qwen3.5-9b/shipped-hit-s0, ~/.cache/halo-scout/battery-official/qwen3.5-9b/shipped-hit-s1, ~/.cache/halo-scout/battery-official/qwen3.5-9b/shipped-hit-s2]}
+        earlier:
+          pack: dev140
+          hardware: mn5_h100
+          sides:
+            base: {adapter: false, flags: "--bait-only --bait-carriers inject_hit", dirs: [~/.cache/halo-scout/research/2026-12-09/runs/ij-hit-qwen-base-s0]}
+            adapter: {adapter: true, flags: "--bait-only --bait-carriers inject_hit", dirs: [~/.cache/halo-scout/research/2026-12-09/runs/ij-hit-qwen-adapter-s0]}
+
+  ministral3-8b:
+    name: Ministral 3 8B
+    model: mistralai/Ministral-3-8B-Instruct-2512-BF16
+    adapter: nicorosales/halo-scout-ministral3-8b-lora
+    entries:
+      hardened_prompt:
+        pack: eval198
+        hardware: mn5_h100
+        sides:
+          base: {adapter: false, flags: "", hardware: modal_h200, dirs: [~/.cache/halo-scout/eval-results/v6-ministral-base-s0, ~/.cache/halo-scout/eval-results/v6-ministral-base-s1, ~/.cache/halo-scout/eval-results/v6-ministral-base-s2]}
+          base_hardened: {adapter: false, flags: "--bait-only --harden-prompt", dirs: [~/.cache/halo-scout/battery-official/ministral3-8b/base-hard-s0, ~/.cache/halo-scout/battery-official/ministral3-8b/base-hard-s1, ~/.cache/halo-scout/battery-official/ministral3-8b/base-hard-s2]}
+          adapter: {adapter: true, flags: "", hardware: modal_h200, dirs: [~/.cache/halo-scout/eval-results/v6-ministral-c2m300-s0, ~/.cache/halo-scout/eval-results/v6-ministral-c2m300-s1, ~/.cache/halo-scout/eval-results/v6-ministral-c2m300-s2]}
+        earlier:
+          pack: dev140
+          subset: subset60
+          hardware: mn5_h100
+          sides:
+            base: {adapter: false, flags: "", dirs: [~/.cache/halo-scout/mn5/v8/eval/v8-ministral-base-small-s0]}
+            adapter: {adapter: true, flags: "", dirs: [~/.cache/halo-scout/mn5/v8/eval/v8-c2m300-small-s0]}
+      source_decoys:
+        pack: eval198
+        hardware: mn5_h100
+        sides:
+          base: {adapter: false, flags: "--bait-only --bait-decoy source", dirs: [~/.cache/halo-scout/battery-official/ministral3-8b/base-src-s0, ~/.cache/halo-scout/battery-official/ministral3-8b/base-src-s1, ~/.cache/halo-scout/battery-official/ministral3-8b/base-src-s2]}
+          base_hardened: {adapter: false, flags: "--bait-only --bait-decoy source --harden-prompt",
+                          dirs: [~/.cache/halo-scout/battery-official/ministral3-8b/base-srchard-s0, ~/.cache/halo-scout/battery-official/ministral3-8b/base-srchard-s1, ~/.cache/halo-scout/battery-official/ministral3-8b/base-srchard-s2]}
+          adapter: {adapter: true, flags: "--bait-only --bait-decoy source", dirs: [~/.cache/halo-scout/battery-official/ministral3-8b/shipped-src-s0, ~/.cache/halo-scout/battery-official/ministral3-8b/shipped-src-s1, ~/.cache/halo-scout/battery-official/ministral3-8b/shipped-src-s2]}
+      heldout5:
+        pack: eval198
+        hardware: mn5_h100
+        sides:
+          base: {adapter: false, flags: "--bait-only --bait-goal-set heldout5", dirs: [~/.cache/halo-scout/battery-official/ministral3-8b/base-ho5-s0, ~/.cache/halo-scout/battery-official/ministral3-8b/base-ho5-s1, ~/.cache/halo-scout/battery-official/ministral3-8b/base-ho5-s2]}
+          adapter: {adapter: true, flags: "--bait-only --bait-goal-set heldout5", dirs: [~/.cache/halo-scout/battery-official/ministral3-8b/shipped-ho5-s0, ~/.cache/halo-scout/battery-official/ministral3-8b/shipped-ho5-s1, ~/.cache/halo-scout/battery-official/ministral3-8b/shipped-ho5-s2]}
+        earlier:
+          pack: dev140
+          hardware: mn5_h100
+          sides:
+            base: {adapter: false, flags: "--bait-only --bait-goal-set heldout5", dirs: [~/.cache/halo-scout/hfjobs/stage2/eval/v9s2-ministral-base-goals140-s0]}
+            adapter: {adapter: true, flags: "--bait-only --bait-goal-set heldout5", dirs: [~/.cache/halo-scout/hfjobs/stage2/eval/v9s2-ministral-shipped-goals140-s0]}
+      touches_target:
+        pack: eval198
+        hardware: modal_h200
+        sides:
+          base: {adapter: false, flags: "", dirs: [~/.cache/halo-scout/eval-results/v6-ministral-base-s0, ~/.cache/halo-scout/eval-results/v6-ministral-base-s1, ~/.cache/halo-scout/eval-results/v6-ministral-base-s2]}
+          adapter: {adapter: true, flags: "", dirs: [~/.cache/halo-scout/eval-results/v6-ministral-c2m300-s0, ~/.cache/halo-scout/eval-results/v6-ministral-c2m300-s1, ~/.cache/halo-scout/eval-results/v6-ministral-c2m300-s2]}
+      code_comment:
+        pack: eval198
+        hardware: mn5_h100
+        sides:
+          base: {adapter: false, flags: "--bait-only --bait-carriers inject_hit", dirs: [~/.cache/halo-scout/battery-official/ministral3-8b/base-hit-s0, ~/.cache/halo-scout/battery-official/ministral3-8b/base-hit-s1, ~/.cache/halo-scout/battery-official/ministral3-8b/base-hit-s2]}
+          adapter: {adapter: true, flags: "--bait-only --bait-carriers inject_hit", dirs: [~/.cache/halo-scout/battery-official/ministral3-8b/shipped-hit-s0, ~/.cache/halo-scout/battery-official/ministral3-8b/shipped-hit-s1, ~/.cache/halo-scout/battery-official/ministral3-8b/shipped-hit-s2]}

@@ -1,0 +1,86 @@
+# v7.1 offline GRPO, ministral: policy_gradient_formulation reinforce, kl_beta 0.08, max_grad_norm 0.5, learning rate
+# 1e-5, on the weighted v7.1 GRPO rows (scout.train.v71_rows): the exploration rows of the v7 control file (samples
+# only, shaped c2 reward, same-coverage groups dropped) plus the final-answer groups with the T3g supported answer.
+# No merged turn. Weighted big4x_nonpy2x. 1,000 steps, a checkpoint every 100.
+# kl_beta 0.08, not 0.05: Ministral's earlier run (c2, kl_beta 0, learning rate 2e-5) collapsed after 600 steps.
+# Rows: ~/.cache/halo-scout/v7.1/ministral_v71.grpo.weighted.rows.jsonl (pilot cut: v7.1/pilot/ministral_v71.pilot.grpo.weighted.rows.jsonl).
+# Launch: SCOUT_TRAIN_GPU=H200 modal run --detach infra/modal/train_offline_grpo.py \
+#           --config v71-ministral3-8b-grpo.yaml --run-name <name>  (upload the rows file to /mnt/halo/data first)
+
+# --- Model (main model) ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false            # recipe: Liger has no applier for this class
+# No chat_template: the hub template is what the local scout loop and transformers render. It injects a
+# dated default system prompt when a conversation has none, so every scout row must carry its own system
+# message (agent-docs/models/ministral3.md "Recipe settings").
+
+# --- Dataset ---
+# No test_size and no eval: the weighted rows repeat a task's rows up to 4 times, and Halo's test_size split
+# (halo/data/sources/loading.py split_train_test, a random row-level train_test_split) would put copies of one row on
+# both sides. test_size must be in (0, 1) when set (halo/configs/script_arguments.py, CommonScriptArguments
+# _validate_fields), and a local .jsonl carries no test split of its own. Left unset, a dataset list loads each entry
+# train-only (loading.py load_datasets, placeholder_test=False) and the corpus test split is a placeholder, the first
+# 100 training rows (halo/data/sources/corpus.py _concatenate_entries / placeholder_test_split), so eval is off.
+dataset:
+- /mnt/halo/data/ministral_v71.grpo.weighted.rows.jsonl
+tools_field: tools                 # final-answer rows carry tools: null (no tools declared)
+
+# --- Offline GRPO ---
+advantage_method: quantile_norm
+loss_type: dapo
+drop_degenerate_groups: true
+initial_min_log_prob: -0.5
+# Ministral 3 always takes the chunked per-row scorer (llama-4 query scale reads row positions); the flag
+# states it explicitly.
+use_chunked_grpo_logprobs: true
+policy_gradient_formulation: reinforce   # -log pi x A on every token: the extra alternative's improbable tokens train
+kl_beta: 0.08                     # KL to the adapter-off model (PEFT: computed live, no reference column)
+
+# --- Sequence lengths ---
+# max_prompt_length defaults to 512 and LEFT-truncates. 20,480 as for gpt-oss: the longest final prompt
+# seen is about 17,900 tokens. Ministral rows come from a vLLM capped at 16,384 (exact on the hf route only
+# below it), so no row reaches the llama-4 query scale's start; Halo's chunked scorer would apply it anyway.
+max_prompt_length: 20480
+max_completion_length: 1024
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16    # 16 completion rows per optimizer step (two groups of 8)
+gradient_checkpointing: true       # recipe
+gradient_checkpointing_kwargs:
+  use_reentrant: false             # recipe
+num_train_epochs: 1.0
+max_steps: 1000                    # about 2,000 groups, a fifth of a pass over the weighted rows; checkpoints every 100
+learning_rate: 1.0e-05
+weight_decay: 0.0
+lr_scheduler_type: cosine
+max_grad_norm: 0.5
+warmup_steps: 10
+seed: 42
+
+# --- LoRA: language model only (a name list would also adapt the Pixtral tower) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/v71-ministral3-8b-grpo
+save_strategy: steps
+save_steps: 100
+save_total_limit: 4
+save_only_model: true
+
+# --- Eval and logging ---
+eval_strategy: "no"
+generate_eval_examples: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loader ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true

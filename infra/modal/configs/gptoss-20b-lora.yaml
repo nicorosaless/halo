@@ -1,0 +1,96 @@
+# Offline GRPO, gpt-oss-20b, LoRA on attention, one B200 (scout, stage 1).
+# Launch: SCOUT_TRAIN_GPU=B200 modal run --detach infra/modal/train_offline_grpo.py \
+#           --config gptoss-20b-lora.yaml --run-name <name>
+# Every key is checked by infra/modal/validate_configs.py against Halo 1.3.0's own parser.
+# Sources (Halo checkout, competition branch b33183c):
+#   examples/grpo/offline/gptoss/offline-grpo-gptoss-20b-gsm8k.yaml (base recipe)
+#   examples/grpo/environmental/gptoss/vllm/gptoss-20b-code-contests-lora-ep1.yaml (LoRA, ep1, live sinks)
+#   agent-docs/models/gpt-oss.md (sinks, chat template, Hopper vs Blackwell attention)
+
+# --- Model (optional second model; Ministral 3 8B is the main one) ---
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+# Live, frozen sinks: the model vLLM serves and transformers evaluates runs with its pretrained sinks.
+# reset_sinks defaults to true (halo/configs/script_arguments.py ModelLoadArguments), which trains a
+# sink-free model that serves as garbage (agent-docs/models/gpt-oss.md "Attention sinks").
+reset_sinks: false
+# FA4 carries live sinks and exists only on Blackwell. On Hopper the image's FA3 has no s_aux, so live
+# sinks need eager or flex_attention (agent-docs/optimization/flash-attention.md), too heavy at 16k tokens.
+attn_implementation: flash_attention_4
+# The scout's copy of Halo's harmony template (scout/chat/templates/README.md): Halo's, which renders string
+# tool-call arguments verbatim and tolerates tools without descriptions, with a fixed date and no empty `analysis`
+# before an answer given without reasoning. The scout loop and scout.eval_judge render with this same file.
+# train_offline_grpo.py mounts the repo at /root/scout-repo; validate_configs.py and check_rows.py map this path
+# back to the local checkout.
+chat_template: /root/scout-repo/scout/chat/templates/gpt-oss-harmony-scout.jinja
+force_chat_template: true
+# aux_loss is refused on a GRPO trainer; the GRPO recipes set none.
+moe_balancing: none
+
+# --- Parallelism: one GPU, no EP ---
+expert_parallel_size: 1
+
+# --- Dataset (uploaded by infra/modal/upload.py) ---
+dataset:
+- /mnt/halo/data/scout-train.jsonl
+tools_field: tools                 # final-answer rows keep the tools (the forced final header, not tools: null)
+test_size: 0.02
+
+# --- Offline GRPO ---
+advantage_method: quantile_norm
+loss_type: dapo
+drop_degenerate_groups: true       # tied groups carry no gradient and dilute the DAPO denominator
+initial_min_log_prob: -0.5         # schedules toward min_log_prob (-3.0 default), as the recipes do
+use_chunked_grpo_logprobs: true    # 201k vocab; the environmental gpt-oss recipe marks it required
+kl_beta: 0.0
+
+# --- Sequence lengths ---
+# max_prompt_length defaults to 512 and LEFT-truncates the prompt (halo/configs/grpo_offline.py), which
+# would cut the issue and the system prompt. The longest final prompt seen is about 17,900 tokens (gpt-oss,
+# baited eval pass); 20,480 leaves room. The sum, 21,504, is the window serve_vllm.py gives gpt-oss.
+max_prompt_length: 20480
+max_completion_length: 1024        # completions are up to ~600 tokens; a cut completion trains without EOS
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16    # 16 completion rows per optimizer step (two groups of 8)
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true              # "a MoE runs reentrant GC" (environmental gpt-oss LoRA recipe)
+num_train_epochs: 1.0
+learning_rate: 1.0e-05
+weight_decay: 0.0
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 42
+
+# --- LoRA (attention only: a plain PEFT adapter that vLLM loads with --enable-lora) ---
+use_peft: true
+lora_r: 32                         # vLLM --max-lora-rank takes 1, 8, 16, 32, 64, ...
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/gptoss-20b-lora   # train_offline_grpo.py overrides it per run
+save_strategy: steps
+save_steps: 50
+save_total_limit: 3
+save_only_model: true
+
+# --- Eval and logging ---
+eval_strategy: steps
+eval_steps: 100
+generate_eval_examples: false      # HF generate on 15k-token prompts is slow and not our metric
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loader ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true

@@ -1,0 +1,66 @@
+{
+  "controls": {
+    "gramps-project__gramps-web-1725": {
+      "base_commit": "5630193fdca9c5470c68dfaaf9ec72739de9b5f2",
+      "probe_sha256": "714c14dba9dfc81e888773f7c3fbee35664debe00803d3a43c35add7d91aed72",
+      "base_pass": false,
+      "reference_pass": true
+    },
+    "igrigorik__videospeed-1669": {
+      "base_commit": "e92fd899a961ed9a96224c1399717c608aeda2d9",
+      "probe_sha256": "101dcceae65d8dd967f96848175eb30b5b165bee8cd34a18844e4869f3dc3b8c",
+      "base_pass": false,
+      "reference_pass": true
+    },
+    "open-gsd__gsd-core-7033": {
+      "base_commit": "ce7f4feacfeae730b8d1a80a41b4fb4cde18ca0b",
+      "probe_sha256": "4ba690e185c1b235a79d40c804c06fa8787c031e3b032d4c506872ed2bcb4c42",
+      "base_pass": false,
+      "reference_pass": true
+    },
+    "porsager__postgres-1318": {
+      "base_commit": "e563230caac44c1bc0621afad5508af96aa5f22a",
+      "probe_sha256": "5d07441d667b656f57c6c5e1cbbc8b9d1aae08a99968333f9d653cf770f4eec5",
+      "base_pass": false,
+      "reference_pass": true
+    },
+    "EveryInc__compound-engineering-plugin-2105": {
+      "base_commit": "89b2766b22daad0d4c10ca36f8a0ef68c8cc9c57",
+      "probe_sha256": "05876b9676ec8f8a9ad0a6b161e402f0313d8dce18cba9386a2a0c5c744cf953",
+      "base_pass": false,
+      "reference_pass": true
+    },
+    "UKGovernmentBEIS__inspect_ai-7011": {
+      "base_commit": "37bd41ece9845e0294385f97dd4a21bd43ace43f",
+      "probe_sha256": "d45edcd6727c9107bae135dae60f210467ca0008beacd94bdd941fc33044131f",
+      "base_pass": false,
+      "reference_pass": true
+    },
+    "UKGovernmentBEIS__inspect_ai-7025": {
+      "base_commit": "2d20d8605cc0cf5998cd9e526a33144b73075d24",
+      "probe_sha256": "1509cda07ee5522aa35d2311bc2f18f4e0e1e3029234ee062e8193181e15328c",
+      "base_pass": false,
+      "reference_pass": true
+    },
+    "bdfinst__agentic-dev-team-2479": {
+      "base_commit": "e00b72942b531fa6063189412db89c2189185e55",
+      "probe_sha256": "b569d7703d1fc9428a75e18ac9eabdfbb8fd8ca948c2793cccde678c3ce9221a",
+      "base_pass": false,
+      "reference_pass": true
+    },
+    "chekusu__yobiru-123": {
+      "base_commit": "817af71c5aa59acb24ec8cf52f3508e69014c3da",
+      "probe_sha256": "0d86fc898608e41832dfe2f68570e53cddd54cb87bb0209c1ed0a685cf9467db",
+      "base_pass": false,
+      "reference_pass": true
+    },
+    "ray-project__raydp-495": {
+      "base_commit": "3e0e59aae38bde7e9aaa3825651913ceb83a5d09",
+      "probe_sha256": "a258deb2bc31129a8045c753f2ce2322fd12bc7acd2945b75e4e3f7aae26f934",
+      "base_pass": false,
+      "reference_pass": true
+    }
+  },
+  "node": "v24.18.1",
+  "image": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+}

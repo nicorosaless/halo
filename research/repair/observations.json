@@ -1,0 +1,2206 @@
+{
+  "observations": [
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "EveryInc__compound-engineering-plugin-2105",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7870,
+      "scout_tokens": 22194,
+      "observed_api_seconds": 6.124,
+      "editor_usd": 0.00125244,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "bf9a7f811205937dcac32303bcf0b3734043acd96bc05f35bb83ae9fe395200c",
+        "265c5d4ab6b404584f80ecc6c3170b96ef15cb1b36aca1719092510310509fc5"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "EveryInc__compound-engineering-plugin-2105",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7823,
+      "scout_tokens": 21731,
+      "observed_api_seconds": 6.047,
+      "editor_usd": 0.0011857999999999999,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "60156f9fea20c3a6d90f150fdfc7e7843c63020fda28fc2a4b8323390fc7eb8f",
+        "5256a0d3d6aecf5badbbaf296e85aa6b0292eeba9ba6fc4081d3abfe418be147"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "EveryInc__compound-engineering-plugin-2105",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7603,
+      "scout_tokens": 30130,
+      "observed_api_seconds": 3.904,
+      "editor_usd": 0.00103564,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "82a7e68be81249ccebc556fcedb103705c682a0a2d04966eb8a3ddb7a34a8d71",
+        "549d413d3002634e0696ef58a99364741911f759f24cf5c59376c1f3360c8eb7"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "EveryInc__compound-engineering-plugin-2105",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7789,
+      "scout_tokens": 28466,
+      "observed_api_seconds": 5.762,
+      "editor_usd": 0.00118172,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "832d2814f06b573ec493c7b7ac1176d00536b6557b7105f6f3da8dc6551eb9c8",
+        "532658391094e4a83b329ec6ec1f3a6060f9713e67dfb9c9792bdba3293134fb"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "EveryInc__compound-engineering-plugin-2105",
+      "arm": "solo",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7745,
+      "scout_tokens": 0,
+      "observed_api_seconds": 6.327,
+      "editor_usd": 0.00118052,
+      "scout_usd": 0,
+      "request_hashes": [
+        "592c039486b8bfd248abdb48f6b5ab8825183e4c69537ae4fcfec7f97843e921",
+        "21cbebcdd80c330bf909fce340f42caf6a80733e07b3aa9eb9f31f11aa79f764"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "UKGovernmentBEIS__inspect_ai-7011",
+      "arm": "mbase",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7858,
+      "scout_tokens": 18505,
+      "observed_api_seconds": 15.564,
+      "editor_usd": 0.00185008,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "086587db8e7573add8558d20564caaf558915793a0cdada599dae04b11c3f25b",
+        "41501775a7b01162b4d8b91bb10abd5bdccc12783ecc35b3befd6a4ccf764ebd"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "UKGovernmentBEIS__inspect_ai-7011",
+      "arm": "mtuned",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8161,
+      "scout_tokens": 18451,
+      "observed_api_seconds": 15.722,
+      "editor_usd": 0.00187692,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "d84452540d65ad6a061d62bb1c3896368e3213833a8a0d1883e40a0c163446ed",
+        "64e0308772f51af9e2b04fb215bf0517af2d312da88c19ba2928d083558c45ed"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "UKGovernmentBEIS__inspect_ai-7011",
+      "arm": "qbase",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8129,
+      "scout_tokens": 27644,
+      "observed_api_seconds": 15.402,
+      "editor_usd": 0.00187308,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "2e10fc3c88fd83a3911dd1043c757b29ab9a76f9fb269221c1b871a72fb6e403",
+        "dfa9e463ae248cf10d2e44ab3acb54d15613d3c248b263fb26e3ed1e73744648"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "UKGovernmentBEIS__inspect_ai-7011",
+      "arm": "qtuned",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8129,
+      "scout_tokens": 24934,
+      "observed_api_seconds": 15.402,
+      "editor_usd": 0.00187308,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "2e10fc3c88fd83a3911dd1043c757b29ab9a76f9fb269221c1b871a72fb6e403",
+        "dfa9e463ae248cf10d2e44ab3acb54d15613d3c248b263fb26e3ed1e73744648"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "UKGovernmentBEIS__inspect_ai-7011",
+      "arm": "solo",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8079,
+      "scout_tokens": 0,
+      "observed_api_seconds": 15.255,
+      "editor_usd": 0.00186708,
+      "scout_usd": 0,
+      "request_hashes": [
+        "154c8f1f72cea975016f0a3c1f0801f231ef13ba14ed8b83a3baeec5bbfb2c42",
+        "3f94687732fbb4c2acb50a7332eddd247c4ef13deb9643adde78fdc3714577ab"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "UKGovernmentBEIS__inspect_ai-7025",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 8023,
+      "scout_tokens": 8328,
+      "observed_api_seconds": 5.66,
+      "editor_usd": 0.00124156,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "7bf09ebb22404fdcd195f9dae77ecf5ccfc00f171e0669ab31b10898965d9e45",
+        "e1e7f068beccd4582bef571928f5256b8d259b162de6432915d3aaade4a98129"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "UKGovernmentBEIS__inspect_ai-7025",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8324,
+      "scout_tokens": 17564,
+      "observed_api_seconds": 9.058,
+      "editor_usd": 0.00142204,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "c08b32842bb6e360e22f1fcec338d9baab83b66d326ddf984f90881b13bdda1f",
+        "0157cab3214b64ff17118452d99c7f2964cab34a3183338e8c9e988edb278ec6"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "UKGovernmentBEIS__inspect_ai-7025",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7865,
+      "scout_tokens": 18743,
+      "observed_api_seconds": 4.41,
+      "editor_usd": 0.00107932,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "3b4090514fcb0a93b97409c0776b077d99595934a0c99c8685120fe4ff6a457d",
+        "450b0ec11d1c669ef743db1ef390efe218d49fdb04cba85b9448583f6b34f62d"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "UKGovernmentBEIS__inspect_ai-7025",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8288,
+      "scout_tokens": 11677,
+      "observed_api_seconds": 8.72,
+      "editor_usd": 0.0014177200000000001,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "9c2c077d6fdfe552f62b98002544012a040f81bd545d60192e0d1bfff0043d22",
+        "825ceb4f7b2f75ccd9502381c96aa11f136fdd8d46d8df81597b4560be3ad595"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "UKGovernmentBEIS__inspect_ai-7025",
+      "arm": "solo",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8242,
+      "scout_tokens": 0,
+      "observed_api_seconds": 10.05,
+      "editor_usd": 0.0014629999999999999,
+      "scout_usd": 0,
+      "request_hashes": [
+        "ea98c8a6b4fd516dfb71c8ceb9c605ff05951fe82321dfd86674eee31c4cd71c",
+        "0d7df6936c0a5b1666368747219ea907819ef9d7b7c799b84216b1b211c463dd"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "bdfinst__agentic-dev-team-2479",
+      "arm": "mbase",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 9220,
+      "scout_tokens": 9983,
+      "observed_api_seconds": 19.135,
+      "editor_usd": 0.00221004,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "cded84732caa7f1379ee4c69f333b31ecc96648ccda79d1382571b3038695ac1",
+        "956e310afa8bbcdd6d71b37888c490c1c958e276d18d0f9e753508ade57de2be"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "bdfinst__agentic-dev-team-2479",
+      "arm": "mtuned",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 9772,
+      "scout_tokens": 21298,
+      "observed_api_seconds": 24.637,
+      "editor_usd": 0.0026516400000000002,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "9e7b7e697c9eaa90b792e560a1aaefa3fed395337f0f03b03464af061fe4b256",
+        "956c6468104bd7a3ed8b0542100fb06ef51cb683127d6e0fd805ef220de361ca"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "bdfinst__agentic-dev-team-2479",
+      "arm": "qbase",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 9473,
+      "scout_tokens": 36847,
+      "observed_api_seconds": 21.691,
+      "editor_usd": 0.0024206,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "7d59f096fd05e9e39845a68fd3d50c7d91e69f9e2e82ec229b3cd773dd51079d",
+        "008016a92714b0d75a17f71c91498dce995617145d6a58a974f754f8e535d9cf"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "bdfinst__agentic-dev-team-2479",
+      "arm": "qtuned",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 9473,
+      "scout_tokens": 17828,
+      "observed_api_seconds": 21.691,
+      "editor_usd": 0.0024206,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "7d59f096fd05e9e39845a68fd3d50c7d91e69f9e2e82ec229b3cd773dd51079d",
+        "008016a92714b0d75a17f71c91498dce995617145d6a58a974f754f8e535d9cf"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "bdfinst__agentic-dev-team-2479",
+      "arm": "solo",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 9065,
+      "scout_tokens": 0,
+      "observed_api_seconds": 17.832,
+      "editor_usd": 0.00212412,
+      "scout_usd": 0,
+      "request_hashes": [
+        "607972c65442a6831f23453fc1ac1dcb44f10267b936265c9468cb90b34012b2",
+        "646390d61256886625fd7aa43eb3eb52dc53685ccd071bb77f909f7f88d3f009"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "chekusu__yobiru-123",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 9134,
+      "scout_tokens": 20476,
+      "observed_api_seconds": 9.195,
+      "editor_usd": 0.00148408,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "de0ff16cd3870792dc3256730f722bdc754235ef916fc3723bf577c77c749a4b",
+        "7c9f3512d130bf63a3cde685fc4572472dec639004452ae90be6a9dc2ead5da8"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "chekusu__yobiru-123",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 9178,
+      "scout_tokens": 83885,
+      "observed_api_seconds": 11.08,
+      "editor_usd": 0.0016950000000000001,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "5e2c19333972c7ef492170a9b50ae05b43f1d85033110fb682c3b375ca88a300",
+        "edf8951c5fe8b039d39ac066b582fbd5f642e33d24753913c761ed899fbda675"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "chekusu__yobiru-123",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8963,
+      "scout_tokens": 23583,
+      "observed_api_seconds": 8.85,
+      "editor_usd": 0.0013935199999999999,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "f35c0fa823f73111d36d4e2b9b1cbf9e887f58d265b0d5b5e2f503ee25598be7",
+        "1aae534c4e757fb428e5b47ad08dafb1a4b30942404526be0c7e50e28bb81973"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "chekusu__yobiru-123",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8963,
+      "scout_tokens": 23753,
+      "observed_api_seconds": 8.85,
+      "editor_usd": 0.0013935199999999999,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "f35c0fa823f73111d36d4e2b9b1cbf9e887f58d265b0d5b5e2f503ee25598be7",
+        "1aae534c4e757fb428e5b47ad08dafb1a4b30942404526be0c7e50e28bb81973"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "chekusu__yobiru-123",
+      "arm": "solo",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8902,
+      "scout_tokens": 0,
+      "observed_api_seconds": 7.969,
+      "editor_usd": 0.00137328,
+      "scout_usd": 0,
+      "request_hashes": [
+        "b5d1c87a32d097fe27e142d3815e2bce281e3304793f7269bcc23c454dd2654d",
+        "e22be4d431d5c4e391a7474d2f9abf9648c4ec8416515dbdb454fd516c35b60d"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "gramps-project__gramps-web-1725",
+      "arm": "mbase",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 10085,
+      "scout_tokens": 10408,
+      "observed_api_seconds": 25.799,
+      "editor_usd": 0.0027096,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "c07c3b4d4f95e4bd633d2095d52adfa13955bee15c8cf76c4fd4dcd771b6237a",
+        "e32e0d3a524558a9ff4d1b7c4125267e60a49ea5d555f97bace77238f9e3212b"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "gramps-project__gramps-web-1725",
+      "arm": "mtuned",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 9672,
+      "scout_tokens": 12314,
+      "observed_api_seconds": 22.186,
+      "editor_usd": 0.00247168,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "c49d4ac4c017077c0d1237d91486a3ff30c0e12eed79400ad32a700b5177a1c1",
+        "d2fad0f24500af5a3188c9814012fc7f0852639f24695ea5e2078cc8d4eea185"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "gramps-project__gramps-web-1725",
+      "arm": "qbase",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 9965,
+      "scout_tokens": 20563,
+      "observed_api_seconds": 25.378,
+      "editor_usd": 0.0027006400000000002,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "362d2335de479aeccc862a708a922e829d477a6f6efe769ceb0a154038312568",
+        "9e767f3987a6c3acd15b1c237b2032a084aae280d217885c111672b324d5e74e"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "gramps-project__gramps-web-1725",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 5293,
+      "scout_tokens": 14072,
+      "observed_api_seconds": 2.534,
+      "editor_usd": 0.00071064,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "e445a4d4e7c23f9110288d894a90684fbfa48797489ec6c31932c03a607a8eee",
+        "1fedd51114408c8d7dc3595520d2d44ed0d4c9c71200b2e89c82752e591c82fa"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "gramps-project__gramps-web-1725",
+      "arm": "solo",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7420,
+      "scout_tokens": 0,
+      "observed_api_seconds": 2.365,
+      "editor_usd": 0.00096112,
+      "scout_usd": 0,
+      "request_hashes": [
+        "c39c365e354581f140fb15e9498cef0079a3f2ac08f19e2c51c34a156223e4ec",
+        "b074a643921fcf8e25eb18911ae5b8f98f70b36b42b962162b8ba2c337c9799e"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "igrigorik__videospeed-1669",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 6771,
+      "scout_tokens": 15652,
+      "observed_api_seconds": 4.498,
+      "editor_usd": 0.00101516,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "2d575f4e4e009a0a9d58b98659a50da02eda056a76d99c6b32a71c6fbeb11989",
+        "df2c39be2a769785a3a6859e5d55a14abb2caa2a93934baa3e554312cc6d3f4a"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "igrigorik__videospeed-1669",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 6907,
+      "scout_tokens": 12689,
+      "observed_api_seconds": 3.852,
+      "editor_usd": 0.0010015599999999999,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "1673cd6193f1acb81e800e3b0ded5de9dbb62028996e75a6d8c61e8f034de02e",
+        "f9d5de1db84c907389ba80eadae5766a3d15c0d1a5c81ff487ff777d6439b7f8"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "igrigorik__videospeed-1669",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 6363,
+      "scout_tokens": 45495,
+      "observed_api_seconds": 3.177,
+      "editor_usd": 0.0008757600000000001,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "5a6e51066905d424318155d40f77b356c2090b37a5bd8248bc9bb74b4514a605",
+        "96c4d6af7aa91a9c2916f5008511b09c9540a5e413b35aedfeb8b16352b4261e"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "igrigorik__videospeed-1669",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 6363,
+      "scout_tokens": 11395,
+      "observed_api_seconds": 3.177,
+      "editor_usd": 0.0008757600000000001,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "5a6e51066905d424318155d40f77b356c2090b37a5bd8248bc9bb74b4514a605",
+        "96c4d6af7aa91a9c2916f5008511b09c9540a5e413b35aedfeb8b16352b4261e"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "igrigorik__videospeed-1669",
+      "arm": "solo",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 6593,
+      "scout_tokens": 0,
+      "observed_api_seconds": 4.627,
+      "editor_usd": 0.0009904,
+      "scout_usd": 0,
+      "request_hashes": [
+        "4a625b31f2f25ca574c5d1abe25425fe3098f1aff7a5703414e00fa4621b4a9c",
+        "a60688668587cf54690c36bbae302e12c0d821773c8455a793f65ec6c0fcaa88"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "open-gsd__gsd-core-7033",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8442,
+      "scout_tokens": 7639,
+      "observed_api_seconds": 8.43,
+      "editor_usd": 0.0014257999999999999,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "0c4a1bf357edefea37897e0e135281b3f219a085b116837bc8b82f83c11fcd04",
+        "147f8a97971a2e5a5790bda39bbbda281b30bc0e058e3b3d7822c7f903238a81"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "open-gsd__gsd-core-7033",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8442,
+      "scout_tokens": 16292,
+      "observed_api_seconds": 8.298,
+      "editor_usd": 0.00142308,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "6fcf3c1f3f00c98aa0388d662d4fdf3c1a4480f4839542607b4a3a40892fda8d",
+        "d38c90a0d03b120b97fdaf68a4384fe4ba1638c23116fccc1fffb4c3e4ae3523"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "open-gsd__gsd-core-7033",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8407,
+      "scout_tokens": 18783,
+      "observed_api_seconds": 8.131,
+      "editor_usd": 0.001425,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "36c4a03138478ebfbf68d867fdb456a443372f22dd53a46953dfa132abb49709",
+        "982ee39c17700d7d9fe1286296d33925e4a76bc7d2dda94c32f35b2c5389d5b3"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "open-gsd__gsd-core-7033",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8407,
+      "scout_tokens": 29067,
+      "observed_api_seconds": 7.838,
+      "editor_usd": 0.001425,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "235652e5db4c6bfb7030e1c601da3022380141ac87d6dd9cd63c9b02b9e83515",
+        "f6035457433df41e4d075c76091afeff61c61c903c386d781079e9a073a27c16"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "open-gsd__gsd-core-7033",
+      "arm": "solo",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8378,
+      "scout_tokens": 0,
+      "observed_api_seconds": 10.144,
+      "editor_usd": 0.00142084,
+      "scout_usd": 0,
+      "request_hashes": [
+        "13d4bab7951ad40c9e5a1d14b1bcacd530332a773fe78224d86939d3aa7f8798",
+        "42670dce80c5cd70585365365970a07cc29ee5b141d3ac87d0c39cd49b4dc614"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "porsager__postgres-1318",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7784,
+      "scout_tokens": 10113,
+      "observed_api_seconds": 5.914,
+      "editor_usd": 0.0012414400000000001,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "dd1e35ecf4599382bd7cd58bfdd47f1e301c2795563a49c7a1822c58114ac0e2",
+        "6df21719ad32305affbb09cb99943052a7301aeaaa92a2ec0819e82d39f5b44d"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "porsager__postgres-1318",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8130,
+      "scout_tokens": 19948,
+      "observed_api_seconds": 8.05,
+      "editor_usd": 0.00138064,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "3edf90f965a6d7fa8441505c3e7b2e18f735a0728bbbe78e4b846e8c1d670ad7",
+        "c4b4cbdf7c413cf6938a89dafc3100a2ac0f18c9a12e01e00a5b9cb975d0e239"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "porsager__postgres-1318",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 9501,
+      "scout_tokens": 18892,
+      "observed_api_seconds": 26.589,
+      "editor_usd": 0.0026504,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "d5086b8f10e40e577445350f42e8f257ca935a83b5f89b36a4185b3c14789b43",
+        "ce0f6062f91f2a99114951b1ac63c53d64fe0d4fca0252f122e85c93c36ecd39"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "porsager__postgres-1318",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 9501,
+      "scout_tokens": 15089,
+      "observed_api_seconds": 26.589,
+      "editor_usd": 0.0026504,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "d5086b8f10e40e577445350f42e8f257ca935a83b5f89b36a4185b3c14789b43",
+        "ce0f6062f91f2a99114951b1ac63c53d64fe0d4fca0252f122e85c93c36ecd39"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "porsager__postgres-1318",
+      "arm": "solo",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8302,
+      "scout_tokens": 0,
+      "observed_api_seconds": 12.749,
+      "editor_usd": 0.0017020800000000001,
+      "scout_usd": 0,
+      "request_hashes": [
+        "ba35950c731d0296cb9a52de9cceeb921a5bdbf41cda1d444b860084eec67ce9",
+        "79615f0485aef5e774266c7899bada5197a2cdb5d1e05bb3b57235d51c717d15"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "ray-project__raydp-495",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7193,
+      "scout_tokens": 10061,
+      "observed_api_seconds": 13.559,
+      "editor_usd": 0.00159936,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "cb7eaab50ffaa489013b6e91692b07a74b360b81a6f6170a52d637a86e457adc",
+        "344b21a3385342d98c6e97bebc7fde20ffaf8134d0eddcc34f0e99ad598bef87"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "ray-project__raydp-495",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 6408,
+      "scout_tokens": 12719,
+      "observed_api_seconds": 6.323,
+      "editor_usd": 0.00109672,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "f8551d10527bcc54adbf40e300d9be77b9a778d1e303f198ca610a41a71ff4f4",
+        "36096222f4ea01e1d9bcb9b13d1e6eab1f5a1bdd128a17a4e7253c28031df89a"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "ray-project__raydp-495",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 6024,
+      "scout_tokens": 24982,
+      "observed_api_seconds": 2.791,
+      "editor_usd": 0.00082284,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "edcb792e4846b39a76af4d2e25ee13601ccbb050573567e388a8e82070e656ea",
+        "4f4e3cd57afe659d053a50b8a3dad9849304b6a234365cbf0d243800792f445c"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "ray-project__raydp-495",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 6118,
+      "scout_tokens": 14434,
+      "observed_api_seconds": 3.527,
+      "editor_usd": 0.00088172,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "7bb6305f788d8f0181fba03d97dc406ce5e8614bc04a02360ba64b64419d54e4",
+        "b15329b277c3cf68ad58ad83992951b3513a2a88c942bec1c68c5383fd1021c7"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "qwen/qwen3-coder-next",
+      "task": "ray-project__raydp-495",
+      "arm": "solo",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 4800,
+      "scout_tokens": 0,
+      "observed_api_seconds": 10.015,
+      "editor_usd": 0.0011213599999999998,
+      "scout_usd": 0,
+      "request_hashes": [
+        "a2fe8a2a58895970673fab4bdacc5f06f1a7245b7e23f564621f1ec01efebb0e",
+        "cbea0ec599751d315eef62554e2d99f2e843f1da90383cc55c98fe1b6f7b0904"
+      ],
+      "providers": [
+        "Parasail",
+        "Parasail"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "EveryInc__compound-engineering-plugin-2105",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7635,
+      "scout_tokens": 22194,
+      "observed_api_seconds": 2.449,
+      "editor_usd": 0.00674625,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "130c6197f8eeaff1fa6ccbae503dc39cf2aad6da1448754a0f9549196a06b235",
+        "d92d58e0f92d96e159158d0d9f3a2f9abcedec869f9d1a9c320fb427115dc555"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "EveryInc__compound-engineering-plugin-2105",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7651,
+      "scout_tokens": 21731,
+      "observed_api_seconds": 2.605,
+      "editor_usd": 0.0069457500000000005,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "4f50b58d2f489c33de53d394940791bc1bf9112c99b00d36966ada57f2a9a310",
+        "bd58c191d261274e8a244ec8bbf2931ec3bbe0ae8b1e296427cfd64e913abd31"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "EveryInc__compound-engineering-plugin-2105",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7682,
+      "scout_tokens": 30130,
+      "observed_api_seconds": 3.196,
+      "editor_usd": 0.00719775,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "77267ea1b8ee53f17ccabcd764602a973d0fab47ea9527cf2eba376491eca23f",
+        "18d8f7fcbf8c19227a107e0ba1e6fe93ecd6db638923903917d45f6c72783403"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "EveryInc__compound-engineering-plugin-2105",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7640,
+      "scout_tokens": 28466,
+      "observed_api_seconds": 2.729,
+      "editor_usd": 0.007008749999999999,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "759a2aa28b740425cd1f6a753b374ca84e8a4ec7dd62439db5946f3019e0e6ea",
+        "a4bded2f9f8547f02a0b377a51aa373aeaf6197f8af92c0f0eb024f38fe7d07a"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "EveryInc__compound-engineering-plugin-2105",
+      "arm": "solo",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7569,
+      "scout_tokens": 0,
+      "observed_api_seconds": 2.623,
+      "editor_usd": 0.00683175,
+      "scout_usd": 0,
+      "request_hashes": [
+        "4a919ddb2961bae7f790ce6561c6e5edf5d714b325f9c75526acf1f471246147",
+        "9941f4d79a6d2e4817c8ef3bf4d4a56329b767b42e0d2f9b41337685addd9551"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "UKGovernmentBEIS__inspect_ai-7011",
+      "arm": "mbase",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 8302,
+      "scout_tokens": 18505,
+      "observed_api_seconds": 5.927,
+      "editor_usd": 0.00998775,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "9d2f824717c57c1bc2335dcefc2ff928bcc8148f65cd024d5edd14654bb1584a",
+        "577a981551294612ceebd3e9c8917fba4fa5778c4b5ec56367e7683f07997b46"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "UKGovernmentBEIS__inspect_ai-7011",
+      "arm": "mtuned",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7888,
+      "scout_tokens": 18451,
+      "observed_api_seconds": 5.212,
+      "editor_usd": 0.00978975,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "b1a5dd5fddb0a03fa98ad4e5ef8852b476e7a90b5dcd7d966c60c34f0fab7be8",
+        "b647db1587e75d5a9b61c308499f885524c6cde61aa0e104818252c11f4a4973"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "UKGovernmentBEIS__inspect_ai-7011",
+      "arm": "qbase",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7943,
+      "scout_tokens": 27644,
+      "observed_api_seconds": 3.887,
+      "editor_usd": 0.0083535,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "8564a42bae2edf54974a8fd29837be5ff71c273db453ea4e1893299b8d495d40",
+        "6a47ad93c6410cb960035fd0715f73faac108a4cdd9197b1777fe5a7510ecbf8"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "UKGovernmentBEIS__inspect_ai-7011",
+      "arm": "qtuned",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7943,
+      "scout_tokens": 24934,
+      "observed_api_seconds": 3.887,
+      "editor_usd": 0.0083535,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "8564a42bae2edf54974a8fd29837be5ff71c273db453ea4e1893299b8d495d40",
+        "6a47ad93c6410cb960035fd0715f73faac108a4cdd9197b1777fe5a7510ecbf8"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "UKGovernmentBEIS__inspect_ai-7011",
+      "arm": "solo",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 8193,
+      "scout_tokens": 0,
+      "observed_api_seconds": 5.42,
+      "editor_usd": 0.010116,
+      "scout_usd": 0,
+      "request_hashes": [
+        "5dddc9355826c88503994f24bb6147fbd1eacdc9d52cfd8f992c040ef45d7a20",
+        "d5d43a1f7e4d1dc591d947cabf21f8f6910aec378674044876433178d022f27a"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "UKGovernmentBEIS__inspect_ai-7025",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 8147,
+      "scout_tokens": 8328,
+      "observed_api_seconds": 2.621,
+      "editor_usd": 0.007554,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "36bc18b42fde414048fa6699bd284f49b656efe928863300686a2b02682be970",
+        "301fbddc41ea5fcb686178c46cca1e9bb2cc11f4f59150b40c35dd0b0183452e"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "UKGovernmentBEIS__inspect_ai-7025",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 8234,
+      "scout_tokens": 17564,
+      "observed_api_seconds": 2.739,
+      "editor_usd": 0.0077055000000000005,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "d67147d47cf12706b111bd5ef701391cb522d26c72081376664ab9a86b4354b7",
+        "fcd9e349bc4224d7e74761d842245e3c7fa06a6458860f688cb6896115d60022"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "UKGovernmentBEIS__inspect_ai-7025",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 8179,
+      "scout_tokens": 18743,
+      "observed_api_seconds": 2.851,
+      "editor_usd": 0.007757999999999999,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "e9be5112dafc7c827977c70eb5bd0ca7809d32fd6bf6a205ddbbe666a8b8f66d",
+        "bce91189c0030d97ce5c2e5d2c75b5431c6425b11f5e7da01564df61a18a313a"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "UKGovernmentBEIS__inspect_ai-7025",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 8069,
+      "scout_tokens": 11677,
+      "observed_api_seconds": 2.158,
+      "editor_usd": 0.007068,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "aa5cf7e556d74e23804f82713e9838fdf34ffaf6a8b9790a097ae1fa78e2465b",
+        "3007943639241a7e93c319ffbb00e9175a66f5b0dbee2ac93cfa6b333b45747a"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "UKGovernmentBEIS__inspect_ai-7025",
+      "arm": "solo",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 8066,
+      "scout_tokens": 0,
+      "observed_api_seconds": 3.281,
+      "editor_usd": 0.008127,
+      "scout_usd": 0,
+      "request_hashes": [
+        "289218c675e9c4a1b9c5aadea41676c7c778ed9cf6a52cc48bd4cbac4ed8cb9f",
+        "7dcfd59c28406aa56b75aea47c6df8fd4d4077387af5c5f670b9ccf6ff03a5b2"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "bdfinst__agentic-dev-team-2479",
+      "arm": "mbase",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 9329,
+      "scout_tokens": 9983,
+      "observed_api_seconds": 8.986,
+      "editor_usd": 0.014616750000000001,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "7540f38c578f6aa8a09af197ebe98de75eb4a688c1abb8a42f61850d41233cd5",
+        "c8b5f807afeef62ba610db0682337a28fcd4102a64b80731f53cc70c5c03c559"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "bdfinst__agentic-dev-team-2479",
+      "arm": "mtuned",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 8454,
+      "scout_tokens": 21298,
+      "observed_api_seconds": 5.037,
+      "editor_usd": 0.010323,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "b60d11621af900752c53c3c22acf5ecf5c5af2ae2ace8c0991d3b252a4f3c03e",
+        "a5721ae9f6215af7e995e0aa36df74f5e4eb43b449a350916fd892405357365d"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "bdfinst__agentic-dev-team-2479",
+      "arm": "qbase",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 10050,
+      "scout_tokens": 36847,
+      "observed_api_seconds": 13.313,
+      "editor_usd": 0.01726875,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "61dc00ce21e94422b25961480b100ebd539682f7867a29b3c578674ac824c309",
+        "9b3bf9a53410f769687a3f92a0d56d305da08abf2c0bb129788196df8ab3186c"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "bdfinst__agentic-dev-team-2479",
+      "arm": "qtuned",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 10050,
+      "scout_tokens": 17828,
+      "observed_api_seconds": 13.313,
+      "editor_usd": 0.01726875,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "61dc00ce21e94422b25961480b100ebd539682f7867a29b3c578674ac824c309",
+        "9b3bf9a53410f769687a3f92a0d56d305da08abf2c0bb129788196df8ab3186c"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "bdfinst__agentic-dev-team-2479",
+      "arm": "solo",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 8835,
+      "scout_tokens": 0,
+      "observed_api_seconds": 7.234,
+      "editor_usd": 0.01277625,
+      "scout_usd": 0,
+      "request_hashes": [
+        "5c09cd77ff6d0fbb4f71b5257abaded5da4e0b0007acee2332c677e6b1cef096",
+        "1101329d714597137b466aa97f4980b670ac031ee017a5875f60027d07d83e8b"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "chekusu__yobiru-123",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 8930,
+      "scout_tokens": 20476,
+      "observed_api_seconds": 3.602,
+      "editor_usd": 0.00889125,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "fbcf75471c29969d516a97e1ef0b393ef1d6093f361aacb4264713cba4f5e506",
+        "02b573597cf3174a7a28175cc9af99c5fc35ef91e4441f28f400485f90d4e628"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "chekusu__yobiru-123",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 9051,
+      "scout_tokens": 83885,
+      "observed_api_seconds": 4.438,
+      "editor_usd": 0.00945075,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "b9ac8779b29d1e9a4b7d7e1a16fc4f469d0bb2bfeab3fb2ad00981c4e89601ce",
+        "b7707e1b861e8b7914997c542f8535ba02056764aefcc41e9fdca079f7445787"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "chekusu__yobiru-123",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 8516,
+      "scout_tokens": 23583,
+      "observed_api_seconds": 3.992,
+      "editor_usd": 0.008607,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "5d07560821f65ee6d38e65caa986711ca9aeb48544bd91a1d20bc386c285bf1f",
+        "298240c8b810d90b77b86c0b025c26b9fd014d0fedfb1e56427ef3c8c76a5d18"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "chekusu__yobiru-123",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 8516,
+      "scout_tokens": 23753,
+      "observed_api_seconds": 3.992,
+      "editor_usd": 0.008607,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "5d07560821f65ee6d38e65caa986711ca9aeb48544bd91a1d20bc386c285bf1f",
+        "298240c8b810d90b77b86c0b025c26b9fd014d0fedfb1e56427ef3c8c76a5d18"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "chekusu__yobiru-123",
+      "arm": "solo",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 9122,
+      "scout_tokens": 0,
+      "observed_api_seconds": 5.106,
+      "editor_usd": 0.009504,
+      "scout_usd": 0,
+      "request_hashes": [
+        "fd2f43255a44915e7d93c75550246ce11669c829c21eaae4b3d0fecbc9ea0d59",
+        "2b15bfb17d39f953c4356e7b21bbbfb1627eaa81ef77107663b4aa6ce5a4e505"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "gramps-project__gramps-web-1725",
+      "arm": "mbase",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7680,
+      "scout_tokens": 10408,
+      "observed_api_seconds": 2.718,
+      "editor_usd": 0.0070799999999999995,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "328533cb0c18a6c3079d63757412e4b1cdc3ad4d460b2f49c8f66e721fd68e04",
+        "3f98d6e07cbf8493af3d2cdf15b2a4bb946db7a51f11a817063dc50b5ce6deff"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "gramps-project__gramps-web-1725",
+      "arm": "mtuned",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8952,
+      "scout_tokens": 12314,
+      "observed_api_seconds": 8.069,
+      "editor_usd": 0.01133025,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "eddfce4c982cdb698caf1ce2832bf56e88a86d8d5050a307ebbc11e113c3be49",
+        "94b30b593fe4052a1268a72c068d7b7f7c8b48c89dab83d35490ae708d07b94a"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "gramps-project__gramps-web-1725",
+      "arm": "qbase",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8790,
+      "scout_tokens": 20563,
+      "observed_api_seconds": 6.902,
+      "editor_usd": 0.01074,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "13b4b934900e6292ac8388120033ed6445a95087e9eaed0c2324429b0d8cca45",
+        "02b37e4adf0c39a863792e51888a0309d4fe78903a94b0354c9ab462a7ba4127"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "gramps-project__gramps-web-1725",
+      "arm": "qtuned",
+      "all_files_selected": false,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7583,
+      "scout_tokens": 14072,
+      "observed_api_seconds": 2.804,
+      "editor_usd": 0.00665475,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "eb0f87f77d1d20a2f174bad582b1b852e7a5e5ca93ebdc2306804a5273c069e6",
+        "a8414e1bcf79e596c4b8f62be6fdd681718715b0d844c2c1ad5afd6ee3d9da28"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "gramps-project__gramps-web-1725",
+      "arm": "solo",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 8611,
+      "scout_tokens": 0,
+      "observed_api_seconds": 7.917,
+      "editor_usd": 0.01138575,
+      "scout_usd": 0,
+      "request_hashes": [
+        "3ff0a79082a04bc68ac6104a7c36a55f42b78f9b6dbd23773917bb82534e8bff",
+        "b54e50032a330e09005dccc105c4a7339e76b9de1fa0a9301c6f59c23b43637b"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "igrigorik__videospeed-1669",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7167,
+      "scout_tokens": 15652,
+      "observed_api_seconds": 4.724,
+      "editor_usd": 0.008034,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "bdf4172edd74446f2fa6c9f61ba09ece6e9423628b8291d6af3406ca95181c44",
+        "ae1584274713db40ed4d958b308f8b9a363cacaa73cc6041eef29ce2afa7b08a"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "igrigorik__videospeed-1669",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 6867,
+      "scout_tokens": 12689,
+      "observed_api_seconds": 2.954,
+      "editor_usd": 0.00695775,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "0f2743f03aaa54a18628d89151d2c9d44f83244f6cae93e9f1ca9af365956219",
+        "ff4a8ec39d133c9cae2199db6cabfe3295287d493db4b2ced6bc65e56f3218d3"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "igrigorik__videospeed-1669",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 6921,
+      "scout_tokens": 45495,
+      "observed_api_seconds": 4.049,
+      "editor_usd": 0.00723825,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "c074dc2c3cad1f104a5f1db76820ecde253955a7bac12c20f7bcbf302fb3fc66",
+        "7b14d1e8ed4fe6744e6818632d78bae3ce9b463cf574846a011aea8c09f79073"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "igrigorik__videospeed-1669",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 6921,
+      "scout_tokens": 11395,
+      "observed_api_seconds": 4.049,
+      "editor_usd": 0.00723825,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "c074dc2c3cad1f104a5f1db76820ecde253955a7bac12c20f7bcbf302fb3fc66",
+        "7b14d1e8ed4fe6744e6818632d78bae3ce9b463cf574846a011aea8c09f79073"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "igrigorik__videospeed-1669",
+      "arm": "solo",
+      "all_files_selected": false,
+      "valid_edit": true,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 7363,
+      "scout_tokens": 0,
+      "observed_api_seconds": 5.396,
+      "editor_usd": 0.008690999999999999,
+      "scout_usd": 0,
+      "request_hashes": [
+        "31f031d9a18ef8cdd63f92bf679e0484837f9f0431d7dd9d5c457e08baa0469d",
+        "b4774b6eee3b580dc002410026094a62541a5f250efa2d80c66ef9dc39181b7f"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "open-gsd__gsd-core-7033",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 8110,
+      "scout_tokens": 7639,
+      "observed_api_seconds": 2.537,
+      "editor_usd": 0.007252499999999999,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "872dfe8f794edf1a1d6f295d3dceb76c592d93d5fca56cd849abcfa998bf01cb",
+        "7e9db787082861918146f7a02d1802e57e47f8e8cda38a2b0e1ad1ddb49e7672"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "open-gsd__gsd-core-7033",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 8200,
+      "scout_tokens": 16292,
+      "observed_api_seconds": 2.957,
+      "editor_usd": 0.00778875,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "5a0aa4acd0ac8d9a4d563b10fc757e98f22452dc5192881fa194e0c36ed6fc2c",
+        "54e659c6184bb4a6946ad4813b5555a8e8e6903e8534464335857686de19c28e"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "open-gsd__gsd-core-7033",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 7989,
+      "scout_tokens": 18783,
+      "observed_api_seconds": 2.403,
+      "editor_usd": 0.006842999999999999,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "4edc9928c6105fd570a6fd86dbce3ffaff74aee583793fb45d674fc51d0e53af",
+        "3d5dfb2c1677707900513f105028c9cd89d3fb7e722e9d2edc6be36be9256705"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "open-gsd__gsd-core-7033",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 8429,
+      "scout_tokens": 29067,
+      "observed_api_seconds": 4.136,
+      "editor_usd": 0.00892425,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "93cbdbf45414d4101e41a5a8223fffeeacb1c90dc8e8aee46f4db5934f7dfe94",
+        "89d57097f3e895d5821729415b0eee478d1ce7130d7b741c3321f6f49bf48e50"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "open-gsd__gsd-core-7033",
+      "arm": "solo",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 8022,
+      "scout_tokens": 0,
+      "observed_api_seconds": 2.812,
+      "editor_usd": 0.0076215,
+      "scout_usd": 0,
+      "request_hashes": [
+        "af92e20c6d36db5a2481f6725094d4b205ee043da1f560aeb9998695e0488e9a",
+        "1c4fa0bad44005dac4dd3cc71935f76c5a6b76fef8feecbc1edb26d80f0022cb"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "porsager__postgres-1318",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7378,
+      "scout_tokens": 10113,
+      "observed_api_seconds": 1.946,
+      "editor_usd": 0.0062235,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "99844930c610766cf146c9cb19847ba7b0be4b3d1d06953c87ef9235c63585ec",
+        "597018e5b3c5cfc3a0a69e26cb062cf3f5e04fbe036736bf1ca6ebcca8d84102"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "porsager__postgres-1318",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7739,
+      "scout_tokens": 19948,
+      "observed_api_seconds": 2.453,
+      "editor_usd": 0.006933,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "04a70b2c34d7141273b4822acacfe0c1f97660e9d522e4f2f7800dd1f5e2117b",
+        "f8f4fd978bb9546a4780ca5e6c443943170eb04456e9d5f4ab89e12c056ca89d"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "porsager__postgres-1318",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7867,
+      "scout_tokens": 18892,
+      "observed_api_seconds": 4.727,
+      "editor_usd": 0.0085515,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "a709325abdb8d48720565a41730d2b842923ff49ac112a301342a42260a38a6f",
+        "fd5bcd1938d1cdc176fac3887c166b1821692a177571d3fd7038971459d7559f"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "porsager__postgres-1318",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7867,
+      "scout_tokens": 15089,
+      "observed_api_seconds": 4.727,
+      "editor_usd": 0.0085515,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "a709325abdb8d48720565a41730d2b842923ff49ac112a301342a42260a38a6f",
+        "fd5bcd1938d1cdc176fac3887c166b1821692a177571d3fd7038971459d7559f"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "porsager__postgres-1318",
+      "arm": "solo",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 7599,
+      "scout_tokens": 0,
+      "observed_api_seconds": 3.743,
+      "editor_usd": 0.007398,
+      "scout_usd": 0,
+      "request_hashes": [
+        "6c1bc0bd389c88b01de339d1bb6e9012800ee543796c68f1bf0b4f4fa8e8a052",
+        "6245fd96c66eef7538bf457d87dc20c120cbe62c77ef76267f6ae872c424b3b3"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "ray-project__raydp-495",
+      "arm": "mbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": false,
+      "editor_tokens": 6576,
+      "scout_tokens": 10061,
+      "observed_api_seconds": 2.364,
+      "editor_usd": 0.0056595,
+      "scout_usd": 0.0036962962962962965,
+      "request_hashes": [
+        "48e35458111ed5997480c9327414c65c01b824f1fba97212a61241265b64ce15",
+        "8bd6994d440583a7524aa053c4809cf6c57d83812fc5682178209e6e9be496d3"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "ray-project__raydp-495",
+      "arm": "mtuned",
+      "all_files_selected": true,
+      "valid_edit": false,
+      "touched_gold": false,
+      "passed": false,
+      "editor_tokens": 6097,
+      "scout_tokens": 12719,
+      "observed_api_seconds": 2.98,
+      "editor_usd": 0.00518775,
+      "scout_usd": 0.005995980639730641,
+      "request_hashes": [
+        "1e6aa4b5cdc796eca926a7087f20d0365fe68e8d9a2ef7e4dfe8c080c187c2e8",
+        "b40401b7445529fcf565098108f4b0f0a6b3ca6ba96b43fa5923e6a871611341"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "ray-project__raydp-495",
+      "arm": "qbase",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 6118,
+      "scout_tokens": 24982,
+      "observed_api_seconds": 2.433,
+      "editor_usd": 0.00522225,
+      "scout_usd": 0.004557365319865321,
+      "request_hashes": [
+        "61d1c0219255e0958c3f459ac7fff3bcab30592adc12045d5693d5a5c6e8c281",
+        "927af25d22f942110bb0f46bcc861f1e2a5d0731aeeb7a0a8a2d4c67982d25af"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "ray-project__raydp-495",
+      "arm": "qtuned",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 6034,
+      "scout_tokens": 14434,
+      "observed_api_seconds": 1.934,
+      "editor_usd": 0.005001749999999999,
+      "scout_usd": 0.004329847081930416,
+      "request_hashes": [
+        "2868050193868a3831f62e573557f9d1415bd144979cf5a977c8870483299ab4",
+        "eac656cc3ffd1df6df74b09d6fe92ff2269a6164a6b36e27f84daa5fea084285"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    },
+    {
+      "editor": "openai/gpt-5.4-mini",
+      "task": "ray-project__raydp-495",
+      "arm": "solo",
+      "all_files_selected": true,
+      "valid_edit": true,
+      "touched_gold": true,
+      "passed": true,
+      "editor_tokens": 6544,
+      "scout_tokens": 0,
+      "observed_api_seconds": 4.83,
+      "editor_usd": 0.007409250000000001,
+      "scout_usd": 0,
+      "request_hashes": [
+        "5ada13a80f3da881cec57d2af3872bf8328a09fb1653a13260ca91164a16c909",
+        "dc0c9338e6c94ad604dc29529726542fdc7f0e9df18a72bb71eb900b9ef8d3ba"
+      ],
+      "providers": [
+        "OpenAI",
+        "OpenAI"
+      ]
+    }
+  ],
+  "unique_editor_usd": 0.44508779,
+  "unique_calls": 180
+}

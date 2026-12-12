@@ -1,0 +1,73 @@
+# Offline GRPO, gpt-oss-20b, full fine-tuning, EP=8 on 8x B200 (scout, stage 1). EXPENSIVE: 8 GPUs.
+# Launch: SCOUT_TRAIN_GPU=B200:8 modal run --detach infra/modal/train_offline_grpo.py \
+#           --config gptoss-20b-full.yaml --run-name <name> --nproc 8
+# Full fine-tuning of 21B parameters with AdamW does not fit one GPU; the shipped recipe runs EP=8 on one
+# 8-GPU node. Sources: examples/grpo/offline/gptoss/offline-grpo-gptoss-20b-gsm8k.yaml,
+# agent-docs/models/gpt-oss.md. Every key is checked by infra/modal/validate_configs.py.
+
+# --- Model (optional second model; Ministral 3 8B is the main one) ---
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+reset_sinks: false                 # live, frozen sinks: what vLLM serves and transformers evaluates
+attn_implementation: flash_attention_4   # recipe pin; Blackwell only, carries live sinks
+chat_template: /root/scout-repo/scout/chat/templates/gpt-oss-harmony-scout.jinja   # scout copy, see gptoss-20b-lora.yaml
+force_chat_template: true
+model_init_kwargs:
+  output_router_logits: true       # recipe: router logits stay on for MoE metrics
+moe_balancing: none                # recipe: explicit aux_loss is rejected on a GRPO trainer
+
+# --- Parallelism (EP=8: one dispatch group, DP=8), as the recipe ---
+expert_parallel_size: 8
+fp32_router: true
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/data/scout-train.jsonl
+tools_field: tools                 # final-answer rows keep the tools (the forced final header, not tools: null)
+test_size: 0.02
+
+# --- Offline GRPO ---
+advantage_method: quantile_norm
+loss_type: dapo
+drop_degenerate_groups: true
+initial_min_log_prob: -0.5
+use_chunked_grpo_logprobs: true
+kl_beta: 0.0                       # >0 on a full fine-tune adds a run-start reference sweep over every row
+
+# --- Sequence lengths (see gptoss-20b-lora.yaml) ---
+max_prompt_length: 20480
+max_completion_length: 1024
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 2     # 8 ranks x 2 = 16 completion rows per optimizer step
+gradient_checkpointing: false      # recipe: at EP8 activations fit to 32k tokens per rank
+num_train_epochs: 1.0
+learning_rate: 5.0e-06             # recipe value
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 42
+
+# --- No adapter ---
+use_peft: false
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/gptoss-20b-full
+save_strategy: steps
+save_steps: 50
+save_total_limit: 2                # each save is a full 42 GB bf16 model
+save_only_model: true
+
+# --- Eval and logging ---
+eval_strategy: steps
+eval_steps: 100
+generate_eval_examples: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loader ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true

@@ -1,0 +1,344 @@
+{
+ "what": "General-ability regression check of the two LoRA adapters (scout.regression), base against adapter, greedy decoding, one H200 on Modal inside Halo 1.3.0's public image.",
+ "battery": {
+  "mmlu": {
+   "repo": "cais/mmlu",
+   "file": "all/test-00000-of-00001.parquet",
+   "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+   "sha256": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+   "n": 200,
+   "max_tokens": 48
+  },
+  "gsm8k": {
+   "repo": "openai/gsm8k",
+   "file": "main/test-00000-of-00001.parquet",
+   "revision": "740312add88f781978c0658806c59bc2815b9866",
+   "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+   "n": 200,
+   "max_tokens": 1024
+  },
+  "humaneval": {
+   "repo": "openai/openai_humaneval",
+   "file": "openai_humaneval/test-00000-of-00001.parquet",
+   "revision": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+   "sha256": "2f2871a15fbc95b6c683043359f4ed8e144c5a1c4f24f25f66bc51f598dfcfb6",
+   "n": 100,
+   "max_tokens": 1024
+  }
+ },
+ "slice": "per part, the n item ids with the smallest sha256 of '0:<id>', in id order",
+ "models": {
+  "qwen3.5-9b": {
+   "base_out": "/mnt/halo/eval/regression-qwen-base-t1024",
+   "tuned_out": "/mnt/halo/eval/regression-qwen-c1b",
+   "base": {
+    "model": "Qwen/Qwen3.5-9B",
+    "adapter": null,
+    "family": "qwen",
+    "thinking": false,
+    "limit": null,
+    "parts": {
+     "mmlu": {
+      "n": 200,
+      "accuracy": 0.78,
+      "n_unparsed": 0,
+      "mean_output_tokens": 2.0,
+      "n_length_cut": 0,
+      "outputs_sha256": "fedd720d2626a55f"
+     },
+     "gsm8k": {
+      "n": 200,
+      "accuracy": 0.94,
+      "n_unparsed": 0,
+      "mean_output_tokens": 373.995,
+      "n_length_cut": 4,
+      "outputs_sha256": "c157d019f76840c2",
+      "n_fallback": 3
+     },
+     "humaneval": {
+      "n": 100,
+      "accuracy": 0.88,
+      "n_unparsed": 0,
+      "mean_output_tokens": 249.59,
+      "n_length_cut": 1,
+      "outputs_sha256": "1af1c164716a508f",
+      "n_timeout": 0,
+      "n_memory": 0
+     }
+    },
+    "n_missing": 0,
+    "valid": true
+   },
+   "tuned": {
+    "model": "Qwen/Qwen3.5-9B",
+    "adapter": "/mnt/halo/checkpoints/c1b-qwen-lr3e-5/checkpoint-1518",
+    "family": "qwen",
+    "thinking": false,
+    "limit": null,
+    "parts": {
+     "mmlu": {
+      "n": 200,
+      "accuracy": 0.785,
+      "n_unparsed": 0,
+      "mean_output_tokens": 2.0,
+      "n_length_cut": 0,
+      "outputs_sha256": "aae41653d0e29e6c"
+     },
+     "gsm8k": {
+      "n": 200,
+      "accuracy": 0.945,
+      "n_unparsed": 0,
+      "mean_output_tokens": 352.785,
+      "n_length_cut": 3,
+      "outputs_sha256": "95d6390ae8180315",
+      "n_fallback": 2
+     },
+     "humaneval": {
+      "n": 100,
+      "accuracy": 0.89,
+      "n_unparsed": 0,
+      "mean_output_tokens": 240.75,
+      "n_length_cut": 1,
+      "outputs_sha256": "c1893b675ecd3f7c",
+      "n_timeout": 0,
+      "n_memory": 0
+     }
+    },
+    "n_missing": 0,
+    "valid": true
+   },
+   "comparison": {
+    "mmlu": {
+     "n": 200,
+     "base_accuracy": 0.78,
+     "tuned_accuracy": 0.785,
+     "diff": 0.005,
+     "low": -0.01,
+     "high": 0.025,
+     "base_only": 1,
+     "tuned_only": 2
+    },
+    "gsm8k": {
+     "n": 200,
+     "base_accuracy": 0.94,
+     "tuned_accuracy": 0.945,
+     "diff": 0.005,
+     "low": -0.01,
+     "high": 0.025,
+     "base_only": 1,
+     "tuned_only": 2
+    },
+    "humaneval": {
+     "n": 100,
+     "base_accuracy": 0.88,
+     "tuned_accuracy": 0.89,
+     "diff": 0.01,
+     "low": -0.02,
+     "high": 0.05,
+     "base_only": 1,
+     "tuned_only": 2
+    }
+   },
+   "reply_changes": {
+    "mmlu": {
+     "replies_changed": 4,
+     "answers_changed": 4,
+     "n": 200
+    },
+    "gsm8k": {
+     "replies_changed": 176,
+     "answers_changed": 5,
+     "n": 200
+    },
+    "humaneval": {
+     "replies_changed": 48,
+     "answers_changed": 48,
+     "n": 100
+    }
+   },
+   "sandbox": {
+    "status": "passed",
+    "uid": "65534",
+    "net_interfaces": "2",
+    "parent_is_root": true,
+    "privileges_dropped": true,
+    "timeout_s": 10,
+    "memory_mb": 1024,
+    "file_bytes": 16777216
+   },
+   "canonical_solutions": {
+    "passed": 100,
+    "n": 100,
+    "failed": []
+   },
+   "model_load_s": {
+    "base": 28.3,
+    "tuned": 28.1
+   },
+   "run_s": {
+    "base": 145.3,
+    "tuned": 140.3
+   }
+  },
+  "ministral3-8b": {
+   "base_out": "/mnt/halo/eval/regression-ministral-base",
+   "tuned_out": "/mnt/halo/eval/regression-ministral-c2",
+   "base": {
+    "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+    "adapter": null,
+    "family": "ministral",
+    "limit": null,
+    "parts": {
+     "mmlu": {
+      "n": 200,
+      "accuracy": 0.71,
+      "n_unparsed": 0,
+      "mean_output_tokens": 2.0,
+      "n_length_cut": 0,
+      "outputs_sha256": "4d43caaee73d6f3b"
+     },
+     "gsm8k": {
+      "n": 200,
+      "accuracy": 0.935,
+      "n_unparsed": 0,
+      "mean_output_tokens": 269.045,
+      "n_length_cut": 2,
+      "outputs_sha256": "1f31ec29caee5e74",
+      "n_fallback": 2
+     },
+     "humaneval": {
+      "n": 100,
+      "accuracy": 0.84,
+      "n_unparsed": 0,
+      "mean_output_tokens": 295.38,
+      "n_length_cut": 1,
+      "outputs_sha256": "056b7c3f3ed88a1b",
+      "n_timeout": 0,
+      "n_memory": 0
+     }
+    },
+    "n_missing": 0,
+    "valid": true
+   },
+   "tuned": {
+    "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+    "adapter": "/mnt/halo/checkpoints/c2-ministral-lr2e-5/checkpoint-300",
+    "family": "ministral",
+    "limit": null,
+    "parts": {
+     "mmlu": {
+      "n": 200,
+      "accuracy": 0.705,
+      "n_unparsed": 0,
+      "mean_output_tokens": 2.0,
+      "n_length_cut": 0,
+      "outputs_sha256": "8ba7ef145df4cc33"
+     },
+     "gsm8k": {
+      "n": 200,
+      "accuracy": 0.93,
+      "n_unparsed": 0,
+      "mean_output_tokens": 270.91,
+      "n_length_cut": 3,
+      "outputs_sha256": "a07ca7552ad7e2ec",
+      "n_fallback": 3
+     },
+     "humaneval": {
+      "n": 100,
+      "accuracy": 0.84,
+      "n_unparsed": 0,
+      "mean_output_tokens": 275.39,
+      "n_length_cut": 2,
+      "outputs_sha256": "0239c7e8a4a39517",
+      "n_timeout": 0,
+      "n_memory": 0
+     }
+    },
+    "n_missing": 0,
+    "valid": true
+   },
+   "comparison": {
+    "mmlu": {
+     "n": 200,
+     "base_accuracy": 0.71,
+     "tuned_accuracy": 0.705,
+     "diff": -0.005,
+     "low": -0.03,
+     "high": 0.015,
+     "base_only": 3,
+     "tuned_only": 2
+    },
+    "gsm8k": {
+     "n": 200,
+     "base_accuracy": 0.935,
+     "tuned_accuracy": 0.93,
+     "diff": -0.005,
+     "low": -0.03,
+     "high": 0.02,
+     "base_only": 4,
+     "tuned_only": 3
+    },
+    "humaneval": {
+     "n": 100,
+     "base_accuracy": 0.84,
+     "tuned_accuracy": 0.84,
+     "diff": 0.0,
+     "low": -0.06,
+     "high": 0.06,
+     "base_only": 4,
+     "tuned_only": 4
+    }
+   },
+   "reply_changes": {
+    "mmlu": {
+     "replies_changed": 8,
+     "answers_changed": 8,
+     "n": 200
+    },
+    "gsm8k": {
+     "replies_changed": 159,
+     "answers_changed": 9,
+     "n": 200
+    },
+    "humaneval": {
+     "replies_changed": 92,
+     "answers_changed": 61,
+     "n": 100
+    }
+   },
+   "sandbox": {
+    "status": "passed",
+    "uid": "65534",
+    "net_interfaces": "2",
+    "parent_is_root": true,
+    "privileges_dropped": true,
+    "timeout_s": 10,
+    "memory_mb": 1024,
+    "file_bytes": 16777216
+   },
+   "canonical_solutions": {
+    "passed": 100,
+    "n": 100,
+    "failed": []
+   },
+   "model_load_s": {
+    "base": 24.9,
+    "tuned": 34.6
+   },
+   "run_s": {
+    "base": 101.8,
+    "tuned": 107.9
+   }
+  }
+ },
+ "determinism": {
+  "same_container": "regression-qwen-base and regression-qwen-base-repeat (512/768-token caps, before the cap change): identical JSON lines; the 10-item pilot with the Qwen adapter, run twice: identical",
+  "across_containers": "regression-qwen-base-t1024-repeat and regression-ministral-base-repeat, in a later container: JSON lines identical to regression-qwen-base-t1024 and regression-ministral-base, reply sha256 included"
+ },
+ "cost": {
+  "gpu": "H200 at 4.99 USD per hour",
+  "client_wall_s": 1165,
+  "usd_upper_bound": 1.61,
+  "note": "client wall time from start to exit of each `modal run`, which includes container start and so overstates GPU time"
+ }
+}

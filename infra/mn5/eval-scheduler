@@ -1,0 +1,22 @@
+#!/bin/bash
+# eval-scheduler QUEUE_FILE: every minute, while fewer than 4 of our GPU jobs (names hs-v7-* and hs-ev-*, pending ones included) are queued or running,
+# submit the first line "RUN STEP PACK" of QUEUE_FILE whose checkpoint is complete; move it to QUEUE_FILE.done with
+# the job id. Lines can be added to QUEUE_FILE at any time. Stops when QUEUE_FILE holds the word STOP.
+Q=$1; MAX=${MAX_GPUS:-4}
+while true; do
+  grep -q '^STOP' "$Q" 2>/dev/null && { echo "$(date +%T) stop"; exit 0; }
+  n=$(timeout 60 ssh -o BatchMode=yes marenostrum 'squeue -u $USER -h -o "%j %b"' 2>/dev/null | grep -v "load bsc" | awk '($1 ~ /^hs-v7-/ || $1 ~ /^hs-ev-/) && $2 ~ /gpu/' | wc -l)
+  if [[ -n $n ]] && (( n < MAX )); then
+    while read -r run step pack; do
+      [[ -z $run || $run == \#* ]] && continue
+      id=$(timeout 90 ssh -o BatchMode=yes marenostrum "bash /gpfs/scratch/nct_382/nct01323/halo-scout/code/submit-eval.sh $run $step $pack" 2>/dev/null | grep -E '^[0-9]+$')
+      if [[ -n $id ]]; then
+        echo "$(date +%T) submitted $id $run $step $pack (our GPU jobs before: $n)"
+        echo "$run $step $pack $id $(date +%T)" >> "$Q.done"
+        grep -v "^$run $step $pack\$" "$Q" > "$Q.tmp"; mv "$Q.tmp" "$Q"
+        break
+      fi
+    done < "$Q"
+  fi
+  sleep 60
+done

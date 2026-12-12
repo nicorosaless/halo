@@ -1,0 +1,471 @@
+{
+ "base": "ext-ministral-base",
+ "blocks": {
+  "all": [
+   {
+    "base": 0.3973117543006097,
+    "ci_repos": [
+     0.020330026866755904,
+     0.09172341409488194
+    ],
+    "ci_tasks": [
+     0.01884772881350707,
+     0.09165373067546041
+    ],
+    "diff": 0.054991923676283125,
+    "kind": "score",
+    "label": "Reward",
+    "metric": "reward",
+    "n_repos": 61,
+    "n_tasks": 85,
+    "tasks_better": 44,
+    "tasks_worse": 33,
+    "tuned": 0.4523036779768928
+   },
+   {
+    "base": 0.4549019607843137,
+    "ci_repos": [
+     0.015503875968992253,
+     0.12631578947368421
+    ],
+    "ci_tasks": [
+     0.011764705882352944,
+     0.12941176470588237
+    ],
+    "diff": 0.07058823529411765,
+    "kind": "rate",
+    "label": "Complete and tight",
+    "metric": "complete_and_tight",
+    "n_repos": 61,
+    "n_tasks": 85,
+    "tasks_better": 20,
+    "tasks_worse": 8,
+    "tuned": 0.5254901960784314
+   },
+   {
+    "base": 0.5305862547039017,
+    "ci_repos": [
+     0.015415031006428853,
+     0.10421849599064788
+    ],
+    "ci_tasks": [
+     0.013143479614067853,
+     0.1045935545935546
+    ],
+    "diff": 0.057835780776957245,
+    "kind": "score",
+    "label": "File F1",
+    "metric": "file_f1",
+    "n_repos": 61,
+    "n_tasks": 85,
+    "tasks_better": 32,
+    "tasks_worse": 26,
+    "tuned": 0.5884220354808589
+   },
+   {
+    "base": 0.5299393090569561,
+    "ci_repos": [
+     0.03269496204278812,
+     0.13252583979328164
+    ],
+    "ci_tasks": [
+     0.03045751633986928,
+     0.13202147525676938
+    ],
+    "diff": 0.08064892623716154,
+    "kind": "score",
+    "label": "File precision",
+    "metric": "file_precision",
+    "n_repos": 61,
+    "n_tasks": 85,
+    "tasks_better": 36,
+    "tasks_worse": 21,
+    "tuned": 0.6105882352941177
+   },
+   {
+    "base": 0.6170588235294117,
+    "ci_repos": [
+     -0.028611111111111105,
+     0.07777777777777779
+    ],
+    "ci_tasks": [
+     -0.029281045751633976,
+     0.07437908496732026
+    ],
+    "diff": 0.022156862745098045,
+    "kind": "score",
+    "label": "File recall",
+    "metric": "file_recall",
+    "n_repos": 61,
+    "n_tasks": 85,
+    "tasks_better": 18,
+    "tasks_worse": 18,
+    "tuned": 0.6392156862745099
+   },
+   {
+    "base": 0.13679411597265362,
+    "ci_repos": [
+     0.00848856810015098,
+     0.0683721872530297
+    ],
+    "ci_tasks": [
+     0.010391259317523242,
+     0.06812533419432827
+    ],
+    "diff": 0.03985462076326988,
+    "kind": "score",
+    "label": "Line F0.5",
+    "metric": "line_f05",
+    "n_repos": 61,
+    "n_tasks": 85,
+    "tasks_better": 48,
+    "tasks_worse": 21,
+    "tuned": 0.1766487367359235
+   },
+   {
+    "base": 0.023529411764705882,
+    "ci_repos": [
+     -0.0379746835443038,
+     0.004219409282700422
+    ],
+    "ci_tasks": [
+     -0.0392156862745098,
+     0.00392156862745098
+    ],
+    "diff": -0.01568627450980392,
+    "kind": "rate",
+    "label": "Episodes without a valid answer",
+    "metric": "no_valid_answer",
+    "n_repos": 61,
+    "n_tasks": 85,
+    "tasks_better": 2,
+    "tasks_worse": 6,
+    "tuned": 0.00784313725490196
+   }
+  ],
+  "one_gold_file": [
+   {
+    "base": 0.47859447953250916,
+    "ci_repos": [
+     0.021589428518122268,
+     0.11081322925063795
+    ],
+    "ci_tasks": [
+     0.019752594186432767,
+     0.11355068212073316
+    ],
+    "diff": 0.06563246343927533,
+    "kind": "score",
+    "label": "Reward",
+    "metric": "reward",
+    "n_repos": 35,
+    "n_tasks": 55,
+    "tasks_better": 31,
+    "tasks_worse": 20,
+    "tuned": 0.5442269429717844
+   },
+   {
+    "base": 0.6363636363636364,
+    "ci_repos": [
+     0.028735632183908042,
+     0.16666666666666666
+    ],
+    "ci_tasks": [
+     0.024242424242424246,
+     0.17575757575757575
+    ],
+    "diff": 0.09696969696969697,
+    "kind": "rate",
+    "label": "Complete and tight",
+    "metric": "complete_and_tight",
+    "n_repos": 35,
+    "n_tasks": 55,
+    "tasks_better": 14,
+    "tasks_worse": 4,
+    "tuned": 0.7333333333333334
+   },
+   {
+    "base": 0.6087301587301587,
+    "ci_repos": [
+     0.011888564949789439,
+     0.12667233560090702
+    ],
+    "ci_tasks": [
+     0.007633477633477633,
+     0.13027417027417026
+    ],
+    "diff": 0.06722943722943722,
+    "kind": "score",
+    "label": "File F1",
+    "metric": "file_f1",
+    "n_repos": 35,
+    "n_tasks": 55,
+    "tasks_better": 19,
+    "tasks_worse": 15,
+    "tuned": 0.675959595959596
+   },
+   {
+    "base": 0.5593506493506493,
+    "ci_repos": [
+     0.015913370998116762,
+     0.1272222222222222
+    ],
+    "ci_tasks": [
+     0.008730158730158734,
+     0.13285714285714284
+    ],
+    "diff": 0.06963924963924964,
+    "kind": "score",
+    "label": "File precision",
+    "metric": "file_precision",
+    "n_repos": 35,
+    "n_tasks": 55,
+    "tasks_better": 19,
+    "tasks_worse": 15,
+    "tuned": 0.628989898989899
+   },
+   {
+    "base": 0.7393939393939394,
+    "ci_repos": [
+     -0.028248587570621465,
+     0.12
+    ],
+    "ci_tasks": [
+     -0.024242424242424246,
+     0.11515151515151514
+    ],
+    "diff": 0.04242424242424243,
+    "kind": "score",
+    "label": "File recall",
+    "metric": "file_recall",
+    "n_repos": 35,
+    "n_tasks": 55,
+    "tasks_better": 11,
+    "tasks_worse": 6,
+    "tuned": 0.7818181818181819
+   },
+   {
+    "base": 0.15652224298234185,
+    "ci_repos": [
+     -0.0008176936035185768,
+     0.07849256052162405
+    ],
+    "ci_tasks": [
+     0.005131738346880885,
+     0.07822570238439004
+    ],
+    "diff": 0.042079351435391064,
+    "kind": "score",
+    "label": "Line F0.5",
+    "metric": "line_f05",
+    "n_repos": 35,
+    "n_tasks": 55,
+    "tasks_better": 33,
+    "tasks_worse": 11,
+    "tuned": 0.1986015944177329
+   },
+   {
+    "base": 0.01818181818181818,
+    "ci_repos": [
+     -0.03508771929824561,
+     0.012578616352201257
+    ],
+    "ci_tasks": [
+     -0.03636363636363636,
+     0.012121212121212121
+    ],
+    "diff": -0.012121212121212121,
+    "kind": "rate",
+    "label": "Episodes without a valid answer",
+    "metric": "no_valid_answer",
+    "n_repos": 35,
+    "n_tasks": 55,
+    "tasks_better": 1,
+    "tasks_worse": 3,
+    "tuned": 0.006060606060606061
+   }
+  ],
+  "several_gold_files": [
+   {
+    "base": 0.24829342470879404,
+    "ci_repos": [
+     -0.01860073481820586,
+     0.09512623697622977
+    ],
+    "ci_tasks": [
+     -0.0186704103515784,
+     0.09244101945877904
+    ],
+    "diff": 0.03548426744413074,
+    "kind": "score",
+    "label": "Reward",
+    "metric": "reward",
+    "n_repos": 28,
+    "n_tasks": 30,
+    "tasks_better": 13,
+    "tasks_worse": 13,
+    "tuned": 0.28377769215292475
+   },
+   {
+    "base": 0.12222222222222222,
+    "ci_repos": [
+     -0.06666666666666667,
+     0.11111111111111112
+    ],
+    "ci_tasks": [
+     -0.06666666666666667,
+     0.11111111111111112
+    ],
+    "diff": 0.022222222222222223,
+    "kind": "rate",
+    "label": "Complete and tight",
+    "metric": "complete_and_tight",
+    "n_repos": 28,
+    "n_tasks": 30,
+    "tasks_better": 6,
+    "tasks_worse": 4,
+    "tuned": 0.14444444444444443
+   },
+   {
+    "base": 0.38732243065576394,
+    "ci_repos": [
+     -0.022924648786717745,
+     0.11012763691335122
+    ],
+    "ci_tasks": [
+     -0.02171156004489335,
+     0.10644139810806479
+    ],
+    "diff": 0.040614077280743954,
+    "kind": "score",
+    "label": "File F1",
+    "metric": "file_f1",
+    "n_repos": 28,
+    "n_tasks": 30,
+    "tasks_better": 13,
+    "tasks_worse": 11,
+    "tuned": 0.42793650793650795
+   },
+   {
+    "base": 0.4760185185185185,
+    "ci_repos": [
+     0.005555555555555541,
+     0.1965654077723043
+    ],
+    "ci_tasks": [
+     0.011309523809523788,
+     0.18818783068783065
+    ],
+    "diff": 0.10083333333333332,
+    "kind": "score",
+    "label": "File precision",
+    "metric": "file_precision",
+    "n_repos": 28,
+    "n_tasks": 30,
+    "tasks_better": 17,
+    "tasks_worse": 6,
+    "tuned": 0.5768518518518518
+   },
+   {
+    "base": 0.3927777777777778,
+    "ci_repos": [
+     -0.07843137254901959,
+     0.055555555555555566
+    ],
+    "ci_tasks": [
+     -0.07962962962962962,
+     0.052592592592592614
+    ],
+    "diff": -0.014999999999999987,
+    "kind": "score",
+    "label": "File recall",
+    "metric": "file_recall",
+    "n_repos": 28,
+    "n_tasks": 30,
+    "tasks_better": 7,
+    "tasks_worse": 12,
+    "tuned": 0.3777777777777778
+   },
+   {
+    "base": 0.10062588312155858,
+    "ci_repos": [
+     -0.009904157904274603,
+     0.08264608010682327
+    ],
+    "ci_tasks": [
+     -0.00896779054424701,
+     0.08212511524253129
+    ],
+    "diff": 0.03577594786438105,
+    "kind": "score",
+    "label": "Line F0.5",
+    "metric": "line_f05",
+    "n_repos": 28,
+    "n_tasks": 30,
+    "tasks_better": 15,
+    "tasks_worse": 10,
+    "tuned": 0.13640183098593964
+   },
+   {
+    "base": 0.03333333333333333,
+    "ci_repos": [
+     -0.06666666666666667,
+     0.02222222222222222
+    ],
+    "ci_tasks": [
+     -0.06666666666666667,
+     0.02222222222222222
+    ],
+    "diff": -0.02222222222222222,
+    "kind": "rate",
+    "label": "Episodes without a valid answer",
+    "metric": "no_valid_answer",
+    "n_repos": 28,
+    "n_tasks": 30,
+    "tasks_better": 1,
+    "tasks_worse": 3,
+    "tuned": 0.01111111111111111
+   }
+  ]
+ },
+ "bootstrap": {
+  "n": 10000,
+  "seed": 20261212
+ },
+ "excluded_pairs": [],
+ "missing": {
+  "base": [],
+  "tuned": []
+ },
+ "n_selected": 85,
+ "pairing_check": {
+  "mismatched": 0,
+  "pairs": 255
+ },
+ "pairs_compared": 255,
+ "per_seed": {
+  "0": {
+   "base": 0.38715240719231037,
+   "n": 85,
+   "tuned": 0.41900951231439254
+  },
+  "1": {
+   "base": 0.39220151857320684,
+   "n": 85,
+   "tuned": 0.47618167029385267
+  },
+  "2": {
+   "base": 0.4125813371363119,
+   "n": 85,
+   "tuned": 0.46171985132243326
+  }
+ },
+ "primary": "reward",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "tuned": "ext-ministral-tuned",
+ "verdict": "gain"
+}

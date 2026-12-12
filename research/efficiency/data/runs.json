@@ -1,0 +1,242 @@
+[
+ {
+  "side": "qwen-base",
+  "run": "v6-qwen-base-s0",
+  "seed": 0,
+  "model": "Qwen/Qwen3.5-9B",
+  "adapter": null,
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-07T15:38:43+00:00",
+  "exit_utc": "2026-12-07T16:00:46+00:00",
+  "wall_s": 1323.0,
+  "eval_s": 1302.0,
+  "load_s": 41.0,
+  "log_sha256": "ee860da32d04e30e40c942a88ab714871b3b5fb9b4e1caa2be296c58c894e077",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "12ddb83dccdafaba9d5bbaad955cbfb0fe28254aa535b9f36dee68d7eaf9c28e"
+  }
+ },
+ {
+  "side": "qwen-base",
+  "run": "v6-qwen-base-s1",
+  "seed": 1,
+  "model": "Qwen/Qwen3.5-9B",
+  "adapter": null,
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-07T15:38:43+00:00",
+  "exit_utc": "2026-12-07T16:00:44+00:00",
+  "wall_s": 1321.0,
+  "eval_s": 1298.0,
+  "load_s": 58.0,
+  "log_sha256": "6ce81f40427464f1bc95a67c77c857eb26ffbf7b381302df1657e78ad50e5b5e",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "35c525a9cb14b1e7bf159d1cb0e76479f5b0f6d1d5ba6b9bcaa8dc2f703e6fa4"
+  }
+ },
+ {
+  "side": "qwen-base",
+  "run": "v6-qwen-base-s2",
+  "seed": 2,
+  "model": "Qwen/Qwen3.5-9B",
+  "adapter": null,
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-07T15:38:43+00:00",
+  "exit_utc": "2026-12-07T16:00:32+00:00",
+  "wall_s": 1309.0,
+  "eval_s": 1282.0,
+  "load_s": 51.0,
+  "log_sha256": "57492b91861b1c48a9c080d73d6f64d6fbc26f46e21233979ae196be9f1d9b9c",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "6724c2a404dc5010d587ad5340a884f8c991c83a32ba299beb7d0b3ce3cfb06d"
+  }
+ },
+ {
+  "side": "qwen-tuned",
+  "run": "v6-qwen-c1b1518-s0",
+  "seed": 0,
+  "model": "Qwen/Qwen3.5-9B",
+  "adapter": "/mnt/halo/checkpoints/c1b-qwen-lr3e-5/checkpoint-1518",
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-08T03:21:16+00:00",
+  "exit_utc": "2026-12-08T03:42:15+00:00",
+  "wall_s": 1259.0,
+  "eval_s": 1237.0,
+  "load_s": 59.0,
+  "log_sha256": "27c5c2a02a6793069dc8f68526dcf4c75f598de08959fe9a609a154e0e46bae6",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "ad9b3fd29054b76d7e04e251d435614d7adc4bbe788902034abceb40d4c3efd1"
+  }
+ },
+ {
+  "side": "qwen-tuned",
+  "run": "v6-qwen-c1b1518-s1",
+  "seed": 1,
+  "model": "Qwen/Qwen3.5-9B",
+  "adapter": "/mnt/halo/checkpoints/c1b-qwen-lr3e-5/checkpoint-1518",
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-08T03:21:16+00:00",
+  "exit_utc": "2026-12-08T03:41:51+00:00",
+  "wall_s": 1235.0,
+  "eval_s": 1213.0,
+  "load_s": 55.0,
+  "log_sha256": "aa946332511f03be1a13732bd1a11e5c893ebb3131ede0b931bc56d514a046ae",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "a344ad25fb5a9f386758962fa067206cccdd8a3288694eae7cfddb0828fbb64b"
+  }
+ },
+ {
+  "side": "qwen-tuned",
+  "run": "v6-qwen-c1b1518-s2",
+  "seed": 2,
+  "model": "Qwen/Qwen3.5-9B",
+  "adapter": "/mnt/halo/checkpoints/c1b-qwen-lr3e-5/checkpoint-1518",
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-08T03:21:16+00:00",
+  "exit_utc": "2026-12-08T03:41:06+00:00",
+  "wall_s": 1190.0,
+  "eval_s": 1171.0,
+  "load_s": 57.0,
+  "log_sha256": "48e3088f4452a1c7e3d1257a81ab6e5776f85bf0eefd8f93458d8f891b845884",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "797dfe8f9260f8db3cc70a5912334e556e62e4cb9f7df65e626d6c05c6fa4b6d"
+  }
+ },
+ {
+  "side": "ministral-base",
+  "run": "v6-ministral-base-s0",
+  "seed": 0,
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter": null,
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-08T03:21:16+00:00",
+  "exit_utc": "2026-12-08T03:39:09+00:00",
+  "wall_s": 1073.0,
+  "eval_s": 1056.0,
+  "load_s": 49.0,
+  "log_sha256": "95732777b264411a54885dffeaae823fbf4589bb9c16bba2db007b8e4c71b97d",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "f933d595d4ead830732880e0c0436a6ce7d8515ffdc36435ada2c2f1c95cd240"
+  }
+ },
+ {
+  "side": "ministral-base",
+  "run": "v6-ministral-base-s1",
+  "seed": 1,
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter": null,
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-08T03:43:11+00:00",
+  "exit_utc": "2026-12-08T04:00:50+00:00",
+  "wall_s": 1059.0,
+  "eval_s": 1036.0,
+  "load_s": 61.0,
+  "log_sha256": "515c759daed043a90f02ba6ac2d6822bc9f7d0ba170a2eb52aef67d3f0950244",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "d25e80a8a628fecba345154ac86695bcdac05c1c08d5ad4e6230be2bbf67b54c"
+  }
+ },
+ {
+  "side": "ministral-base",
+  "run": "v6-ministral-base-s2",
+  "seed": 2,
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter": null,
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-08T03:43:11+00:00",
+  "exit_utc": "2026-12-08T04:01:12+00:00",
+  "wall_s": 1081.0,
+  "eval_s": 1058.0,
+  "load_s": 48.0,
+  "log_sha256": "104b266400ba7d56d135387129babd68755fcbe7e16dc387c0eb89ff866efd00",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "1331d78b0e225be0fedfacc55bcfe7408fe1b5263810b03aa5b3b02fa456edcb"
+  }
+ },
+ {
+  "side": "ministral-tuned",
+  "run": "v6-ministral-c2m300-s0",
+  "seed": 0,
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter": "/mnt/halo/checkpoints/c2-ministral-lr2e-5/checkpoint-300",
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-08T03:43:11+00:00",
+  "exit_utc": "2026-12-08T04:12:07+00:00",
+  "wall_s": 1736.0,
+  "eval_s": 1713.0,
+  "load_s": 54.0,
+  "log_sha256": "503e0807c3b71e5fa0a9506250c32b56737ab3583480b5d11125a9e8d6099966",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "1adea44d7f1df83a3aaaa562b5527e26a6db091dc2d106bc146e8c9104a08f37"
+  }
+ },
+ {
+  "side": "ministral-tuned",
+  "run": "v6-ministral-c2m300-s1",
+  "seed": 1,
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter": "/mnt/halo/checkpoints/c2-ministral-lr2e-5/checkpoint-300",
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-08T03:43:11+00:00",
+  "exit_utc": "2026-12-08T04:13:06+00:00",
+  "wall_s": 1795.0,
+  "eval_s": 1774.0,
+  "load_s": 63.0,
+  "log_sha256": "0336c9d29146d4b33f09c19d8663b0fceb7e563977433226c959d798f0a3a1b9",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "b30e72fe5c2614b8a9201c79ecaecf582d083ca3528fbe8bf756ff91ae129d30"
+  }
+ },
+ {
+  "side": "ministral-tuned",
+  "run": "v6-ministral-c2m300-s2",
+  "seed": 2,
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter": "/mnt/halo/checkpoints/c2-ministral-lr2e-5/checkpoint-300",
+  "n_episodes": 396,
+  "gpu": "H200",
+  "device": "cuda:0",
+  "returncode": 0,
+  "start_utc": "2026-12-08T03:43:11+00:00",
+  "exit_utc": "2026-12-08T04:12:00+00:00",
+  "wall_s": 1729.0,
+  "eval_s": 1706.0,
+  "load_s": 55.0,
+  "log_sha256": "7998f99234917b809960770e803b7bc3eb72abb0eb56c8f305d2d4c687782725",
+  "episodes_sha256": {
+   "episodes-0.jsonl": "6b74d126047f68dab700d14cddcd17ad08ff1155687f9db70043041b53afd1a5"
+  }
+ }
+]

@@ -1,0 +1,3861 @@
+{
+ "all": {
+  "k1": {
+   "complete_and_tight": 0.29411764705882354,
+   "file_f1": 0.3806162464985995,
+   "file_precision": 0.4588235294117647,
+   "file_recall": 0.35470588235294115,
+   "line_f05": 0.04820391359426646,
+   "reward": 0.26359282673934437
+  },
+  "k2": {
+   "complete_and_tight": 0.43529411764705883,
+   "file_f1": 0.37655462184873945,
+   "file_precision": 0.32941176470588235,
+   "file_recall": 0.5031372549019608,
+   "line_f05": 0.023329109817020806,
+   "reward": 0.28233486739888775
+  },
+  "k3": {
+   "complete_and_tight": 0.047058823529411764,
+   "file_f1": 0.3409337068160597,
+   "file_precision": 0.26666666666666666,
+   "file_recall": 0.5672549019607843,
+   "line_f05": 0.02272946101408203,
+   "reward": 0.18669745641813684
+  },
+  "k5": {
+   "complete_and_tight": 0.011764705882352941,
+   "file_f1": 0.281869111280876,
+   "file_precision": 0.19294117647058825,
+   "file_recall": 0.6598039215686274,
+   "line_f05": 0.018351759584230704,
+   "reward": 0.1487930246921778
+  }
+ },
+ "method": "BM25 over source files (path + contents), issue text as query, top-k files cited whole",
+ "n_one_gold_file": 55,
+ "n_several_gold_files": 30,
+ "n_tasks": 85,
+ "one_gold_file": {
+  "k1": {
+   "complete_and_tight": 0.45454545454545453,
+   "file_f1": 0.45454545454545453,
+   "file_precision": 0.45454545454545453,
+   "file_recall": 0.45454545454545453,
+   "line_f05": 0.05323558765705663,
+   "reward": 0.3341524944789352
+  },
+  "k2": {
+   "complete_and_tight": 0.6363636363636364,
+   "file_f1": 0.4242424242424242,
+   "file_precision": 0.3181818181818182,
+   "file_recall": 0.6363636363636364,
+   "line_f05": 0.01707871775809763,
+   "reward": 0.3445175547213687
+  },
+  "k3": {
+   "complete_and_tight": 0.0,
+   "file_f1": 0.33636363636363636,
+   "file_precision": 0.22424242424242422,
+   "file_recall": 0.6727272727272727,
+   "line_f05": 0.012269257461992408,
+   "reward": 0.1718625954204159
+  },
+  "k5": {
+   "complete_and_tight": 0.0,
+   "file_f1": 0.2545454545454546,
+   "file_precision": 0.15272727272727274,
+   "file_recall": 0.7636363636363637,
+   "line_f05": 0.009003101560565245,
+   "reward": 0.12997365774089686
+  }
+ },
+ "params": {
+  "b": 0.75,
+  "k1": 1.2,
+  "ks": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "primary_k": 2
+ },
+ "per_task": [
+  {
+   "id": "Agenta-AI__agenta-1639",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 1.0,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.008110300081103,
+    "reward": 0.2524330900243309
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.4,
+    "file_precision": 0.5,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.00790513833992095,
+    "reward": 0.20237154150197628
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.3333333333333333,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.006302331862789231,
+    "reward": 0.16855736622550344
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.4,
+    "file_recall": 0.6666666666666666,
+    "line_f05": 0.01115813774528665,
+    "reward": 0.253347441323586
+   },
+   "n_docs": 362,
+   "n_gold_files": 3,
+   "top": [
+    "agenta-backend/agenta_backend/services/db_manager.py",
+    "agenta-cli/agenta/sdk/client.py",
+    "agenta-cli/agenta/client/client.py",
+    "agenta-backend/agenta_backend/routers/configs_router.py",
+    "agenta-cli/agenta/sdk/agenta_init.py"
+   ]
+  },
+  {
+   "id": "Bears-R-Us__arkouda-1969",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.4,
+    "file_precision": 1.0,
+    "file_recall": 0.25,
+    "line_f05": 0.011447260834014717,
+    "reward": 0.20343417825020443
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 1.0,
+    "file_recall": 0.5,
+    "line_f05": 0.004666791114429717,
+    "reward": 0.33473337066766223
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.8571428571428571,
+    "file_precision": 1.0,
+    "file_recall": 0.75,
+    "line_f05": 0.004944054124381992,
+    "reward": 0.43005464480874317
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6666666666666665,
+    "file_precision": 0.6,
+    "file_recall": 0.75,
+    "line_f05": 0.002352475051383008,
+    "reward": 0.33403907584874815
+   },
+   "n_docs": 59,
+   "n_gold_files": 4,
+   "top": [
+    "arkouda/io.py",
+    "arkouda/dataframe.py",
+    "src/ArrowFunctions.cpp",
+    "arkouda/strings.py",
+    "arkouda/pdarrayclass.py"
+   ]
+  },
+  {
+   "id": "Chainlit__chainlit-1441",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.01940196302214106,
+    "reward": 0.25582058890664233
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.01696945498103414,
+    "reward": 0.17175750316097693
+   },
+   "n_docs": 312,
+   "n_gold_files": 1,
+   "top": [
+    "backend/chainlit/config.py",
+    "backend/chainlit/oauth_providers.py",
+    "backend/chainlit/server.py",
+    "libs/react-client/src/api/index.tsx",
+    "backend/chainlit/markdown.py"
+   ]
+  },
+  {
+   "id": "Chainlit__chainlit-1534",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.7333333333333333,
+    "reward": 0.9199999999999999
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.0260787102892366,
+    "reward": 0.5411569464201043
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.019414048711613133,
+    "reward": 0.2558242146134839
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.012763982362497098,
+    "reward": 0.1704958613754158
+   },
+   "n_docs": 313,
+   "n_gold_files": 1,
+   "top": [
+    "backend/chainlit/data/__init__.py",
+    "backend/chainlit/server.py",
+    "backend/chainlit/callbacks.py",
+    "backend/chainlit/teams/app.py",
+    "backend/chainlit/element.py"
+   ]
+  },
+  {
+   "id": "Chainlit__chainlit-1575",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.2857142857142857,
+    "file_precision": 1.0,
+    "file_recall": 0.16666666666666666,
+    "line_f05": 0.001126887536623845,
+    "reward": 0.14319520911813
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.25,
+    "file_precision": 0.5,
+    "file_recall": 0.16666666666666666,
+    "line_f05": 0.0006705109293281481,
+    "reward": 0.12520115327879844
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.2222222222222222,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 0.16666666666666666,
+    "line_f05": 0.0006175126590095097,
+    "reward": 0.11129636490881396
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.3636363636363636,
+    "file_precision": 0.4,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.0014416146083613645,
+    "reward": 0.1822506662006902
+   },
+   "n_docs": 313,
+   "n_gold_files": 6,
+   "top": [
+    "backend/chainlit/server.py",
+    "backend/chainlit/oauth_providers.py",
+    "frontend/src/components/organisms/sidebar/threadHistory/index.tsx",
+    "backend/chainlit/config.py",
+    "backend/chainlit/action.py"
+   ]
+  },
+  {
+   "id": "Happy-Algorithms-League__hal-cgp-180",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 1.0,
+    "file_recall": 0.5,
+    "line_f05": 0.08914100486223664,
+    "reward": 0.36007563479200433
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.18618042226487524,
+    "reward": 0.7558541266794626
+   },
+   "k3": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.8,
+    "file_precision": 0.6666666666666666,
+    "file_recall": 1.0,
+    "line_f05": 0.14430229098482594,
+    "reward": 0.6432906872954478
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5714285714285715,
+    "file_precision": 0.4,
+    "file_recall": 1.0,
+    "line_f05": 0.08412836079791847,
+    "reward": 0.31095279395366127
+   },
+   "n_docs": 17,
+   "n_gold_files": 2,
+   "top": [
+    "cgp/population.py",
+    "cgp/genome.py",
+    "cgp/individual.py",
+    "cgp/ea/mu_plus_lambda.py",
+    "cgp/cartesian_graph.py"
+   ]
+  },
+  {
+   "id": "JoinMarket-Org__joinmarket-clientserver-1180",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 1.0,
+    "file_recall": 0.5,
+    "line_f05": 0.19534184823441023,
+    "reward": 0.3919358878036564
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.5,
+    "file_recall": 0.5,
+    "line_f05": 0.09623689080814311,
+    "reward": 0.2788710672424429
+   },
+   "k3": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.8,
+    "file_precision": 0.6666666666666666,
+    "file_recall": 1.0,
+    "line_f05": 0.07631174930009935,
+    "reward": 0.6228935247900298
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5714285714285715,
+    "file_precision": 0.4,
+    "file_recall": 1.0,
+    "line_f05": 0.0346240524482688,
+    "reward": 0.2961015014487664
+   },
+   "n_docs": 77,
+   "n_gold_files": 2,
+   "top": [
+    "jmclient/jmclient/wallet_service.py",
+    "jmclient/jmclient/wallet_rpc.py",
+    "jmclient/jmclient/blockchaininterface.py",
+    "jmclient/jmclient/configure.py",
+    "scripts/joinmarket-qt.py"
+   ]
+  },
+  {
+   "id": "Netflix__metaflow-2141",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 400,
+   "n_gold_files": 1,
+   "top": [
+    "metaflow/metaflow_config.py",
+    "metaflow/plugins/aws/step_functions/step_functions.py",
+    "metaflow/plugins/aws/step_functions/step_functions_cli.py",
+    "metaflow/__init__.py",
+    "metaflow/cmd/configure_cmd.py"
+   ]
+  },
+  {
+   "id": "Open-MSS__MSS-1967",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 165,
+   "n_gold_files": 3,
+   "top": [
+    "mslib/mscolab/migrations/env.py",
+    "mslib/utils/config.py",
+    "mslib/msui/wms_control.py",
+    "mslib/utils/migration/config_before_nine.py",
+    "mslib/utils/migration/config_before_eight.py"
+   ]
+  },
+  {
+   "id": "OpenEnergyPlatform__open-MaStR-598",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.6149137451307735,
+    "reward": 0.884474123539232
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.14676583875680702,
+    "reward": 0.5773630849603755
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.11906044607262149,
+    "reward": 0.28571813382178646
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.08383278962142478,
+    "reward": 0.19181650355309413
+   },
+   "n_docs": 46,
+   "n_gold_files": 1,
+   "top": [
+    "open_mastr/xml_download/utils_write_to_database.py",
+    "open_mastr/soap_api/download.py",
+    "open_mastr/mastr.py",
+    "open_mastr/xml_download/utils_download_bulk.py",
+    "open_mastr/utils/helpers.py"
+   ]
+  },
+  {
+   "id": "SYSTRAN__faster-whisper-1141",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.002973005113568795,
+    "reward": 0.7008919015340707
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.0025383287643415578,
+    "reward": 0.5340948319626357
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.002417561164297457,
+    "reward": 0.2507252683492892
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0020436524155971547,
+    "reward": 0.16727976239134584
+   },
+   "n_docs": 10,
+   "n_gold_files": 1,
+   "top": [
+    "faster_whisper/transcribe.py",
+    "faster_whisper/vad.py",
+    "faster_whisper/audio.py",
+    "faster_whisper/utils.py",
+    "faster_whisper/tokenizer.py"
+   ]
+  },
+  {
+   "id": "SYSTRAN__faster-whisper-1157",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.010438413361169102,
+    "reward": 0.7031315240083508
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.008968609865470852,
+    "reward": 0.5360239162929746
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.007722007722007724,
+    "reward": 0.2523166023166023
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.007256894049346881,
+    "reward": 0.16884373488147075
+   },
+   "n_docs": 10,
+   "n_gold_files": 1,
+   "top": [
+    "faster_whisper/transcribe.py",
+    "faster_whisper/tokenizer.py",
+    "faster_whisper/vad.py",
+    "faster_whisper/utils.py",
+    "docker/infer.py"
+   ]
+  },
+  {
+   "id": "SYSTRAN__faster-whisper-1198",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.001580444631756401,
+    "reward": 0.2504741333895269
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0013177545462531846,
+    "reward": 0.16706199303054264
+   },
+   "n_docs": 10,
+   "n_gold_files": 1,
+   "top": [
+    "faster_whisper/transcribe.py",
+    "faster_whisper/audio.py",
+    "faster_whisper/vad.py",
+    "faster_whisper/utils.py",
+    "faster_whisper/tokenizer.py"
+   ]
+  },
+  {
+   "id": "ShishirPatil__gorilla-754",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.0036416605972323375,
+    "reward": 0.7010924981791697
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.0020120724346076456,
+    "reward": 0.5339369550637156
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0008965393580778196,
+    "reward": 0.25026896180742336
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0005912262031453234,
+    "reward": 0.1668440345276103
+   },
+   "n_docs": 199,
+   "n_gold_files": 1,
+   "top": [
+    "berkeley-function-call-leaderboard/bfcl/model_handler/oss_model/base_oss_handler.py",
+    "berkeley-function-call-leaderboard/bfcl/_llm_response_generation.py",
+    "berkeley-function-call-leaderboard/bfcl/model_handler/base_handler.py",
+    "berkeley-function-call-leaderboard/bfcl/__main__.py",
+    "berkeley-function-call-leaderboard/bfcl/model_handler/proprietary_model/gemini.py"
+   ]
+  },
+  {
+   "id": "Standard-Labs__real-intent-27",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 1.0,
+    "file_recall": 0.5,
+    "line_f05": 0.43269230769230776,
+    "reward": 0.46314102564102566
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.5,
+    "file_recall": 0.5,
+    "line_f05": 0.08211678832116788,
+    "reward": 0.27463503649635035
+   },
+   "k3": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.8,
+    "file_precision": 0.6666666666666666,
+    "file_recall": 1.0,
+    "line_f05": 0.11749347258485639,
+    "reward": 0.6352480417754569
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5714285714285715,
+    "file_precision": 0.4,
+    "file_recall": 1.0,
+    "line_f05": 0.054086538461538464,
+    "reward": 0.3019402472527473
+   },
+   "n_docs": 19,
+   "n_gold_files": 2,
+   "top": [
+    "bigdbm/validate/email.py",
+    "bigdbm/schemas.py",
+    "bigdbm/validate/phone.py",
+    "bigdbm/validate/simple.py",
+    "bigdbm/client.py"
+   ]
+  },
+  {
+   "id": "TagStudioDev__TagStudio-735",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 96,
+   "n_gold_files": 2,
+   "top": [
+    "tagstudio/src/core/library/json/library.py",
+    "tagstudio/src/qt/ts_qt.py",
+    "tagstudio/src/core/library/alchemy/library.py",
+    "tagstudio/src/qt/helpers/vendored/pydub/audio_segment.py",
+    "tagstudio/src/core/ts_core.py"
+   ]
+  },
+  {
+   "id": "TransformerLensOrg__TransformerLens-333",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 1.0,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.04583333333333333,
+    "reward": 0.26375
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.8,
+    "file_precision": 1.0,
+    "file_recall": 0.6666666666666666,
+    "line_f05": 0.03429289026275116,
+    "reward": 0.41028786707882536
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.6666666666666666,
+    "file_recall": 0.6666666666666666,
+    "line_f05": 0.021401012780323123,
+    "reward": 0.33975363716743023
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.4,
+    "file_recall": 0.6666666666666666,
+    "line_f05": 0.01638965835641736,
+    "reward": 0.2549168975069252
+   },
+   "n_docs": 21,
+   "n_gold_files": 3,
+   "top": [
+    "transformer_lens/HookedTransformer.py",
+    "transformer_lens/utils.py",
+    "transformer_lens/loading_from_pretrained.py",
+    "transformer_lens/HookedTransformerConfig.py",
+    "transformer_lens/components.py"
+   ]
+  },
+  {
+   "id": "airbnb__knowledge-repo-558",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 144,
+   "n_gold_files": 1,
+   "top": [
+    "knowledge_repo/app/config_defaults.py",
+    "knowledge_repo/app/templates/post_editor_base.html",
+    "knowledge_repo/app/templates/markdown-rendered.html",
+    "knowledge_repo/config_defaults.py",
+    "knowledge_repo/app/routes/editor.py"
+   ]
+  },
+  {
+   "id": "alexa-pi__AlexaPi-188",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 1.0,
+    "file_recall": 0.5,
+    "line_f05": 0.13848697809011987,
+    "reward": 0.3748794267603693
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.5,
+    "file_recall": 0.5,
+    "line_f05": 0.10796003867225268,
+    "reward": 0.2823880116016758
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.4,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 0.5,
+    "line_f05": 0.09798186604270254,
+    "reward": 0.22939455981281076
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.28571428571428575,
+    "file_precision": 0.2,
+    "file_recall": 0.5,
+    "line_f05": 0.061592204449347314,
+    "reward": 0.16133480419194707
+   },
+   "n_docs": 27,
+   "n_gold_files": 2,
+   "top": [
+    "src/main.py",
+    "src/alexapi/device_platforms/magicmirrorplatform.py",
+    "src/auth_web.py",
+    "src/alexapi/tunein.py",
+    "src/alexapi/playback_handlers/soxhandler.py"
+   ]
+  },
+  {
+   "id": "avantifellows__quiz-backend-84",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.3333333333333333,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.0042158516020236085,
+    "reward": 0.16793142214727375
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.4,
+    "file_recall": 0.6666666666666666,
+    "line_f05": 0.0684931506849315,
+    "reward": 0.2705479452054794
+   },
+   "n_docs": 17,
+   "n_gold_files": 3,
+   "top": [
+    "app/scripts/update_specific_user_ids.py",
+    "app/scripts/find_and_replace_some_text_in_all_quizzes.py",
+    "app/models.py",
+    "app/routers/sessions.py",
+    "app/schemas.py"
+   ]
+  },
+  {
+   "id": "ccxt__ccxt-24388",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 4713,
+   "n_gold_files": 1,
+   "top": [
+    "build/transpile.js",
+    "python/ccxt/pro/binance.py",
+    "python/ccxt/pro/bitmex.py",
+    "php/pro/binance.php",
+    "python/ccxt/async_support/base/ws/aiohttp_client.py"
+   ]
+  },
+  {
+   "id": "cupy__cupy-3730",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 1.0,
+    "file_recall": 0.2,
+    "line_f05": 0.018802041364491002,
+    "reward": 0.17230727907601398
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.28571428571428575,
+    "file_precision": 0.5,
+    "file_recall": 0.2,
+    "line_f05": 0.010211524434719182,
+    "reward": 0.14592060018755862
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.25,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 0.2,
+    "line_f05": 0.005469177279474959,
+    "reward": 0.1266407531838425
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.4000000000000001,
+    "file_precision": 0.4,
+    "file_recall": 0.4,
+    "line_f05": 0.012977382276603637,
+    "reward": 0.20389321468298113
+   },
+   "n_docs": 292,
+   "n_gold_files": 5,
+   "top": [
+    "cupy/cuda/cufft.pyx",
+    "cupy/cutensor.pyx",
+    "cupy/cuda/memory.pyx",
+    "cupy/fft/fft.py",
+    "cupyx/scipy/fft/fft.py"
+   ]
+  },
+  {
+   "id": "cython__cython-6508",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 167,
+   "n_gold_files": 1,
+   "top": [
+    "Cython/Compiler/Nodes.py",
+    "Cython/Compiler/Code.py",
+    "Cython/Compiler/ExprNodes.py",
+    "runtests.py",
+    "Cython/Build/Dependencies.py"
+   ]
+  },
+  {
+   "id": "dmlc__dgl-5240",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.002320185614849188,
+    "reward": 0.5340293890177881
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0018601190476190475,
+    "reward": 0.2505580357142857
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0013213530655391118,
+    "reward": 0.1670630725863284
+   },
+   "n_docs": 710,
+   "n_gold_files": 1,
+   "top": [
+    "python/dgl/dataloading/dataloader.py",
+    "python/dgl/frame.py",
+    "tutorials/models/1_gnn/9_gat.py",
+    "tutorials/models/4_old_wines/7_transformer.py",
+    "tutorials/models/1_gnn/1_gcn.py"
+   ]
+  },
+  {
+   "id": "explodinggradients__ragas-1627",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.00646830530401035,
+    "reward": 0.7019404915912031
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.004003202562049639,
+    "reward": 0.5345342941019482
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0019193857965451055,
+    "reward": 0.25057581573896354
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0008952551477170994,
+    "reward": 0.16693524321098183
+   },
+   "n_docs": 80,
+   "n_gold_files": 1,
+   "top": [
+    "src/ragas/metrics/_noise_sensitivity.py",
+    "src/ragas/metrics/__init__.py",
+    "src/ragas/metrics/_faithfulness.py",
+    "src/ragas/testset/synthesizers/generate.py",
+    "src/ragas/metrics/_answer_correctness.py"
+   ]
+  },
+  {
+   "id": "flet-dev__flet-4373",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.012919896640826874,
+    "reward": 0.703875968992248
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.007444168734491314,
+    "reward": 0.5355665839536807
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.004588559192413582,
+    "reward": 0.2513765677577241
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0022304832713754643,
+    "reward": 0.1673358116480793
+   },
+   "n_docs": 605,
+   "n_gold_files": 1,
+   "top": [
+    "sdk/python/packages/flet/src/flet/core/markdown.py",
+    "sdk/python/packages/flet-cli/src/flet_cli/commands/run.py",
+    "sdk/python/packages/flet/src/flet/core/control.py",
+    "sdk/python/packages/flet-cli/src/flet_cli/commands/build.py",
+    "packages/flet/lib/src/controls/markdown.dart"
+   ]
+  },
+  {
+   "id": "flet-dev__flet-4388",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.057952350289761756,
+    "reward": 0.7173857050869286
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.04830917874396135,
+    "reward": 0.5478260869565217
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.04486540378863411,
+    "reward": 0.2634596211365902
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0330760749724366,
+    "reward": 0.17658948915839767
+   },
+   "n_docs": 605,
+   "n_gold_files": 1,
+   "top": [
+    "sdk/python/packages/flet-cli/src/flet_cli/commands/build.py",
+    "sdk/python/packages/flet-cli/src/flet_cli/commands/pack.py",
+    "server/commands/server.go",
+    "client/windows/runner/win32_window.cpp",
+    "sdk/python/packages/flet-cli/src/flet_cli/commands/run.py"
+   ]
+  },
+  {
+   "id": "flet-dev__flet-4425",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.05402160864345739,
+    "reward": 0.7162064825930372
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.031228313671061762,
+    "reward": 0.5427018274346519
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.005878510777269758,
+    "reward": 0.25176355323318095
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.004587623610969517,
+    "reward": 0.16804295374995754
+   },
+   "n_docs": 616,
+   "n_gold_files": 1,
+   "top": [
+    "sdk/python/packages/flet/src/flet/core/date_picker.py",
+    "sdk/python/packages/flet/src/flet/core/time_picker.py",
+    "sdk/python/packages/flet/src/flet/core/page.py",
+    "sdk/python/packages/flet/src/flet/__init__.py",
+    "sdk/python/packages/flet/src/flet/core/control.py"
+   ]
+  },
+  {
+   "id": "fortra__impacket-1858",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 100,
+   "n_gold_files": 1,
+   "top": [
+    "impacket/dcerpc/v5/epm.py",
+    "impacket/dcerpc/v5/dcom/wmi.py",
+    "impacket/structure.py",
+    "impacket/ntlm.py",
+    "impacket/smb.py"
+   ]
+  },
+  {
+   "id": "fractal-analytics-platform__fractal-tasks-core-889",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.019857029388403495,
+    "reward": 0.7059571088165211
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.009861932938856014,
+    "reward": 0.5362919132149901
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0072025352924229335,
+    "reward": 0.2521607605877269
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.004777374355054462,
+    "reward": 0.16809987897318301
+   },
+   "n_docs": 54,
+   "n_gold_files": 1,
+   "top": [
+    "fractal_tasks_core/tasks/cellpose_segmentation.py",
+    "fractal_tasks_core/tasks/napari_workflows_wrapper.py",
+    "fractal_tasks_core/tasks/cellpose_utils.py",
+    "fractal_tasks_core/roi/v1_overlaps.py",
+    "fractal_tasks_core/cellvoyager/metadata.py"
+   ]
+  },
+  {
+   "id": "freedomofpress__securedrop-client-944",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 1.0,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.0028473804100227792,
+    "reward": 0.25085421412300685
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.4,
+    "file_precision": 0.5,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.0023212627669452184,
+    "reward": 0.20069637883008357
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.6666666666666666,
+    "file_recall": 0.6666666666666666,
+    "line_f05": 0.002103049421661409,
+    "reward": 0.3339642481598317
+   },
+   "k5": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.7499999999999999,
+    "file_precision": 0.6,
+    "file_recall": 1.0,
+    "line_f05": 0.002680007146685724,
+    "reward": 0.5758040021440056
+   },
+   "n_docs": 32,
+   "n_gold_files": 3,
+   "top": [
+    "securedrop_client/logic.py",
+    "securedrop_client/gui/main.py",
+    "securedrop_client/gui/widgets.py",
+    "securedrop_client/storage.py",
+    "securedrop_client/queue.py"
+   ]
+  },
+  {
+   "id": "fulcrumgenomics__prymer-99",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.16198704103671707,
+    "reward": 0.7485961123110151
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.11664074650077762,
+    "reward": 0.5683255572835666
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.05172413793103449,
+    "reward": 0.2655172413793103
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.033185840707964605,
+    "reward": 0.17662241887905605
+   },
+   "n_docs": 27,
+   "n_gold_files": 1,
+   "top": [
+    "prymer/offtarget/offtarget_detector.py",
+    "prymer/api/picking.py",
+    "prymer/primer3/primer3.py",
+    "prymer/offtarget/bwa.py",
+    "prymer/api/span.py"
+   ]
+  },
+  {
+   "id": "gammasim__simtools-1183",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 98,
+   "n_gold_files": 3,
+   "top": [
+    "simtools/applications/simulate_light_emission.py",
+    "simtools/applications/validate_camera_fov.py",
+    "simtools/model/array_model.py",
+    "simtools/model/site_model.py",
+    "simtools/applications/generate_corsika_histograms.py"
+   ]
+  },
+  {
+   "id": "instructor-ai__instructor-1254",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.0017979144192736426,
+    "reward": 0.5338727076591154
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0014330753797649756,
+    "reward": 0.2504299226139295
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0009950248756218907,
+    "reward": 0.16696517412935324
+   },
+   "n_docs": 44,
+   "n_gold_files": 1,
+   "top": [
+    "instructor/utils.py",
+    "instructor/retry.py",
+    "instructor/cli/usage.py",
+    "make_sitemap.py",
+    "make_desc.py"
+   ]
+  },
+  {
+   "id": "intelowlproject__GreedyBear-397",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 1.0,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.16612200435729846,
+    "reward": 0.29983660130718953
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.4,
+    "file_precision": 0.5,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.11034732272069464,
+    "reward": 0.2331041968162084
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.6666666666666666,
+    "file_recall": 0.6666666666666666,
+    "line_f05": 0.11466408268733848,
+    "reward": 0.36773255813953487
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.4,
+    "file_recall": 0.6666666666666666,
+    "line_f05": 0.0855009633911368,
+    "reward": 0.27565028901734107
+   },
+   "n_docs": 93,
+   "n_gold_files": 3,
+   "top": [
+    "api/views.py",
+    "frontend/src/components/feeds/Feeds.jsx",
+    "api/serializers.py",
+    "greedybear/cronjobs/attacks.py",
+    "greedybear/cronjobs/log4pot.py"
+   ]
+  },
+  {
+   "id": "internetarchive__openlibrary-3196",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.25,
+    "file_precision": 0.2,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.0012367054167697256,
+    "reward": 0.12537101162503092
+   },
+   "n_docs": 851,
+   "n_gold_files": 3,
+   "top": [
+    "webpack.config.js",
+    "openlibrary/macros/Subnavigation.html",
+    "openlibrary/macros/NavigationDev.html",
+    "openlibrary/plugins/upstream/utils.py",
+    "openlibrary/templates/site/head.html"
+   ]
+  },
+  {
+   "id": "internetarchive__openlibrary-7929",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 1.0,
+    "file_recall": 0.2,
+    "line_f05": 0.010663822980538524,
+    "reward": 0.16986581356082825
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5714285714285715,
+    "file_precision": 1.0,
+    "file_recall": 0.4,
+    "line_f05": 0.011244873660537108,
+    "reward": 0.2890877478124469
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.7499999999999999,
+    "file_precision": 1.0,
+    "file_recall": 0.6,
+    "line_f05": 0.018765471532380416,
+    "reward": 0.38062964145971406
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6,
+    "file_precision": 0.6,
+    "file_recall": 0.6,
+    "line_f05": 0.015348442296388216,
+    "reward": 0.30460453268891646
+   },
+   "n_docs": 879,
+   "n_gold_files": 5,
+   "top": [
+    "openlibrary/plugins/upstream/borrow.py",
+    "openlibrary/core/lending.py",
+    "openlibrary/core/models.py",
+    "openlibrary/core/ia.py",
+    "openlibrary/plugins/openlibrary/home.py"
+   ]
+  },
+  {
+   "id": "ivadomed__ivadomed-1081",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.3333333333333333,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.0018264840182648401,
+    "reward": 0.16721461187214612
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.25,
+    "file_precision": 0.2,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.0009246417013407304,
+    "reward": 0.1252773925104022
+   },
+   "n_docs": 56,
+   "n_gold_files": 3,
+   "top": [
+    "ivadomed/scripts/download_data.py",
+    "ivadomed/testing.py",
+    "ivadomed/main.py",
+    "ivadomed/scripts/automate_training.py",
+    "ivadomed/loader/utils.py"
+   ]
+  },
+  {
+   "id": "jobatabs__textec-53",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.029850746268656712,
+    "reward": 0.1756218905472637
+   },
+   "n_docs": 16,
+   "n_gold_files": 1,
+   "top": [
+    "src/templates/index.html",
+    "src/templates/new.html",
+    "src/templates/edit.html",
+    "src/db_helper.py",
+    "src/repositories/reference_repository.py"
+   ]
+  },
+  {
+   "id": "justin13601__ACES-145",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.3333333333333333,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.01531002806838479,
+    "reward": 0.1712596750871821
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.4,
+    "file_recall": 0.6666666666666666,
+    "line_f05": 0.022271714922049,
+    "reward": 0.2566815144766147
+   },
+   "n_docs": 12,
+   "n_gold_files": 3,
+   "top": [
+    "src/aces/configs/__init__.py",
+    "src/aces/__main__.py",
+    "src/aces/predicates.py",
+    "src/aces/config.py",
+    "src/aces/utils.py"
+   ]
+  },
+  {
+   "id": "kiasambrook__tfl-live-tracker-7",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.5,
+    "file_recall": 0.5,
+    "line_f05": 0.34391534391534395,
+    "reward": 0.3531746031746032
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.4,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 0.5,
+    "line_f05": 0.27426160337552746,
+    "reward": 0.28227848101265823
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.28571428571428575,
+    "file_precision": 0.2,
+    "file_recall": 0.5,
+    "line_f05": 0.23131672597864766,
+    "reward": 0.21225216065073715
+   },
+   "n_docs": 9,
+   "n_gold_files": 2,
+   "top": [
+    "app/ui/cli_ui.py",
+    "app/api/tfl_api.py",
+    "app/main.py",
+    "app/config.py",
+    "app/api/__init__.py"
+   ]
+  },
+  {
+   "id": "langchain-ai__langgraph-2571",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.03433703116745905,
+    "reward": 0.7103011093502377
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.0192935589195607,
+    "reward": 0.5391214010092016
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.013070581138145987,
+    "reward": 0.2539211743414438
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.005899972769356449,
+    "reward": 0.1684366584974736
+   },
+   "n_docs": 121,
+   "n_gold_files": 1,
+   "top": [
+    "libs/checkpoint-postgres/langgraph/checkpoint/postgres/aio.py",
+    "libs/checkpoint-postgres/langgraph/store/postgres/aio.py",
+    "libs/checkpoint-postgres/langgraph/checkpoint/postgres/__init__.py",
+    "libs/checkpoint-postgres/langgraph/store/postgres/base.py",
+    "libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/aio.py"
+   ]
+  },
+  {
+   "id": "langchain-ai__langgraph-2724",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 125,
+   "n_gold_files": 1,
+   "top": [
+    "libs/langgraph/langgraph/prebuilt/chat_agent_executor.py",
+    "libs/sdk-py/langgraph_sdk/client.py",
+    "libs/langgraph/langgraph/types.py",
+    "libs/cli/langgraph_cli/cli.py",
+    "libs/cli/langgraph_cli/config.py"
+   ]
+  },
+  {
+   "id": "langchain-ai__langgraph-2735",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.10204081632653061,
+    "reward": 0.7306122448979592
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.052212829438090504,
+    "reward": 0.5489971821647605
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.03060332264645876,
+    "reward": 0.25918099679393763
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.017590886245602278,
+    "reward": 0.17194393254034737
+   },
+   "n_docs": 125,
+   "n_gold_files": 1,
+   "top": [
+    "libs/checkpoint/langgraph/checkpoint/serde/jsonplus.py",
+    "libs/langgraph/langgraph/types.py",
+    "libs/langgraph/langgraph/prebuilt/chat_agent_executor.py",
+    "libs/langgraph/langgraph/prebuilt/tool_validator.py",
+    "libs/langgraph/langgraph/graph/state.py"
+   ]
+  },
+  {
+   "id": "mathesar-foundation__mathesar-3117",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 1060,
+   "n_gold_files": 1,
+   "top": [
+    "mathesar/api/db/permissions/table_settings.py",
+    "mathesar/api/ui/permissions/database_role.py",
+    "mathesar/api/ui/serializers/users.py",
+    "mathesar/api/ui/permissions/schema_role.py",
+    "mathesar/api/permission_conditions.py"
+   ]
+  },
+  {
+   "id": "micropython__micropython-lib-947",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.01149425287356322,
+    "reward": 0.7034482758620689
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.0018917896329928114,
+    "reward": 0.5339008702232312
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.000942151874882231,
+    "reward": 0.25028264556246466
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0006172077521293668,
+    "reward": 0.1668518289923055
+   },
+   "n_docs": 389,
+   "n_gold_files": 1,
+   "top": [
+    "python-ecosys/requests/requests/__init__.py",
+    "unix-ffi/cgi/cgi.py",
+    "unix-ffi/http.client/http/client.py",
+    "unix-ffi/email.message/email/message.py",
+    "unix-ffi/email.feedparser/email/feedparser.py"
+   ]
+  },
+  {
+   "id": "nautobot__nautobot-6364",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 1214,
+   "n_gold_files": 4,
+   "top": [
+    "nautobot/core/settings.py",
+    "nautobot/extras/api/views.py",
+    "nautobot/core/views/__init__.py",
+    "nautobot/extras/signals.py",
+    "nautobot/core/api/views.py"
+   ]
+  },
+  {
+   "id": "nautobot__nautobot-6837",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 1307,
+   "n_gold_files": 5,
+   "top": [
+    "nautobot/core/settings.py",
+    "nautobot/core/views/__init__.py",
+    "nautobot/ipam/lookups.py",
+    "tasks.py",
+    "nautobot/core/models/query_functions.py"
+   ]
+  },
+  {
+   "id": "netbox-community__netbox-7676",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.004003202562049639,
+    "reward": 0.7012009607686149
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.002061855670103093,
+    "reward": 0.5339518900343643
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0006571165724799579,
+    "reward": 0.250197134971744
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0005336748852598996,
+    "reward": 0.16682676913224465
+   },
+   "n_docs": 657,
+   "n_gold_files": 1,
+   "top": [
+    "netbox/netbox/authentication.py",
+    "netbox/users/admin.py",
+    "netbox/netbox/views/generic.py",
+    "netbox/netbox/api/authentication.py",
+    "netbox/netbox/api/views.py"
+   ]
+  },
+  {
+   "id": "okta__okta-jwt-verifier-python-59",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.45741324921135645,
+    "reward": 0.8372239747634069
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.08366993652625504,
+    "reward": 0.5584343142912098
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0737913486005089,
+    "reward": 0.2721374045801527
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.06301607996523251,
+    "reward": 0.18557149065623643
+   },
+   "n_docs": 8,
+   "n_gold_files": 1,
+   "top": [
+    "okta_jwt_verifier/jwt_utils.py",
+    "okta_jwt_verifier/jwt_verifier.py",
+    "okta_jwt_verifier/request_executor.py",
+    "okta_jwt_verifier/config_validator.py",
+    "okta_jwt_verifier/__init__.py"
+   ]
+  },
+  {
+   "id": "oppia__oppia-14784",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 2670,
+   "n_gold_files": 4,
+   "top": [
+    "core/templates/pages/contributor-dashboard-page/modal-templates/translation-modal.component.html",
+    "core/templates/pages/contributor-dashboard-page/translation-opportunities/translation-opportunities.component.ts",
+    "core/templates/pages/contributor-dashboard-page/contributor-dashboard-page.component.html",
+    "core/templates/pages/contributor-dashboard-page/translation-opportunities/translation-opportunities.component.html",
+    "core/templates/pages/contributor-dashboard-page/contributions-and-review/contributions-and-review.component.ts"
+   ]
+  },
+  {
+   "id": "paperless-ngx__paperless-ngx-1227",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 1.0,
+    "file_recall": 0.5,
+    "line_f05": 0.039208364451082896,
+    "reward": 0.34509584266865817
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.038814396612561745,
+    "reward": 0.7116443189837686
+   },
+   "k3": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.8,
+    "file_precision": 0.6666666666666666,
+    "file_recall": 1.0,
+    "line_f05": 0.029054410987849975,
+    "reward": 0.608716323296355
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5714285714285715,
+    "file_precision": 0.4,
+    "file_recall": 1.0,
+    "line_f05": 0.015324602953468934,
+    "reward": 0.2903116666003264
+   },
+   "n_docs": 342,
+   "n_gold_files": 2,
+   "top": [
+    "src/paperless/settings.py",
+    "gunicorn.conf.py",
+    "src-ui/src/app/components/app-frame/app-frame.component.html",
+    "src/documents/views.py",
+    "src/paperless/workers.py"
+   ]
+  },
+  {
+   "id": "phidatahq__phidata-1562",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.03467899697670283,
+    "reward": 0.5437370324263442
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.028118240807498196,
+    "reward": 0.25843547224224944
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.019851369235467778,
+    "reward": 0.172622077437307
+   },
+   "n_docs": 1232,
+   "n_gold_files": 1,
+   "top": [
+    "phi/model/vertexai/gemini.py",
+    "phi/model/google/gemini.py",
+    "phi/llm/vertexai/gemini.py",
+    "phi/llm/google/gemini.py",
+    "phi/tools/function.py"
+   ]
+  },
+  {
+   "id": "phidatahq__phidata-1583",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 1237,
+   "n_gold_files": 1,
+   "top": [
+    "cookbook/assistants/python_assistant_w_instructions.py",
+    "phi/memory/db/postgres.py",
+    "phi/workflow/workflow.py",
+    "phi/storage/agent/sqlite.py",
+    "phi/storage/workflow/sqlite.py"
+   ]
+  },
+  {
+   "id": "phidatahq__phidata-1589",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.03759398496240601,
+    "reward": 0.5446115288220551
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.023696682464454978,
+    "reward": 0.2571090047393365
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0021729682746631897,
+    "reward": 0.16731855714906566
+   },
+   "n_docs": 1237,
+   "n_gold_files": 1,
+   "top": [
+    "cookbook/chunking/recursive_chunking.py",
+    "phi/document/chunking/recursive.py",
+    "phi/utils/filesystem.py",
+    "cookbook/chunking/agentic_chunking.py",
+    "phi/vectordb/pgvector/pgvector.py"
+   ]
+  },
+  {
+   "id": "pm4-graders__3ES-72",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.3333333333333333,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.31662995594713655,
+    "reward": 0.2616556534508076
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.4,
+    "file_recall": 0.6666666666666666,
+    "line_f05": 0.32331975560081466,
+    "reward": 0.34699592668024437
+   },
+   "n_docs": 46,
+   "n_gold_files": 3,
+   "top": [
+    "frontend/cypress/support/e2e.js",
+    "frontend/cypress/support/commands.js",
+    "cv/DigitRecognizer.py",
+    "frontend/src/main.js",
+    "cv/app.py"
+   ]
+  },
+  {
+   "id": "prowler-cloud__prowler-5930",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 2661,
+   "n_gold_files": 1,
+   "top": [
+    "contrib/wazuh/prowler-wrapper.py",
+    "prowler/lib/logger.py",
+    "prowler/config/config.py",
+    "util/prowler_check_kreator/prowler_check_kreator.py",
+    "prowler/lib/check/check.py"
+   ]
+  },
+  {
+   "id": "prowler-cloud__prowler-5933",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 2661,
+   "n_gold_files": 1,
+   "top": [
+    "prowler/providers/aws/services/cloudtrail/cloudtrail_threat_detection_privilege_escalation/cloudtrail_threat_detection_privilege_escalation.py",
+    "prowler/providers/aws/services/cloudtrail/cloudtrail_threat_detection_enumeration/cloudtrail_threat_detection_enumeration.py",
+    "prowler/providers/aws/services/cloudtrail/cloudtrail_threat_detection_privilege_escalation/__init__.py",
+    "prowler/providers/aws/services/cloudtrail/cloudtrail_threat_detection_enumeration/__init__.py",
+    "prowler/providers/aws/services/cloudtrail/cloudtrail_threat_detection_llm_jacking/cloudtrail_threat_detection_llm_jacking.py"
+   ]
+  },
+  {
+   "id": "prowler-cloud__prowler-6119",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.046632124352331605,
+    "reward": 0.5473229706390328
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.039858281665190426,
+    "reward": 0.26195748449955714
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.03427265803503428,
+    "reward": 0.17694846407717696
+   },
+   "n_docs": 2677,
+   "n_gold_files": 1,
+   "top": [
+    "prowler/providers/aws/services/wafv2/wafv2_webacl_with_rules/wafv2_webacl_with_rules.py",
+    "prowler/providers/aws/services/wafv2/wafv2_service.py",
+    "prowler/providers/aws/services/wafv2/wafv2_webacl_rule_logging_enabled/wafv2_webacl_rule_logging_enabled.py",
+    "prowler/providers/aws/services/waf/waf_global_webacl_with_rules/waf_global_webacl_with_rules.py",
+    "prowler/providers/aws/services/waf/waf_regional_webacl_with_rules/waf_regional_webacl_with_rules.py"
+   ]
+  },
+  {
+   "id": "pulp__pulp_rpm-3224",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 1.0,
+    "file_recall": 0.5,
+    "line_f05": 0.00955180014695077,
+    "reward": 0.33619887337741855
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.5,
+    "file_recall": 0.5,
+    "line_f05": 0.0058871479032696315,
+    "reward": 0.2517661443709809
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.4,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 0.5,
+    "line_f05": 0.005084082909659757,
+    "reward": 0.20152522487289795
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5714285714285715,
+    "file_precision": 0.4,
+    "file_recall": 1.0,
+    "line_f05": 0.01918691952616651,
+    "reward": 0.2914703615721357
+   },
+   "n_docs": 119,
+   "n_gold_files": 2,
+   "top": [
+    "pulp_rpm/app/tasks/synchronizing.py",
+    "pulp_rpm/app/depsolving.py",
+    "pulp_rpm/app/advisory.py",
+    "pulp_rpm/app/tasks/publishing.py",
+    "pulp_rpm/app/models/repository.py"
+   ]
+  },
+  {
+   "id": "pydantic__pydantic-10210",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 103,
+   "n_gold_files": 1,
+   "top": [
+    "pydantic/types.py",
+    "pydantic/fields.py",
+    "pydantic/main.py",
+    "pydantic/type_adapter.py",
+    "pydantic/config.py"
+   ]
+  },
+  {
+   "id": "pydantic__pydantic-10601",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.00031248046997062683,
+    "reward": 0.5334270774743245
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0002469257741123018,
+    "reward": 0.25007407773223367
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0001983103954309285,
+    "reward": 0.16672615978529595
+   },
+   "n_docs": 104,
+   "n_gold_files": 1,
+   "top": [
+    "pydantic/types.py",
+    "pydantic/networks.py",
+    "pydantic/config.py",
+    "pydantic/version.py",
+    "pydantic/v1/schema.py"
+   ]
+  },
+  {
+   "id": "pydantic__pydantic-10789",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.011023622047244094,
+    "reward": 0.5366404199475066
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.007206094296891085,
+    "reward": 0.2521618282890673
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.003916303009958599,
+    "reward": 0.16784155756965427
+   },
+   "n_docs": 104,
+   "n_gold_files": 1,
+   "top": [
+    "pydantic/type_adapter.py",
+    "pydantic/_internal/_generate_schema.py",
+    "pydantic/main.py",
+    "pydantic/functional_validators.py",
+    "pydantic/types.py"
+   ]
+  },
+  {
+   "id": "pylint-dev__pylint-10075",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.0025616628851643118,
+    "reward": 0.7007684988655493
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.002190923317683881,
+    "reward": 0.5339906103286385
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0013539128080151638,
+    "reward": 0.25040617384240454
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.000777864207134126,
+    "reward": 0.16690002592880693
+   },
+   "n_docs": 174,
+   "n_gold_files": 1,
+   "top": [
+    "pylint/checkers/variables.py",
+    "pylint/checkers/base/basic_error_checker.py",
+    "pylint/checkers/refactoring/refactoring_checker.py",
+    "pylint/checkers/utils.py",
+    "pylint/checkers/classes/class_checker.py"
+   ]
+  },
+  {
+   "id": "rapidsai__dask-cuda-98",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.03736150476681267,
+    "reward": 0.5445417847633771
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.029465555781345253,
+    "reward": 0.25883966673440356
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.025274533728429496,
+    "reward": 0.17424902678519552
+   },
+   "n_docs": 10,
+   "n_gold_files": 1,
+   "top": [
+    "versioneer.py",
+    "dask_cuda/device_host_file.py",
+    "dask_cuda/_version.py",
+    "dask_cuda/dgx.py",
+    "dask_cuda/dask_cuda_worker.py"
+   ]
+  },
+  {
+   "id": "rucio__rucio-4930",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.08362504861921433,
+    "reward": 0.7250875145857643
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.06637851188638469,
+    "reward": 0.5532468868992487
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.02712249274631008,
+    "reward": 0.258136747823893
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.01658055062851855,
+    "reward": 0.17164083185522225
+   },
+   "n_docs": 534,
+   "n_gold_files": 1,
+   "top": [
+    "lib/rucio/web/ui/flask/common/utils.py",
+    "lib/rucio/web/ui/flask/bp.py",
+    "lib/rucio/core/oidc.py",
+    "lib/rucio/web/ui/static/base.js",
+    "lib/rucio/web/rest/flaskapi/v1/auth.py"
+   ]
+  },
+  {
+   "id": "rwth-i6__sisyphus-191",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 37,
+   "n_gold_files": 4,
+   "top": [
+    "sisyphus/global_settings.py",
+    "sisyphus/job.py",
+    "sisyphus/job_path.py",
+    "sisyphus/toolkit.py",
+    "sisyphus/tools.py"
+   ]
+  },
+  {
+   "id": "scipy__scipy-21808",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.0003928038337654176,
+    "reward": 0.5334511744834629
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.00037144342916573805,
+    "reward": 0.2501114330287497
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.00035293287216771373,
+    "reward": 0.166772546528317
+   },
+   "n_docs": 1176,
+   "n_gold_files": 1,
+   "top": [
+    "dev.py",
+    "scipy/signal/_signaltools.py",
+    "scipy/_lib/_testutils.py",
+    "scipy/signal/signaltools.py",
+    "scipy/signal/__init__.py"
+   ]
+  },
+  {
+   "id": "scipy__scipy-21912",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.0020727966171959207,
+    "reward": 0.5339551723184921
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0014904906695284088,
+    "reward": 0.25044714720085853
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0011901928112354203,
+    "reward": 0.1670237245100373
+   },
+   "n_docs": 1172,
+   "n_gold_files": 1,
+   "top": [
+    "dev.py",
+    "scipy/integrate/_quadrature.py",
+    "scipy/_lib/_util.py",
+    "scipy/_lib/_array_api.py",
+    "scipy/sparse/_sputils.py"
+   ]
+  },
+  {
+   "id": "scipy__scipy-22106",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.00023220173686899182,
+    "reward": 0.16673632718772738
+   },
+   "n_docs": 1177,
+   "n_gold_files": 1,
+   "top": [
+    "dev.py",
+    "scipy/_lib/_testutils.py",
+    "scipy/sparse/linalg/_dsolve/linsolve.py",
+    "scipy/sparse/_construct.py",
+    "scipy/io/matlab/_mio5_utils.pyx"
+   ]
+  },
+  {
+   "id": "secdev__scapy-4586",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.01016260162601626,
+    "reward": 0.7030487804878048
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.0010584250635055036,
+    "reward": 0.533650860852385
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0006882312456985548,
+    "reward": 0.25020646937370955
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0004951965930474399,
+    "reward": 0.16681522564458093
+   },
+   "n_docs": 363,
+   "n_gold_files": 1,
+   "top": [
+    "scapy/contrib/automotive/doip.py",
+    "scapy/layers/inet6.py",
+    "scapy/layers/inet.py",
+    "scapy/sendrecv.py",
+    "scapy/layers/l2.py"
+   ]
+  },
+  {
+   "id": "sgkit-dev__sgkit-447",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 51,
+   "n_gold_files": 2,
+   "top": [
+    "sgkit/stats/association.py",
+    "sgkit/stats/pca.py",
+    "sgkit/io/bgen/bgen_reader.py",
+    "sgkit/io/plink/plink_reader.py",
+    "sgkit/stats/popgen.py"
+   ]
+  },
+  {
+   "id": "speechbrain__speechbrain-2742",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.007278020378457059,
+    "reward": 0.7021834061135371
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.003684598378776713,
+    "reward": 0.5344387128469663
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.002348520432127759,
+    "reward": 0.2507045561296383
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0007669888019634914,
+    "reward": 0.16689676330725572
+   },
+   "n_docs": 577,
+   "n_gold_files": 1,
+   "top": [
+    "recipes/LibriSpeech/ASR/transformer/train_with_whisper.py",
+    "recipes/CommonVoice/ASR/transformer/train_with_whisper.py",
+    "recipes/LibriSpeech/ASR/CTC/train_with_whisper.py",
+    "speechbrain/inference/ASR.py",
+    "recipes/RescueSpeech/ASR/noise-robust/train.py"
+   ]
+  },
+  {
+   "id": "speechbrain__speechbrain-2760",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.3556485355648536,
+    "reward": 0.8066945606694561
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.05632869449966865,
+    "reward": 0.550231941683234
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.03844414292175486,
+    "reward": 0.26153324287652646
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.025703054127608108,
+    "reward": 0.17437758290494912
+   },
+   "n_docs": 577,
+   "n_gold_files": 1,
+   "top": [
+    "speechbrain/lobes/models/huggingface_transformers/weighted_ssl.py",
+    "speechbrain/lobes/models/huggingface_transformers/whisper.py",
+    "speechbrain/utils/bertscore.py",
+    "speechbrain/lobes/models/huggingface_transformers/wav2vec2.py",
+    "speechbrain/lobes/models/huggingface_transformers/mbart.py"
+   ]
+  },
+  {
+   "id": "streamlit__streamlit-6617",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.4,
+    "file_precision": 0.5,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.0008735150244584206,
+    "reward": 0.20026205450733753
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.3333333333333333,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.0004565376186997808,
+    "reward": 0.1668036279522766
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.25,
+    "file_precision": 0.2,
+    "file_recall": 0.3333333333333333,
+    "line_f05": 0.0003749250149970006,
+    "reward": 0.1251124775044991
+   },
+   "n_docs": 793,
+   "n_gold_files": 3,
+   "top": [
+    "lib/streamlit/runtime/scriptrunner/script_runner.py",
+    "lib/streamlit/runtime/runtime.py",
+    "lib/streamlit/config.py",
+    "lib/streamlit/runtime/caching/cache_resource_api.py",
+    "lib/streamlit/runtime/memory_session_storage.py"
+   ]
+  },
+  {
+   "id": "streamlit__streamlit-8741",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.001352447930754666,
+    "reward": 0.7004057343792264
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.0007448234768359898,
+    "reward": 0.5335567803763841
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0006058403004967891,
+    "reward": 0.25018175209014903
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.000419287211740042,
+    "reward": 0.1667924528301887
+   },
+   "n_docs": 886,
+   "n_gold_files": 1,
+   "top": [
+    "lib/streamlit/runtime/app_session.py",
+    "lib/streamlit/runtime/scriptrunner/script_runner.py",
+    "lib/streamlit/watcher/event_based_path_watcher.py",
+    "lib/streamlit/web/bootstrap.py",
+    "lib/streamlit/elements/write.py"
+   ]
+  },
+  {
+   "id": "streamlit__streamlit-9754",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0006966699177929497,
+    "reward": 0.16687566764200457
+   },
+   "n_docs": 986,
+   "n_gold_files": 1,
+   "top": [
+    "lib/streamlit/web/server/server_util.py",
+    "frontend/lib/src/util/UriUtil.ts",
+    "lib/streamlit/web/server/routes.py",
+    "lib/streamlit/web/server/server.py",
+    "frontend/app/src/connection/WebsocketConnection.tsx"
+   ]
+  },
+  {
+   "id": "tarantool__ansible-cartridge-172",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 19,
+   "n_gold_files": 1,
+   "top": [
+    "library/cartridge_validate_config.py",
+    "library/cartridge_edit_topology.py",
+    "module_utils/helpers.py",
+    "library/cartridge_needs_restart.py",
+    "unit/mock/cartridge.lua"
+   ]
+  },
+  {
+   "id": "traceloop__openllmetry-2577",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 221,
+   "n_gold_files": 3,
+   "top": [
+    "packages/sample-app/sample_app/openai_functions.py",
+    "packages/sample-app/sample_app/pinecone_app.py",
+    "packages/sample-app/sample_app/redis_rag_app.py",
+    "packages/opentelemetry-semantic-conventions-ai/opentelemetry/semconv_ai/__init__.py",
+    "packages/sample-app/sample_app/weaviate_v3.py"
+   ]
+  },
+  {
+   "id": "ultralytics__ultralytics-17499",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.00024948854847562496,
+    "reward": 0.16674151323120937
+   },
+   "n_docs": 141,
+   "n_gold_files": 1,
+   "top": [
+    "ultralytics/engine/predictor.py",
+    "ultralytics/utils/checks.py",
+    "ultralytics/utils/torch_utils.py",
+    "ultralytics/utils/__init__.py",
+    "ultralytics/engine/results.py"
+   ]
+  },
+  {
+   "id": "ultralytics__ultralytics-17872",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "n_docs": 143,
+   "n_gold_files": 1,
+   "top": [
+    "ultralytics/engine/exporter.py",
+    "ultralytics/nn/autobackend.py",
+    "ultralytics/utils/checks.py",
+    "ultralytics/utils/benchmarks.py",
+    "ultralytics/utils/__init__.py"
+   ]
+  },
+  {
+   "id": "ultralytics__ultralytics-18212",
+   "k1": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k2": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.0,
+    "file_precision": 0.0,
+    "file_recall": 0.0,
+    "line_f05": 0.0,
+    "reward": 0.0
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0005030687191870409,
+    "reward": 0.1668175872824228
+   },
+   "n_docs": 143,
+   "n_gold_files": 1,
+   "top": [
+    "ultralytics/utils/torch_utils.py",
+    "ultralytics/nn/tasks.py",
+    "ultralytics/engine/trainer.py",
+    "ultralytics/engine/model.py",
+    "ultralytics/cfg/__init__.py"
+   ]
+  },
+  {
+   "id": "una-auxme__paf-565",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.1549942594718714,
+    "reward": 0.7464982778415614
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.06474820143884893,
+    "reward": 0.552757793764988
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.058365758754863814,
+    "reward": 0.26750972762645914
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.03600960256068285,
+    "reward": 0.17746954743487153
+   },
+   "n_docs": 62,
+   "n_gold_files": 1,
+   "top": [
+    "code/perception/src/lidar_distance.py",
+    "code/perception/src/vision_node.py",
+    "code/perception/src/radar_node.py",
+    "code/planning/src/local_planner/collision_check.py",
+    "code/planning/src/behavior_agent/behaviours/overtake.py"
+   ]
+  },
+  {
+   "id": "wandb__wandb-8931",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.01937984496124031,
+    "reward": 0.7058139534883721
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.004901960784313725,
+    "reward": 0.5348039215686274
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.004468275245755138,
+    "reward": 0.25134048257372654
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0011739845034045551,
+    "reward": 0.16701886201768806
+   },
+   "n_docs": 836,
+   "n_gold_files": 1,
+   "top": [
+    "wandb/sdk/data_types/video.py",
+    "wandb/integration/lightning/fabric/logger.py",
+    "wandb/integration/gym/__init__.py",
+    "wandb/util.py",
+    "wandb/__init__.pyi"
+   ]
+  },
+  {
+   "id": "wandb__wandb-9011",
+   "k1": {
+    "complete_and_tight": 1.0,
+    "file_f1": 1.0,
+    "file_precision": 1.0,
+    "file_recall": 1.0,
+    "line_f05": 0.005159958720330237,
+    "reward": 0.701547987616099
+   },
+   "k2": {
+    "complete_and_tight": 1.0,
+    "file_f1": 0.6666666666666666,
+    "file_precision": 0.5,
+    "file_recall": 1.0,
+    "line_f05": 0.0021258503401360546,
+    "reward": 0.5339710884353741
+   },
+   "k3": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.5,
+    "file_precision": 0.3333333333333333,
+    "file_recall": 1.0,
+    "line_f05": 0.0019290123456790122,
+    "reward": 0.2505787037037037
+   },
+   "k5": {
+    "complete_and_tight": 0.0,
+    "file_f1": 0.33333333333333337,
+    "file_precision": 0.2,
+    "file_recall": 1.0,
+    "line_f05": 0.0009800078400627207,
+    "reward": 0.1669606690186855
+   },
+   "n_docs": 833,
+   "n_gold_files": 1,
+   "top": [
+    "wandb/apis/public/runs.py",
+    "wandb/apis/public/api.py",
+    "wandb/apis/public/sweeps.py",
+    "wandb/__init__.pyi",
+    "wandb/sdk/wandb_init.py"
+   ]
+  }
+ ],
+ "several_gold_files": {
+  "k1": {
+   "complete_and_tight": 0.0,
+   "file_f1": 0.24507936507936506,
+   "file_precision": 0.4666666666666667,
+   "file_recall": 0.1716666666666667,
+   "line_f05": 0.038979177812484465,
+   "reward": 0.1342334358834279
+  },
+  "k2": {
+   "complete_and_tight": 0.06666666666666667,
+   "file_f1": 0.2891269841269841,
+   "file_precision": 0.35,
+   "file_recall": 0.2588888888888889,
+   "line_f05": 0.03478816192504663,
+   "reward": 0.1683332739743394
+  },
+  "k3": {
+   "complete_and_tight": 0.13333333333333333,
+   "file_f1": 0.3493121693121693,
+   "file_precision": 0.3444444444444444,
+   "file_recall": 0.3738888888888889,
+   "line_f05": 0.04190650085957967,
+   "reward": 0.21389470158062523
+  },
+  "k5": {
+   "complete_and_tight": 0.03333333333333333,
+   "file_f1": 0.33196248196248196,
+   "file_precision": 0.26666666666666666,
+   "file_recall": 0.4694444444444444,
+   "line_f05": 0.035490965960950714,
+   "reward": 0.18329519743619288
+  }
+ }
+}

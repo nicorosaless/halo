@@ -1,0 +1,14 @@
+#!/bin/bash
+# waitjobs INTERVAL JOBID... : print one line per job when it ends (sacct state, elapsed); exit when all have ended.
+iv=$1; shift; left=" $* "
+while [[ -n ${left// /} ]]; do
+  out=$(timeout 60 ssh -o BatchMode=yes marenostrum "sacct -n -X -P -j $(echo $left | tr ' ' ,) -o jobid,jobname,state,elapsed,start,end" 2>/dev/null | grep -v "load bsc")
+  while IFS='|' read -r id name st el s e; do
+    [[ -z $id ]] && continue
+    case $st in PENDING|RUNNING|REQUEUED|CONFIGURING|COMPLETING|SUSPENDED) ;;
+      *) if [[ $left == *" $id "* ]]; then echo "job $id $name $st elapsed $el start $s end $e"; left=${left/ $id / }; fi ;;
+    esac
+  done <<< "$out"
+  [[ -n ${left// /} ]] && sleep "$iv"
+done
+echo "all ended"

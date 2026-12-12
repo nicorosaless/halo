@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""gpu-hours: GPU-hours of this pilot's jobs (names hs-*, not hs-states-*) since 2026-12-08, split by Madrid day,
+from sacct (jobs with a GPU in AllocTRES). Running jobs count up to now."""
+import subprocess, datetime as dt, collections
+out = subprocess.run(["ssh", "-o", "BatchMode=yes", "marenostrum",
+    "sacct -n -X -P -S 2026-12-08T00:00 -o jobid,jobname%60,state,start,end,alloctres%80"],
+    capture_output=True, text=True, timeout=120).stdout
+now = dt.datetime.now()
+days = collections.defaultdict(float); rows = []
+for line in out.splitlines():
+    p = line.split("|")
+    if len(p) < 6 or not p[1].startswith("hs-") or p[1].startswith("hs-states") or "gres/gpu" not in p[5]:
+        continue
+    if p[3] in ("Unknown", "None", ""):
+        continue
+    gpus = int(p[5].split("gres/gpu=")[1].split(",")[0])
+    s = dt.datetime.fromisoformat(p[3]); e = now if p[4] in ("Unknown", "") else dt.datetime.fromisoformat(p[4])
+    t = s
+    while t < e:
+        nxt = min(e, dt.datetime.combine(t.date() + dt.timedelta(days=1), dt.time()))
+        days[t.date().isoformat()] += gpus * (nxt - t).total_seconds() / 3600
+        t = nxt
+    rows.append((p[0], p[1], p[2], p[3], p[4], round(gpus * (e - s).total_seconds() / 3600, 3)))
+for r in rows: print(*r, sep=" | ")
+for d, h in sorted(days.items()): print(f"DAY {d}: {h:.3f} GPU-h")

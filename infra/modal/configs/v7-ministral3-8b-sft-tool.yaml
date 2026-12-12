@@ -1,0 +1,65 @@
+# v7 pilot, arm (c), Ministral: SFT (Halo scripts/training/sft.py) on the pilot cut of the SFT rows whose trained turn follows tool output (merged turns 2 to 4).
+# Ministral's template writes [/INST] before an assistant message that follows a user message and only
+# [/TOOL_RESULTS] before one that follows tool output, and a Halo SFT run takes one assistant marker. So the SFT rows
+# are split in two files: sft.inst (final answers, turn-1 merged turns, turns after a nudge; marker [/INST]) and
+# sft.tool (merged turns 2 to 4; marker [/TOOL_RESULTS]), one config each. Run it after sft-inst, from that adapter, or not at all; see v7-data.md.
+# infra/modal/check_sft_rows.py checks with this config that the trained tokens are exactly the last assistant message.
+# Launch: SCOUT_TRAIN_GPU=H200 modal run --detach infra/modal/train_offline_grpo.py \
+#           --method sft --config v7-ministral3-8b-sft-tool.yaml --run-name <name>  (upload the rows file to /mnt/halo/data first)
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false            # recipe: Liger has no applier for this class
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/data/ministral_v7.pilot.sft.tool.rows.jsonl
+conversation_field: prompt
+tools_field: tools                 # final-answer rows carry tools: null (no tools declared), as in the GRPO rows
+test_size: 0.02
+train_on_completions_only: true
+train_on_last_assistant_only: true
+assistant_message_template: "[/TOOL_RESULTS]"
+max_length: 21504                  # 20,480 + 1,024, as the GRPO arms; a longer row is dropped, never cut
+packing: false                     # off until packed documents are shown to stay apart on ministral3 (recipe)
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4     # 4 rows per step: 400 steps read 1,600 rows, about 1.3 passes over the pilot SFT
+                                   # file (Qwen: 1,214 rows), near the GRPO arms' 0.6 to 0.8 epoch; 16 would be ~5 passes
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+num_train_epochs: 1.0
+max_steps: 400                     # pilot arm: checkpoints at 100, 200, 300, 400
+learning_rate: 1.0e-05
+weight_decay: 0.0
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 42
+
+# --- LoRA: language model only (as the GRPO arms) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/v7-ministral3-8b-sft-tool
+save_strategy: steps
+save_steps: 100
+save_total_limit: 4
+save_only_model: true
+
+# --- Eval and logging ---
+eval_strategy: steps
+eval_steps: 100
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loader ---
+dataloader_num_workers: 2
+dataloader_drop_last: true

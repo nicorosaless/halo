@@ -1,0 +1,12 @@
+#!/bin/bash
+# analyze-eval NAME...: pilot tables of local eval folders (pack from the name), JSON next to the trees index.
+cd /home/nicolas-rosales/.t3/worktrees/halo-competition/t3-6106c06d-5c30ada9e09ff994
+A=~/.cache/halo-scout/mn5/pilot-v7/analysis; E=~/.cache/halo-scout/mn5/pilot-v7/eval
+for n in "$@"; do
+  p=small; [[ $n == *-large-* ]] && p=large
+  ( ulimit -v 6000000; timeout 900 nice -n 10 ~/.cache/halo-scout/venvs/main/bin/python -m scout.analysis.pilot run --eval $E/$n --trees $A/trees-$p.json.gz --json $A/$n.json ) | python3 -c "
+import json,sys; d=json.load(sys.stdin); e=d.pop('episodes'); f=e.pop('funnel')
+print(d['name'], {k:(round(v,4) if isinstance(v,float) else v) for k,v in d.items() if k!='name'})
+print('   ', {k:(round(v,4) if isinstance(v,float) else v) for k,v in e.items()})
+print('    funnel', {k:round(v,3) for k,v in f.items()})"
+done

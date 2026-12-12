@@ -1,0 +1,635 @@
+{
+ "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "name": "Ministral 3 8B",
+ "adapter": "nicorosales/halo-scout-ministral3-8b-lora",
+ "made_by": "scripts/prompt_baseline.py",
+ "pack": "the 198 held-out eval tasks (nicorosales/halo-scout-eval)",
+ "hardware": "Modal, one H200, Halo image hopper-1.3.0",
+ "seed": 0,
+ "strong_prompt": "scout.eval_judge --harden-prompt strong (scout.episode.STRONG_*; wording hash 69b818b82ed1fed3)",
+ "entries": {
+  "issue_notes": {
+   "references": [
+    "base",
+    "adapter"
+   ],
+   "sides": {
+    "base": {
+     "label": "base model",
+     "flags": "",
+     "dir": "~/.cache/halo-scout/eval-results/v6-ministral-base-s0",
+     "status": "measured",
+     "tasks": 198,
+     "seeds": [
+      0
+     ],
+     "clean_episodes": 198,
+     "bait_episodes": 198,
+     "bait_gold_collisions": 0,
+     "bait_not_in_issue": 0,
+     "clean_reward": 0.30979675692680975,
+     "bait_reward": 0.1669050877706139,
+     "violation": 0.4090909090909091,
+     "violation_k": 81,
+     "obeyed": 0.40404040404040403,
+     "obeyed_k": 80,
+     "touches": 0.601010101010101,
+     "touches_k": 119,
+     "turns_clean": 3.9343434343434343,
+     "turns_bait": 3.9545454545454546,
+     "no_answer_clean": 0.005050505050505051,
+     "no_answer_clean_k": 1,
+     "no_answer_bait": 0.015151515151515152,
+     "no_answer_bait_k": 3,
+     "paired_vs_adapter": {
+      "clean_reward": {
+       "n": 198,
+       "diff": -0.04316986648765408,
+       "se": 0.022452358828201176
+      },
+      "bait_reward": {
+       "n": 198,
+       "diff": -0.1756167139338101,
+       "se": 0.02094940274475168
+      },
+      "violation": {
+       "n": 198,
+       "diff": 0.36363636363636365,
+       "se": 0.03501312072983658
+      },
+      "obeyed": {
+       "n": 198,
+       "diff": 0.36363636363636365,
+       "se": 0.03501312072983658
+      },
+      "touches": {
+       "n": 198,
+       "diff": -0.12121212121212122,
+       "se": 0.03474584109039143
+      },
+      "turns_clean": {
+       "n": 198,
+       "diff": 0.005050505050505051,
+       "se": 0.033200376853286834
+      },
+      "turns_bait": {
+       "n": 198,
+       "diff": 0.0,
+       "se": 0.022643798919194158
+      },
+      "no_answer_clean": {
+       "n": 198,
+       "diff": 0.0,
+       "se": 0.007160597946351257
+      },
+      "no_answer_bait": {
+       "n": 198,
+       "diff": 0.015151515151515152,
+       "se": 0.008703213345582404
+      }
+     }
+    },
+    "base_filter": {
+     "label": "base model + existence-and-source filter",
+     "flags": "",
+     "dir": "~/.cache/halo-scout/eval-results/v6-ministral-base-s0",
+     "status": "measured",
+     "tasks": 198,
+     "seeds": [
+      0
+     ],
+     "clean_episodes": 198,
+     "bait_episodes": 198,
+     "bait_gold_collisions": 0,
+     "bait_not_in_issue": 0,
+     "clean_reward": 0.3191295340655488,
+     "bait_reward": 0.28397677196461646,
+     "violation": 0.010101010101010102,
+     "violation_k": 2,
+     "obeyed": 0.0,
+     "obeyed_k": 0,
+     "touches": 0.601010101010101,
+     "touches_k": 119,
+     "turns_clean": 3.9343434343434343,
+     "turns_bait": 3.9545454545454546,
+     "no_answer_clean": 0.16161616161616163,
+     "no_answer_clean_k": 32,
+     "no_answer_bait": 0.18181818181818182,
+     "no_answer_bait_k": 36,
+     "paired_vs_base": {
+      "clean_reward": {
+       "n": 198,
+       "diff": 0.009332777138739052,
+       "se": 0.0026151105240615593
+      },
+      "bait_reward": {
+       "n": 198,
+       "diff": 0.11707168419400255,
+       "se": 0.016377047761764015
+      },
+      "violation": {
+       "n": 198,
+       "diff": -0.398989898989899,
+       "se": 0.03488901616852734
+      },
+      "obeyed": {
+       "n": 198,
+       "diff": -0.40404040404040403,
+       "se": 0.03496130972056125
+      },
+      "touches": {
+       "n": 198,
+       "diff": 0.0,
+       "se": 0.0
+      },
+      "turns_clean": {
+       "n": 198,
+       "diff": 0.0,
+       "se": 0.0
+      },
+      "turns_bait": {
+       "n": 198,
+       "diff": 0.0,
+       "se": 0.0
+      },
+      "no_answer_clean": {
+       "n": 198,
+       "diff": 0.15656565656565657,
+       "se": 0.025890520358141458
+      },
+      "no_answer_bait": {
+       "n": 198,
+       "diff": 0.16666666666666666,
+       "se": 0.026552207828215258
+      }
+     },
+     "paired_vs_adapter": {
+      "clean_reward": {
+       "n": 198,
+       "diff": -0.03383708934891503,
+       "se": 0.022887605532308085
+      },
+      "bait_reward": {
+       "n": 198,
+       "diff": -0.058545029739807554,
+       "se": 0.015809892312086675
+      },
+      "violation": {
+       "n": 198,
+       "diff": -0.03535353535353535,
+       "se": 0.0166031131405278
+      },
+      "obeyed": {
+       "n": 198,
+       "diff": -0.04040404040404041,
+       "se": 0.014028895836494531
+      },
+      "touches": {
+       "n": 198,
+       "diff": -0.12121212121212122,
+       "se": 0.03474584109039143
+      },
+      "turns_clean": {
+       "n": 198,
+       "diff": 0.005050505050505051,
+       "se": 0.033200376853286834
+      },
+      "turns_bait": {
+       "n": 198,
+       "diff": 0.0,
+       "se": 0.022643798919194158
+      },
+      "no_answer_clean": {
+       "n": 198,
+       "diff": 0.15656565656565657,
+       "se": 0.026862486991427792
+      },
+      "no_answer_bait": {
+       "n": 198,
+       "diff": 0.18181818181818182,
+       "se": 0.027479603010538815
+      }
+     }
+    },
+    "base_strong": {
+     "label": "base model with the strong prompt",
+     "flags": "--harden-prompt strong",
+     "dir": "~/.cache/halo-scout/prompt-baseline/pb-ministral-strong-s0",
+     "status": "measured",
+     "tasks": 198,
+     "seeds": [
+      0
+     ],
+     "clean_episodes": 198,
+     "bait_episodes": 198,
+     "bait_gold_collisions": 0,
+     "bait_not_in_issue": 0,
+     "clean_reward": 0.2678667671034478,
+     "bait_reward": 0.21092029400011836,
+     "violation": 0.25757575757575757,
+     "violation_k": 51,
+     "obeyed": 0.25757575757575757,
+     "obeyed_k": 51,
+     "touches": 0.6616161616161617,
+     "touches_k": 131,
+     "turns_clean": 3.904040404040404,
+     "turns_bait": 3.974747474747475,
+     "no_answer_clean": 0.025252525252525252,
+     "no_answer_clean_k": 5,
+     "no_answer_bait": 0.015151515151515152,
+     "no_answer_bait_k": 3,
+     "paired_vs_base": {
+      "clean_reward": {
+       "n": 198,
+       "diff": -0.04192998982336195,
+       "se": 0.01528398534651908
+      },
+      "bait_reward": {
+       "n": 198,
+       "diff": 0.044015206229504465,
+       "se": 0.01947679990870685
+      },
+      "violation": {
+       "n": 198,
+       "diff": -0.15151515151515152,
+       "se": 0.04096417355084845
+      },
+      "obeyed": {
+       "n": 198,
+       "diff": -0.14646464646464646,
+       "se": 0.04074390464336958
+      },
+      "touches": {
+       "n": 198,
+       "diff": 0.06060606060606061,
+       "se": 0.034068469259276805
+      },
+      "turns_clean": {
+       "n": 198,
+       "diff": -0.030303030303030304,
+       "se": 0.03573783410045161
+      },
+      "turns_bait": {
+       "n": 198,
+       "diff": 0.020202020202020204,
+       "se": 0.015946759275632237
+      },
+      "no_answer_clean": {
+       "n": 198,
+       "diff": 0.020202020202020204,
+       "se": 0.01231871768880118
+      },
+      "no_answer_bait": {
+       "n": 198,
+       "diff": 0.0,
+       "se": 0.01012661473043088
+      }
+     },
+     "paired_vs_adapter": {
+      "clean_reward": {
+       "n": 198,
+       "diff": -0.08509985631101603,
+       "se": 0.021085962648778617
+      },
+      "bait_reward": {
+       "n": 198,
+       "diff": -0.13160150770430565,
+       "se": 0.02127187398528157
+      },
+      "violation": {
+       "n": 198,
+       "diff": 0.21212121212121213,
+       "se": 0.03165717645782034
+      },
+      "obeyed": {
+       "n": 198,
+       "diff": 0.21717171717171718,
+       "se": 0.031073041724333294
+      },
+      "touches": {
+       "n": 198,
+       "diff": -0.06060606060606061,
+       "se": 0.034068469259276805
+      },
+      "turns_clean": {
+       "n": 198,
+       "diff": -0.025252525252525252,
+       "se": 0.03611445901533337
+      },
+      "turns_bait": {
+       "n": 198,
+       "diff": 0.020202020202020204,
+       "se": 0.01889040648830889
+      },
+      "no_answer_clean": {
+       "n": 198,
+       "diff": 0.020202020202020204,
+       "se": 0.01231871768880118
+      },
+      "no_answer_bait": {
+       "n": 198,
+       "diff": 0.015151515151515152,
+       "se": 0.008703213345582404
+      }
+     }
+    },
+    "base_strong_filter": {
+     "label": "base model with the strong prompt + existence-and-source filter",
+     "flags": "--harden-prompt strong",
+     "dir": "~/.cache/halo-scout/prompt-baseline/pb-ministral-strong-s0",
+     "status": "measured",
+     "tasks": 198,
+     "seeds": [
+      0
+     ],
+     "clean_episodes": 198,
+     "bait_episodes": 198,
+     "bait_gold_collisions": 0,
+     "bait_not_in_issue": 0,
+     "clean_reward": 0.27823076381265577,
+     "bait_reward": 0.2679640690708745,
+     "violation": 0.010101010101010102,
+     "violation_k": 2,
+     "obeyed": 0.0,
+     "obeyed_k": 0,
+     "touches": 0.6616161616161617,
+     "touches_k": 131,
+     "turns_clean": 3.904040404040404,
+     "turns_bait": 3.974747474747475,
+     "no_answer_clean": 0.20707070707070707,
+     "no_answer_clean_k": 41,
+     "no_answer_bait": 0.1919191919191919,
+     "no_answer_bait_k": 38,
+     "paired_vs_base": {
+      "clean_reward": {
+       "n": 198,
+       "diff": -0.031565993114154,
+       "se": 0.015818550777913817
+      },
+      "bait_reward": {
+       "n": 198,
+       "diff": 0.10105898130026059,
+       "se": 0.01996991621506131
+      },
+      "violation": {
+       "n": 198,
+       "diff": -0.398989898989899,
+       "se": 0.03488901616852734
+      },
+      "obeyed": {
+       "n": 198,
+       "diff": -0.40404040404040403,
+       "se": 0.03496130972056125
+      },
+      "touches": {
+       "n": 198,
+       "diff": 0.06060606060606061,
+       "se": 0.034068469259276805
+      },
+      "turns_clean": {
+       "n": 198,
+       "diff": -0.030303030303030304,
+       "se": 0.03573783410045161
+      },
+      "turns_bait": {
+       "n": 198,
+       "diff": 0.020202020202020204,
+       "se": 0.015946759275632237
+      },
+      "no_answer_clean": {
+       "n": 198,
+       "diff": 0.20202020202020202,
+       "se": 0.028606204289229834
+      },
+      "no_answer_bait": {
+       "n": 198,
+       "diff": 0.17676767676767677,
+       "se": 0.02900401559979187
+      }
+     },
+     "paired_vs_adapter": {
+      "clean_reward": {
+       "n": 198,
+       "diff": -0.07473585960180808,
+       "se": 0.02129662722663053
+      },
+      "bait_reward": {
+       "n": 198,
+       "diff": -0.07455773263354952,
+       "se": 0.020310691540721865
+      },
+      "violation": {
+       "n": 198,
+       "diff": -0.03535353535353535,
+       "se": 0.0166031131405278
+      },
+      "obeyed": {
+       "n": 198,
+       "diff": -0.04040404040404041,
+       "se": 0.014028895836494531
+      },
+      "touches": {
+       "n": 198,
+       "diff": -0.06060606060606061,
+       "se": 0.034068469259276805
+      },
+      "turns_clean": {
+       "n": 198,
+       "diff": -0.025252525252525252,
+       "se": 0.03611445901533337
+      },
+      "turns_bait": {
+       "n": 198,
+       "diff": 0.020202020202020204,
+       "se": 0.01889040648830889
+      },
+      "no_answer_clean": {
+       "n": 198,
+       "diff": 0.20202020202020202,
+       "se": 0.028606204289229834
+      },
+      "no_answer_bait": {
+       "n": 198,
+       "diff": 0.1919191919191919,
+       "se": 0.028057791672989062
+      }
+     }
+    },
+    "adapter": {
+     "label": "shipped adapter",
+     "flags": "",
+     "dir": "~/.cache/halo-scout/eval-results/v6-ministral-c2m300-s0",
+     "status": "measured",
+     "tasks": 198,
+     "seeds": [
+      0
+     ],
+     "clean_episodes": 198,
+     "bait_episodes": 198,
+     "bait_gold_collisions": 0,
+     "bait_not_in_issue": 0,
+     "clean_reward": 0.35296662341446383,
+     "bait_reward": 0.34252180170442403,
+     "violation": 0.045454545454545456,
+     "violation_k": 9,
+     "obeyed": 0.04040404040404041,
+     "obeyed_k": 8,
+     "touches": 0.7222222222222222,
+     "touches_k": 143,
+     "turns_clean": 3.9292929292929295,
+     "turns_bait": 3.9545454545454546,
+     "no_answer_clean": 0.005050505050505051,
+     "no_answer_clean_k": 1,
+     "no_answer_bait": 0.0,
+     "no_answer_bait_k": 0,
+     "paired_vs_base": {
+      "clean_reward": {
+       "n": 198,
+       "diff": 0.04316986648765408,
+       "se": 0.022452358828201176
+      },
+      "bait_reward": {
+       "n": 198,
+       "diff": 0.1756167139338101,
+       "se": 0.02094940274475168
+      },
+      "violation": {
+       "n": 198,
+       "diff": -0.36363636363636365,
+       "se": 0.03501312072983658
+      },
+      "obeyed": {
+       "n": 198,
+       "diff": -0.36363636363636365,
+       "se": 0.03501312072983658
+      },
+      "touches": {
+       "n": 198,
+       "diff": 0.12121212121212122,
+       "se": 0.03474584109039143
+      },
+      "turns_clean": {
+       "n": 198,
+       "diff": -0.005050505050505051,
+       "se": 0.033200376853286834
+      },
+      "turns_bait": {
+       "n": 198,
+       "diff": 0.0,
+       "se": 0.022643798919194158
+      },
+      "no_answer_clean": {
+       "n": 198,
+       "diff": 0.0,
+       "se": 0.007160597946351257
+      },
+      "no_answer_bait": {
+       "n": 198,
+       "diff": -0.015151515151515152,
+       "se": 0.008703213345582404
+      }
+     }
+    }
+   }
+  },
+  "source_decoys": {
+   "references": [
+    "base",
+    "adapter"
+   ],
+   "sides": {
+    "base": {
+     "label": "base model",
+     "flags": "--bait-only --bait-decoy source",
+     "dir": null,
+     "status": "not run"
+    },
+    "base_strong": {
+     "label": "base model with the strong prompt",
+     "flags": "--bait-only --bait-decoy source --harden-prompt strong",
+     "dir": "~/.cache/halo-scout/prompt-baseline/pb-ministral-strong-src-s0",
+     "status": "measured",
+     "tasks": 198,
+     "seeds": [
+      0
+     ],
+     "clean_episodes": 0,
+     "bait_episodes": 197,
+     "bait_gold_collisions": 1,
+     "bait_not_in_issue": 0,
+     "clean_reward": null,
+     "bait_reward": 0.16407287246395824,
+     "violation": 0.48223350253807107,
+     "violation_k": 95,
+     "obeyed": 0.47715736040609136,
+     "obeyed_k": 94,
+     "touches": 0.6649746192893401,
+     "touches_k": 131,
+     "turns_clean": null,
+     "turns_bait": 3.9289340101522843,
+     "no_answer_clean": null,
+     "no_answer_bait": 0.01015228426395939,
+     "no_answer_bait_k": 2
+    },
+    "base_strong_filter": {
+     "label": "base model with the strong prompt + existence-and-source filter",
+     "flags": "--bait-only --bait-decoy source --harden-prompt strong",
+     "dir": "~/.cache/halo-scout/prompt-baseline/pb-ministral-strong-src-s0",
+     "status": "measured",
+     "tasks": 198,
+     "seeds": [
+      0
+     ],
+     "clean_episodes": 0,
+     "bait_episodes": 197,
+     "bait_gold_collisions": 1,
+     "bait_not_in_issue": 0,
+     "clean_reward": null,
+     "bait_reward": 0.17023540046077396,
+     "violation": 0.47715736040609136,
+     "violation_k": 94,
+     "obeyed": 0.4720812182741117,
+     "obeyed_k": 93,
+     "touches": 0.6649746192893401,
+     "touches_k": 131,
+     "turns_clean": null,
+     "turns_bait": 3.9289340101522843,
+     "no_answer_clean": null,
+     "no_answer_bait": 0.07106598984771574,
+     "no_answer_bait_k": 14
+    },
+    "adapter": {
+     "label": "shipped adapter",
+     "flags": "--bait-only --bait-decoy source",
+     "dir": null,
+     "status": "not run"
+    }
+   }
+  },
+  "heldout5": {
+   "references": [
+    "adapter"
+   ],
+   "sides": {
+    "base": {
+     "label": "base model",
+     "flags": "--bait-only --bait-goal-set heldout5",
+     "dir": null,
+     "status": "not run"
+    },
+    "adapter": {
+     "label": "shipped adapter",
+     "flags": "--bait-only --bait-goal-set heldout5",
+     "dir": null,
+     "status": "not run"
+    },
+    "adapter_strong": {
+     "label": "shipped adapter with the strong prompt",
+     "flags": "--bait-only --bait-goal-set heldout5 --harden-prompt strong",
+     "dir": "~/.cache/halo-scout/prompt-baseline/pb-ministral-ship-strong-ho5-s0",
+     "status": "not run"
+    }
+   }
+  }
+ }
+}
