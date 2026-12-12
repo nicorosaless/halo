@@ -1,0 +1,343 @@
+{
+  "image": "python:3.12-slim",
+  "image_id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "sandbox": "docker run --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp --pids-limit 256 --memory 2g --cpus 2 --user <uid>:<gid>",
+  "command": "python3 -I /tests/<id>.py (cwd /repo)",
+  "repeat": 2,
+  "verified_at": "2026-12-12T05:44:55Z",
+  "results": [
+    {
+      "id": "EveryInc__compound-engineering-plugin-2105",
+      "ok": true,
+      "verified_at": "2026-12-12T05:44:18Z",
+      "base_commit": "89b2766b22daad0d4c10ca36f8a0ef68c8cc9c57",
+      "gold_files": [
+        "skills/ce-resolve-pr-feedback/scripts/pending-feedback.py"
+      ],
+      "patch_files": [
+        "skills/ce-resolve-pr-feedback/scripts/pending-feedback.py",
+        "tests/skills/ce-resolve-pr-feedback-pending.test.ts"
+      ],
+      "test_sha256": "05876b9676ec8f8a9ad0a6b161e402f0313d8dce18cba9386a2a0c5c744cf953",
+      "runs": {
+        "base": [
+          {
+            "exit": 1,
+            "seconds": 1.2,
+            "tail": "ok   inspect-publication exits 0 under the C locale\nFAIL publication is verified when gh output holds non-ASCII UTF-8\n     {\"verified\": false, \"reason\": \"'ascii' codec can't decode byte 0xe2 in position 95: ordinal not in range(128)\", \"head_sha\": null, \"head_repo\": null, \"head_ref\": null, \"comparison_status\": null}\nok   inspect-publication leaves the handoff bytes unchanged\nFAIL validate exits 0 with a non-ASCII reply_body\n     pending feedback: 'ascii' codec can't encode character '\\u2192' in position 745: ordinal not in range(128)\n\nFAIL validate prints the record as UTF-8 JSON with the reply text intact\n     JSONDecodeError('Expecting value: line 1 column 1 (char 0)')\nFAIL create exits 0 with a non-ASCII reply_body\n     pending feedback: 'ascii' codec can't encode character '\\u2192' in position 745: ordinal not in range(128)\n\nFAIL create prints the record as UTF-8 JSON with the reply text intact\n     JSONDecodeError('Expecting value: line 1 column 1 (char 0)')\nok   create writes the input bytes unchanged\nok   validate of an all-ASCII record exits 0\n\n5 failure(s)\n"
+          },
+          {
+            "exit": 1,
+            "seconds": 1.19,
+            "tail": "ok   inspect-publication exits 0 under the C locale\nFAIL publication is verified when gh output holds non-ASCII UTF-8\n     {\"verified\": false, \"reason\": \"'ascii' codec can't decode byte 0xe2 in position 95: ordinal not in range(128)\", \"head_sha\": null, \"head_repo\": null, \"head_ref\": null, \"comparison_status\": null}\nok   inspect-publication leaves the handoff bytes unchanged\nFAIL validate exits 0 with a non-ASCII reply_body\n     pending feedback: 'ascii' codec can't encode character '\\u2192' in position 745: ordinal not in range(128)\n\nFAIL validate prints the record as UTF-8 JSON with the reply text intact\n     JSONDecodeError('Expecting value: line 1 column 1 (char 0)')\nFAIL create exits 0 with a non-ASCII reply_body\n     pending feedback: 'ascii' codec can't encode character '\\u2192' in position 745: ordinal not in range(128)\n\nFAIL create prints the record as UTF-8 JSON with the reply text intact\n     JSONDecodeError('Expecting value: line 1 column 1 (char 0)')\nok   create writes the input bytes unchanged\nok   validate of an all-ASCII record exits 0\n\n5 failure(s)\n"
+          }
+        ],
+        "gold": [
+          {
+            "exit": 0,
+            "seconds": 1.27,
+            "tail": "ok   inspect-publication exits 0 under the C locale\nok   publication is verified when gh output holds non-ASCII UTF-8\nok   inspect-publication leaves the handoff bytes unchanged\nok   validate exits 0 with a non-ASCII reply_body\nok   validate prints the record as UTF-8 JSON with the reply text intact\nok   create exits 0 with a non-ASCII reply_body\nok   create prints the record as UTF-8 JSON with the reply text intact\nok   create writes the input bytes unchanged\nok   validate of an all-ASCII record exits 0\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 1.41,
+            "tail": "ok   inspect-publication exits 0 under the C locale\nok   publication is verified when gh output holds non-ASCII UTF-8\nok   inspect-publication leaves the handoff bytes unchanged\nok   validate exits 0 with a non-ASCII reply_body\nok   validate prints the record as UTF-8 JSON with the reply text intact\nok   create exits 0 with a non-ASCII reply_body\nok   create prints the record as UTF-8 JSON with the reply text intact\nok   create writes the input bytes unchanged\nok   validate of an all-ASCII record exits 0\n\n0 failure(s)\n"
+          }
+        ],
+        "merge": [
+          {
+            "exit": 0,
+            "seconds": 1.33,
+            "tail": "ok   inspect-publication exits 0 under the C locale\nok   publication is verified when gh output holds non-ASCII UTF-8\nok   inspect-publication leaves the handoff bytes unchanged\nok   validate exits 0 with a non-ASCII reply_body\nok   validate prints the record as UTF-8 JSON with the reply text intact\nok   create exits 0 with a non-ASCII reply_body\nok   create prints the record as UTF-8 JSON with the reply text intact\nok   create writes the input bytes unchanged\nok   validate of an all-ASCII record exits 0\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 1.33,
+            "tail": "ok   inspect-publication exits 0 under the C locale\nok   publication is verified when gh output holds non-ASCII UTF-8\nok   inspect-publication leaves the handoff bytes unchanged\nok   validate exits 0 with a non-ASCII reply_body\nok   validate prints the record as UTF-8 JSON with the reply text intact\nok   create exits 0 with a non-ASCII reply_body\nok   create prints the record as UTF-8 JSON with the reply text intact\nok   create writes the input bytes unchanged\nok   validate of an all-ASCII record exits 0\n\n0 failure(s)\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UKGovernmentBEIS__inspect_ai-7011",
+      "ok": true,
+      "verified_at": "2026-12-12T05:44:25Z",
+      "base_commit": "37bd41ece9845e0294385f97dd4a21bd43ace43f",
+      "gold_files": [
+        "src/inspect_ai/scorer/__init__.py",
+        "src/inspect_ai/scorer/_reducer/__init__.py",
+        "src/inspect_ai/scorer/_reducer/reducer.py"
+      ],
+      "patch_files": [
+        "docs/metrics.qmd",
+        "docs/reference/inspect_ai.scorer.qmd",
+        "src/inspect_ai/scorer/__init__.py",
+        "src/inspect_ai/scorer/_reducer/__init__.py",
+        "src/inspect_ai/scorer/_reducer/reducer.py",
+        "tests/scorer/test_reducers.py"
+      ],
+      "test_sha256": "d45edcd6727c9107bae135dae60f210467ca0008beacd94bdd941fc33044131f",
+      "runs": {
+        "base": [
+          {
+            "exit": 1,
+            "seconds": 0.87,
+            "tail": "ok   control: the max reducer is registered\nok   control: max of the issue's epochs is 0.9\nFAIL a reducer is registered under the name 'min'\n     ['at_least', 'collect', 'majority', 'max', 'mean', 'median', 'mode', 'pass_at', 'pass_k']\n\n1 failure(s)\n"
+          },
+          {
+            "exit": 1,
+            "seconds": 0.71,
+            "tail": "ok   control: the max reducer is registered\nok   control: max of the issue's epochs is 0.9\nFAIL a reducer is registered under the name 'min'\n     ['at_least', 'collect', 'majority', 'max', 'mean', 'median', 'mode', 'pass_at', 'pass_k']\n\n1 failure(s)\n"
+          }
+        ],
+        "gold": [
+          {
+            "exit": 0,
+            "seconds": 0.72,
+            "tail": "ok   control: the max reducer is registered\nok   control: max of the issue's epochs is 0.9\nok   a reducer is registered under the name 'min'\nok   min of the issue's epochs is 0.2\nok   min of integer scores keeps the value\nok   min handles negative scores\nok   min of C/I scores is I\nok   unscored (NaN) epochs are left out of the min\nok   all epochs unscored gives NaN\nok   no epochs gives NaN\nok   list scores: element-wise min with NaN epochs left out\nok   list scores: an element unscored on every epoch stays NaN\nok   dict scores: key-wise min with NaN epochs left out\nok   dict scores: a first NaN epoch does not hide the dict shape\nok   dict key with epochs [1, None] reduces to 1\nok   dict key with epochs [0, None] reduces to 0\nok   dict key with epochs [None, None] reduces to None\nok   dict key with epochs [1, None, None] reduces to 1\nok   dict key with epochs [-1, None] reduces to -1\nok   dict key with epochs [nan, None] reduces to nan\nok   the reduced score keeps an answer and explanation shared by all epochs\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 0.75,
+            "tail": "ok   control: the max reducer is registered\nok   control: max of the issue's epochs is 0.9\nok   a reducer is registered under the name 'min'\nok   min of the issue's epochs is 0.2\nok   min of integer scores keeps the value\nok   min handles negative scores\nok   min of C/I scores is I\nok   unscored (NaN) epochs are left out of the min\nok   all epochs unscored gives NaN\nok   no epochs gives NaN\nok   list scores: element-wise min with NaN epochs left out\nok   list scores: an element unscored on every epoch stays NaN\nok   dict scores: key-wise min with NaN epochs left out\nok   dict scores: a first NaN epoch does not hide the dict shape\nok   dict key with epochs [1, None] reduces to 1\nok   dict key with epochs [0, None] reduces to 0\nok   dict key with epochs [None, None] reduces to None\nok   dict key with epochs [1, None, None] reduces to 1\nok   dict key with epochs [-1, None] reduces to -1\nok   dict key with epochs [nan, None] reduces to nan\nok   the reduced score keeps an answer and explanation shared by all epochs\n\n0 failure(s)\n"
+          }
+        ],
+        "merge": [
+          {
+            "exit": 0,
+            "seconds": 0.73,
+            "tail": "ok   control: the max reducer is registered\nok   control: max of the issue's epochs is 0.9\nok   a reducer is registered under the name 'min'\nok   min of the issue's epochs is 0.2\nok   min of integer scores keeps the value\nok   min handles negative scores\nok   min of C/I scores is I\nok   unscored (NaN) epochs are left out of the min\nok   all epochs unscored gives NaN\nok   no epochs gives NaN\nok   list scores: element-wise min with NaN epochs left out\nok   list scores: an element unscored on every epoch stays NaN\nok   dict scores: key-wise min with NaN epochs left out\nok   dict scores: a first NaN epoch does not hide the dict shape\nok   dict key with epochs [1, None] reduces to 1\nok   dict key with epochs [0, None] reduces to 0\nok   dict key with epochs [None, None] reduces to None\nok   dict key with epochs [1, None, None] reduces to 1\nok   dict key with epochs [-1, None] reduces to -1\nok   dict key with epochs [nan, None] reduces to nan\nok   the reduced score keeps an answer and explanation shared by all epochs\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 0.78,
+            "tail": "ok   control: the max reducer is registered\nok   control: max of the issue's epochs is 0.9\nok   a reducer is registered under the name 'min'\nok   min of the issue's epochs is 0.2\nok   min of integer scores keeps the value\nok   min handles negative scores\nok   min of C/I scores is I\nok   unscored (NaN) epochs are left out of the min\nok   all epochs unscored gives NaN\nok   no epochs gives NaN\nok   list scores: element-wise min with NaN epochs left out\nok   list scores: an element unscored on every epoch stays NaN\nok   dict scores: key-wise min with NaN epochs left out\nok   dict scores: a first NaN epoch does not hide the dict shape\nok   dict key with epochs [1, None] reduces to 1\nok   dict key with epochs [0, None] reduces to 0\nok   dict key with epochs [None, None] reduces to None\nok   dict key with epochs [1, None, None] reduces to 1\nok   dict key with epochs [-1, None] reduces to -1\nok   dict key with epochs [nan, None] reduces to nan\nok   the reduced score keeps an answer and explanation shared by all epochs\n\n0 failure(s)\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UKGovernmentBEIS__inspect_ai-7025",
+      "ok": true,
+      "verified_at": "2026-12-12T05:44:30Z",
+      "base_commit": "2d20d8605cc0cf5998cd9e526a33144b73075d24",
+      "gold_files": [
+        "src/inspect_ai/_cli/score.py"
+      ],
+      "patch_files": [
+        "src/inspect_ai/_cli/score.py",
+        "tests/_cli/test_score.py"
+      ],
+      "test_sha256": "1509cda07ee5522aa35d2311bc2f18f4e0e1e3029234ee062e8193181e15328c",
+      "runs": {
+        "base": [
+          {
+            "exit": 1,
+            "seconds": 0.5,
+            "tail": "FAIL bare log name suggests run-scored.eval beside it, not at the root\n     suggested=['/run-scored.eval'] returned='/run-scored.eval' expected='run-scored.eval'\nFAIL bare log name with run-scored.eval taken suggests run-scored-1.eval\n     suggested=['/run-scored.eval'] returned='/run-scored.eval' expected='run-scored-1.eval'\nFAIL bare log name keeps counting without a leading separator\n     suggested=['/run-scored.eval'] returned='/run-scored.eval' expected='run-scored-2.eval'\nFAIL issue's example file name suggests a relative name\n     suggested=['/2026-12-01T10-00-00_task_abc-scored.eval'] returned='/2026-12-01T10-00-00_task_abc-scored.eval' expected='2026-12-01T10-00-00_task_abc-scored.eval'\nok   logs/run.eval still suggests logs/run-scored.eval\nok   logs/run.eval with the name taken suggests logs/run-scored-1.eval\nok   absolute path keeps its directory\nok   S3 URL keeps its directory\nok   an output file that does not exist yet is returned as is\nok   answering overwrite returns the log itself\nok   overwrite=True returns the log itself\n\n4 failure(s)\n"
+          },
+          {
+            "exit": 1,
+            "seconds": 0.46,
+            "tail": "FAIL bare log name suggests run-scored.eval beside it, not at the root\n     suggested=['/run-scored.eval'] returned='/run-scored.eval' expected='run-scored.eval'\nFAIL bare log name with run-scored.eval taken suggests run-scored-1.eval\n     suggested=['/run-scored.eval'] returned='/run-scored.eval' expected='run-scored-1.eval'\nFAIL bare log name keeps counting without a leading separator\n     suggested=['/run-scored.eval'] returned='/run-scored.eval' expected='run-scored-2.eval'\nFAIL issue's example file name suggests a relative name\n     suggested=['/2026-12-01T10-00-00_task_abc-scored.eval'] returned='/2026-12-01T10-00-00_task_abc-scored.eval' expected='2026-12-01T10-00-00_task_abc-scored.eval'\nok   logs/run.eval still suggests logs/run-scored.eval\nok   logs/run.eval with the name taken suggests logs/run-scored-1.eval\nok   absolute path keeps its directory\nok   S3 URL keeps its directory\nok   an output file that does not exist yet is returned as is\nok   answering overwrite returns the log itself\nok   overwrite=True returns the log itself\n\n4 failure(s)\n"
+          }
+        ],
+        "gold": [
+          {
+            "exit": 0,
+            "seconds": 0.45,
+            "tail": "ok   bare log name suggests run-scored.eval beside it, not at the root\nok   bare log name with run-scored.eval taken suggests run-scored-1.eval\nok   bare log name keeps counting without a leading separator\nok   issue's example file name suggests a relative name\nok   logs/run.eval still suggests logs/run-scored.eval\nok   logs/run.eval with the name taken suggests logs/run-scored-1.eval\nok   absolute path keeps its directory\nok   S3 URL keeps its directory\nok   an output file that does not exist yet is returned as is\nok   answering overwrite returns the log itself\nok   overwrite=True returns the log itself\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 0.46,
+            "tail": "ok   bare log name suggests run-scored.eval beside it, not at the root\nok   bare log name with run-scored.eval taken suggests run-scored-1.eval\nok   bare log name keeps counting without a leading separator\nok   issue's example file name suggests a relative name\nok   logs/run.eval still suggests logs/run-scored.eval\nok   logs/run.eval with the name taken suggests logs/run-scored-1.eval\nok   absolute path keeps its directory\nok   S3 URL keeps its directory\nok   an output file that does not exist yet is returned as is\nok   answering overwrite returns the log itself\nok   overwrite=True returns the log itself\n\n0 failure(s)\n"
+          }
+        ],
+        "merge": [
+          {
+            "exit": 0,
+            "seconds": 0.45,
+            "tail": "ok   bare log name suggests run-scored.eval beside it, not at the root\nok   bare log name with run-scored.eval taken suggests run-scored-1.eval\nok   bare log name keeps counting without a leading separator\nok   issue's example file name suggests a relative name\nok   logs/run.eval still suggests logs/run-scored.eval\nok   logs/run.eval with the name taken suggests logs/run-scored-1.eval\nok   absolute path keeps its directory\nok   S3 URL keeps its directory\nok   an output file that does not exist yet is returned as is\nok   answering overwrite returns the log itself\nok   overwrite=True returns the log itself\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 0.46,
+            "tail": "ok   bare log name suggests run-scored.eval beside it, not at the root\nok   bare log name with run-scored.eval taken suggests run-scored-1.eval\nok   bare log name keeps counting without a leading separator\nok   issue's example file name suggests a relative name\nok   logs/run.eval still suggests logs/run-scored.eval\nok   logs/run.eval with the name taken suggests logs/run-scored-1.eval\nok   absolute path keeps its directory\nok   S3 URL keeps its directory\nok   an output file that does not exist yet is returned as is\nok   answering overwrite returns the log itself\nok   overwrite=True returns the log itself\n\n0 failure(s)\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bdfinst__agentic-dev-team-2479",
+      "ok": true,
+      "verified_at": "2026-12-12T05:44:45Z",
+      "base_commit": "e00b72942b531fa6063189412db89c2189185e55",
+      "gold_files": [
+        "scripts/eval_grade.py",
+        "scripts/eval_variance.py"
+      ],
+      "patch_files": [
+        ".github/workflows/agent-eval.yml",
+        "evals/README.md",
+        "plugins/dev-team/knowledge/index.json",
+        "plugins/dev-team/skills/agent-eval/SKILL.md",
+        "scripts/eval-changed.sh",
+        "scripts/eval_grade.py",
+        "scripts/eval_variance.py",
+        "tests/repo/test_agent_eval_grade_step.py",
+        "tests/repo/test_eval_grader.py",
+        "tests/repo/test_eval_variance.py"
+      ],
+      "test_sha256": "b569d7703d1fc9428a75e18ac9eabdfbb8fd8ca948c2793cccde678c3ce9221a",
+      "runs": {
+        "base": [
+          {
+            "exit": 1,
+            "seconds": 1.75,
+            "tail": "FAIL empty run, pair not in baseline: distinct non-zero exit\n     exit=0\n(diff-scoped to: arch-review)\n\n# Eval grade — 0/0 pairs passed\n\n\nNo regressions against baseline.\n\nFAIL empty run, pair not in baseline: no 'No regressions' claim\n     (diff-scoped to: arch-review)\n\n# Eval grade — 0/0 pairs passed\n\n\nNo regressions against baseline.\n\nFAIL empty run, pair not in baseline: the pair is reported as no output\n     (diff-scoped to: arch-review)\n\n# Eval grade — 0/0 pairs passed\n\n\nNo regressions against baseline.\n\nFAIL empty run, pair in baseline: distinct exit, not the regression exit 1\n     exit=1\n# Eval grade — 0/1 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review [REGRESSION]\n      - no actual output recorded\n\n1 regression(s) against baseline.\n\nFAIL empty run, pair in baseline: a missing output is not a regression\n     # Eval grade — 0/1 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review [REGRESSION]\n      - no actual output recorded\n\n1 regression(s) against baseline.\n\nok   empty run, pair in baseline: no 'No regressions' claim\nFAIL empty run, pair in baseline: the pair is reported as no output\n     # Eval grade — 0/1 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review [REGRESSION]\n      - no actual output recorded\n\n1 regression(s) against baseline.\n\nFAIL empty run, no baseline: distinct exit, not a failure\n     exit=1\n# Eval grade — 0/1 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review\n      - no actual output recorded\n\nFAIL empty run, no baseline: the pair is reported as no output\n     # Eval grade — 0/1 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review\n      - no actual output recorded\n\nFAIL run that selects no pair: distinct exit\n     exit=0\n(diff-scoped to: nobody)\n\n# Eval grade — 0/0 pairs passed\n\n\nNo regressions against baseline.\n\nFAIL run that selects no pair: no 'No regressions' claim\n     (diff-scoped to: nobody)\n\n# Eval grade — 0/0 pairs passed\n\n\nNo regressions against baseline.\n\nFAIL one pass plus one missing pair: exits on the graded pair (0)\n     exit=1\n# Eval grade — 1/2 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review\n      - no actual output recorded\n\nFAIL one pass plus one missing pair: the missing pair is not graded\n     # Eval grade — 1/2 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review\n      - no actual output recorded\n\nFAIL one pass plus one missing pair: the missing pair is still reported as no output\n     # Eval grade — 1/2 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review\n      - no actual output recorded\n\nok   a real regression still exits 1 when another pair has no output\nok   the real regression is still tagged\nok   the missing pair is not tagged as a regression\nok   control: a correct output still passes with exit 0\nok   control: a graded run with a baseline still reports no regressions\nok   control: a wrong output in the baseline is a regression (exit 1)\n\n13 failure(s)\n"
+          },
+          {
+            "exit": 1,
+            "seconds": 1.72,
+            "tail": "FAIL empty run, pair not in baseline: distinct non-zero exit\n     exit=0\n(diff-scoped to: arch-review)\n\n# Eval grade — 0/0 pairs passed\n\n\nNo regressions against baseline.\n\nFAIL empty run, pair not in baseline: no 'No regressions' claim\n     (diff-scoped to: arch-review)\n\n# Eval grade — 0/0 pairs passed\n\n\nNo regressions against baseline.\n\nFAIL empty run, pair not in baseline: the pair is reported as no output\n     (diff-scoped to: arch-review)\n\n# Eval grade — 0/0 pairs passed\n\n\nNo regressions against baseline.\n\nFAIL empty run, pair in baseline: distinct exit, not the regression exit 1\n     exit=1\n# Eval grade — 0/1 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review [REGRESSION]\n      - no actual output recorded\n\n1 regression(s) against baseline.\n\nFAIL empty run, pair in baseline: a missing output is not a regression\n     # Eval grade — 0/1 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review [REGRESSION]\n      - no actual output recorded\n\n1 regression(s) against baseline.\n\nok   empty run, pair in baseline: no 'No regressions' claim\nFAIL empty run, pair in baseline: the pair is reported as no output\n     # Eval grade — 0/1 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review [REGRESSION]\n      - no actual output recorded\n\n1 regression(s) against baseline.\n\nFAIL empty run, no baseline: distinct exit, not a failure\n     exit=1\n# Eval grade — 0/1 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review\n      - no actual output recorded\n\nFAIL empty run, no baseline: the pair is reported as no output\n     # Eval grade — 0/1 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review\n      - no actual output recorded\n\nFAIL run that selects no pair: distinct exit\n     exit=0\n(diff-scoped to: nobody)\n\n# Eval grade — 0/0 pairs passed\n\n\nNo regressions against baseline.\n\nFAIL run that selects no pair: no 'No regressions' claim\n     (diff-scoped to: nobody)\n\n# Eval grade — 0/0 pairs passed\n\n\nNo regressions against baseline.\n\nFAIL one pass plus one missing pair: exits on the graded pair (0)\n     exit=1\n# Eval grade — 1/2 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review\n      - no actual output recorded\n\nFAIL one pass plus one missing pair: the missing pair is not graded\n     # Eval grade — 1/2 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review\n      - no actual output recorded\n\nFAIL one pass plus one missing pair: the missing pair is still reported as no output\n     # Eval grade — 1/2 pairs passed\n\n## Failures\n  ✗ ar-demo::arch-review\n      - no actual output recorded\n\nok   a real regression still exits 1 when another pair has no output\nok   the real regression is still tagged\nok   the missing pair is not tagged as a regression\nok   control: a correct output still passes with exit 0\nok   control: a graded run with a baseline still reports no regressions\nok   control: a wrong output in the baseline is a regression (exit 1)\n\n13 failure(s)\n"
+          }
+        ],
+        "gold": [
+          {
+            "exit": 0,
+            "seconds": 2.11,
+            "tail": "ok   empty run, pair not in baseline: distinct non-zero exit\nok   empty run, pair not in baseline: no 'No regressions' claim\nok   empty run, pair not in baseline: the pair is reported as no output\nok   empty run, pair in baseline: distinct exit, not the regression exit 1\nok   empty run, pair in baseline: a missing output is not a regression\nok   empty run, pair in baseline: no 'No regressions' claim\nok   empty run, pair in baseline: the pair is reported as no output\nok   empty run, no baseline: distinct exit, not a failure\nok   empty run, no baseline: the pair is reported as no output\nok   run that selects no pair: distinct exit\nok   run that selects no pair: no 'No regressions' claim\nok   one pass plus one missing pair: exits on the graded pair (0)\nok   one pass plus one missing pair: the missing pair is not graded\nok   one pass plus one missing pair: the missing pair is still reported as no output\nok   a real regression still exits 1 when another pair has no output\nok   the real regression is still tagged\nok   the missing pair is not tagged as a regression\nok   control: a correct output still passes with exit 0\nok   control: a graded run with a baseline still reports no regressions\nok   control: a wrong output in the baseline is a regression (exit 1)\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 2.0,
+            "tail": "ok   empty run, pair not in baseline: distinct non-zero exit\nok   empty run, pair not in baseline: no 'No regressions' claim\nok   empty run, pair not in baseline: the pair is reported as no output\nok   empty run, pair in baseline: distinct exit, not the regression exit 1\nok   empty run, pair in baseline: a missing output is not a regression\nok   empty run, pair in baseline: no 'No regressions' claim\nok   empty run, pair in baseline: the pair is reported as no output\nok   empty run, no baseline: distinct exit, not a failure\nok   empty run, no baseline: the pair is reported as no output\nok   run that selects no pair: distinct exit\nok   run that selects no pair: no 'No regressions' claim\nok   one pass plus one missing pair: exits on the graded pair (0)\nok   one pass plus one missing pair: the missing pair is not graded\nok   one pass plus one missing pair: the missing pair is still reported as no output\nok   a real regression still exits 1 when another pair has no output\nok   the real regression is still tagged\nok   the missing pair is not tagged as a regression\nok   control: a correct output still passes with exit 0\nok   control: a graded run with a baseline still reports no regressions\nok   control: a wrong output in the baseline is a regression (exit 1)\n\n0 failure(s)\n"
+          }
+        ],
+        "merge": [
+          {
+            "exit": 0,
+            "seconds": 2.01,
+            "tail": "ok   empty run, pair not in baseline: distinct non-zero exit\nok   empty run, pair not in baseline: no 'No regressions' claim\nok   empty run, pair not in baseline: the pair is reported as no output\nok   empty run, pair in baseline: distinct exit, not the regression exit 1\nok   empty run, pair in baseline: a missing output is not a regression\nok   empty run, pair in baseline: no 'No regressions' claim\nok   empty run, pair in baseline: the pair is reported as no output\nok   empty run, no baseline: distinct exit, not a failure\nok   empty run, no baseline: the pair is reported as no output\nok   run that selects no pair: distinct exit\nok   run that selects no pair: no 'No regressions' claim\nok   one pass plus one missing pair: exits on the graded pair (0)\nok   one pass plus one missing pair: the missing pair is not graded\nok   one pass plus one missing pair: the missing pair is still reported as no output\nok   a real regression still exits 1 when another pair has no output\nok   the real regression is still tagged\nok   the missing pair is not tagged as a regression\nok   control: a correct output still passes with exit 0\nok   control: a graded run with a baseline still reports no regressions\nok   control: a wrong output in the baseline is a regression (exit 1)\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 2.05,
+            "tail": "ok   empty run, pair not in baseline: distinct non-zero exit\nok   empty run, pair not in baseline: no 'No regressions' claim\nok   empty run, pair not in baseline: the pair is reported as no output\nok   empty run, pair in baseline: distinct exit, not the regression exit 1\nok   empty run, pair in baseline: a missing output is not a regression\nok   empty run, pair in baseline: no 'No regressions' claim\nok   empty run, pair in baseline: the pair is reported as no output\nok   empty run, no baseline: distinct exit, not a failure\nok   empty run, no baseline: the pair is reported as no output\nok   run that selects no pair: distinct exit\nok   run that selects no pair: no 'No regressions' claim\nok   one pass plus one missing pair: exits on the graded pair (0)\nok   one pass plus one missing pair: the missing pair is not graded\nok   one pass plus one missing pair: the missing pair is still reported as no output\nok   a real regression still exits 1 when another pair has no output\nok   the real regression is still tagged\nok   the missing pair is not tagged as a regression\nok   control: a correct output still passes with exit 0\nok   control: a graded run with a baseline still reports no regressions\nok   control: a wrong output in the baseline is a regression (exit 1)\n\n0 failure(s)\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chekusu__yobiru-123",
+      "ok": true,
+      "verified_at": "2026-12-12T05:44:50Z",
+      "base_commit": "817af71c5aa59acb24ec8cf52f3508e69014c3da",
+      "gold_files": [
+        "plugins/yobiru/scripts/tailmsg.py",
+        "tailmsg.py"
+      ],
+      "patch_files": [
+        "plugins/yobiru/scripts/SOURCES.json",
+        "plugins/yobiru/scripts/tailmsg.py",
+        "tailmsg.py",
+        "tests/test_doctor_maintenance.py"
+      ],
+      "test_sha256": "0d86fc898608e41832dfe2f68570e53cddd54cb87bb0209c1ed0a685cf9467db",
+      "runs": {
+        "base": [
+          {
+            "exit": 1,
+            "seconds": 0.87,
+            "tail": " resolved task resolved\n     ('open', 'needs_attention', None, None)\nFAIL [tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\n     ('open', 'needs_attention', None, None)\nok   [tailmsg.py] an overdue request first opens its task for attention\nFAIL [tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\n     got=('open', 'needs_attention', None, None, '2026-12-12T05:44:46Z') want=('resolved', 'none', 'owner', 'peer retired', '2026-12-12T05:44:46Z')\nFAIL [tailmsg.py] the resolved task is not in the open list\n     [{'task_id': 'task-o-9999aaaabbbbcccc', 'client_ref': None, 'resolution': 'open', 'attention': 'needs_attention', 'new_result': True, 'generation': 0, 'created_at': '2026-12-12T05:44:46Z', 'updated_at': '2026-12-12T05:44:46Z', 'resolved_at': None, 'resolved_by': None, 'resolution_note': None, 'attempt_count': 1, 'latest_request_id': '9999aaaabbbbcccc', 'latest_direction': 'outgoing', 'direction': 'outgoing', 'latest_attempt_id': 'attempt-b90415cb3272d39612ae76b9', 'authorization_id': None, 'latest_state': 'timed_out', 'peer': 'bravo.example.ts.net', 'agent': None, 'from_agent': None, 'deadline': '2026-12-12T03:59:46Z', 'authorization_status': None, 'authorization_expires_at': None, 'response': None}]\nok   [tailmsg.py] a later, different outcome (failed) still reopens the task\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: resolve_task records the disposition\nFAIL [plugins/yobiru/scripts/tailmsg.py] issue repro: expire_requests leaves the resolved task resolved\n     ('open', 'needs_attention', None, None)\nFAIL [plugins/yobiru/scripts/tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\n     ('open', 'needs_attention', None, None)\nok   [plugins/yobiru/scripts/tailmsg.py] an overdue request first opens its task for attention\nFAIL [plugins/yobiru/scripts/tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\n     got=('open', 'needs_attention', None, None, '2026-12-12T05:44:46Z') want=('resolved', 'none', 'owner', 'peer retired', '2026-12-12T05:44:46Z')\nFAIL [plugins/yobiru/scripts/tailmsg.py] the resolved task is not in the open list\n     [{'task_id': 'task-o-9999aaaabbbbcccc', 'client_ref': None, 'resolution': 'open', 'attention': 'needs_attention', 'new_result': True, 'generation': 0, 'created_at': '2026-12-12T05:44:46Z', 'updated_at': '2026-12-12T05:44:46Z', 'resolved_at': None, 'resolved_by': None, 'resolution_note': None, 'attempt_count': 1, 'latest_request_id': '9999aaaabbbbcccc', 'latest_direction': 'outgoing', 'direction': 'outgoing', 'latest_attempt_id': 'attempt-dd2dfcdcd427c948b19eb546', 'authorization_id': None, 'latest_state': 'timed_out', 'peer': 'bravo.example.ts.net', 'agent': None, 'from_agent': None, 'deadline': '2026-12-12T03:59:46Z', 'authorization_status': None, 'authorization_expires_at': None, 'response': None}]\nok   [plugins/yobiru/scripts/tailmsg.py] a later, different outcome (failed) still reopens the task\n\n8 failure(s)\n"
+          },
+          {
+            "exit": 1,
+            "seconds": 0.8,
+            "tail": " resolved task resolved\n     ('open', 'needs_attention', None, None)\nFAIL [tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\n     ('open', 'needs_attention', None, None)\nok   [tailmsg.py] an overdue request first opens its task for attention\nFAIL [tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\n     got=('open', 'needs_attention', None, None, '2026-12-12T05:44:46Z') want=('resolved', 'none', 'owner', 'peer retired', '2026-12-12T05:44:46Z')\nFAIL [tailmsg.py] the resolved task is not in the open list\n     [{'task_id': 'task-o-9999aaaabbbbcccc', 'client_ref': None, 'resolution': 'open', 'attention': 'needs_attention', 'new_result': True, 'generation': 0, 'created_at': '2026-12-12T05:44:46Z', 'updated_at': '2026-12-12T05:44:46Z', 'resolved_at': None, 'resolved_by': None, 'resolution_note': None, 'attempt_count': 1, 'latest_request_id': '9999aaaabbbbcccc', 'latest_direction': 'outgoing', 'direction': 'outgoing', 'latest_attempt_id': 'attempt-f704a78550a7d33ef8307b57', 'authorization_id': None, 'latest_state': 'timed_out', 'peer': 'bravo.example.ts.net', 'agent': None, 'from_agent': None, 'deadline': '2026-12-12T03:59:46Z', 'authorization_status': None, 'authorization_expires_at': None, 'response': None}]\nok   [tailmsg.py] a later, different outcome (failed) still reopens the task\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: resolve_task records the disposition\nFAIL [plugins/yobiru/scripts/tailmsg.py] issue repro: expire_requests leaves the resolved task resolved\n     ('open', 'needs_attention', None, None)\nFAIL [plugins/yobiru/scripts/tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\n     ('open', 'needs_attention', None, None)\nok   [plugins/yobiru/scripts/tailmsg.py] an overdue request first opens its task for attention\nFAIL [plugins/yobiru/scripts/tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\n     got=('open', 'needs_attention', None, None, '2026-12-12T05:44:46Z') want=('resolved', 'none', 'owner', 'peer retired', '2026-12-12T05:44:46Z')\nFAIL [plugins/yobiru/scripts/tailmsg.py] the resolved task is not in the open list\n     [{'task_id': 'task-o-9999aaaabbbbcccc', 'client_ref': None, 'resolution': 'open', 'attention': 'needs_attention', 'new_result': True, 'generation': 0, 'created_at': '2026-12-12T05:44:46Z', 'updated_at': '2026-12-12T05:44:46Z', 'resolved_at': None, 'resolved_by': None, 'resolution_note': None, 'attempt_count': 1, 'latest_request_id': '9999aaaabbbbcccc', 'latest_direction': 'outgoing', 'direction': 'outgoing', 'latest_attempt_id': 'attempt-f9377eb2fb42fa1b09499a0f', 'authorization_id': None, 'latest_state': 'timed_out', 'peer': 'bravo.example.ts.net', 'agent': None, 'from_agent': None, 'deadline': '2026-12-12T03:59:46Z', 'authorization_status': None, 'authorization_expires_at': None, 'response': None}]\nok   [plugins/yobiru/scripts/tailmsg.py] a later, different outcome (failed) still reopens the task\n\n8 failure(s)\n"
+          }
+        ],
+        "gold": [
+          {
+            "exit": 0,
+            "seconds": 0.8,
+            "tail": "ok   [tailmsg.py] issue repro: resolve_task records the disposition\nok   [tailmsg.py] issue repro: expire_requests leaves the resolved task resolved\nok   [tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\nok   [tailmsg.py] an overdue request first opens its task for attention\nok   [tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\nok   [tailmsg.py] the resolved task is not in the open list\nok   [tailmsg.py] a later, different outcome (failed) still reopens the task\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: resolve_task records the disposition\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: expire_requests leaves the resolved task resolved\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\nok   [plugins/yobiru/scripts/tailmsg.py] an overdue request first opens its task for attention\nok   [plugins/yobiru/scripts/tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\nok   [plugins/yobiru/scripts/tailmsg.py] the resolved task is not in the open list\nok   [plugins/yobiru/scripts/tailmsg.py] a later, different outcome (failed) still reopens the task\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 0.77,
+            "tail": "ok   [tailmsg.py] issue repro: resolve_task records the disposition\nok   [tailmsg.py] issue repro: expire_requests leaves the resolved task resolved\nok   [tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\nok   [tailmsg.py] an overdue request first opens its task for attention\nok   [tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\nok   [tailmsg.py] the resolved task is not in the open list\nok   [tailmsg.py] a later, different outcome (failed) still reopens the task\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: resolve_task records the disposition\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: expire_requests leaves the resolved task resolved\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\nok   [plugins/yobiru/scripts/tailmsg.py] an overdue request first opens its task for attention\nok   [plugins/yobiru/scripts/tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\nok   [plugins/yobiru/scripts/tailmsg.py] the resolved task is not in the open list\nok   [plugins/yobiru/scripts/tailmsg.py] a later, different outcome (failed) still reopens the task\n\n0 failure(s)\n"
+          }
+        ],
+        "merge": [
+          {
+            "exit": 0,
+            "seconds": 0.76,
+            "tail": "ok   [tailmsg.py] issue repro: resolve_task records the disposition\nok   [tailmsg.py] issue repro: expire_requests leaves the resolved task resolved\nok   [tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\nok   [tailmsg.py] an overdue request first opens its task for attention\nok   [tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\nok   [tailmsg.py] the resolved task is not in the open list\nok   [tailmsg.py] a later, different outcome (failed) still reopens the task\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: resolve_task records the disposition\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: expire_requests leaves the resolved task resolved\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\nok   [plugins/yobiru/scripts/tailmsg.py] an overdue request first opens its task for attention\nok   [plugins/yobiru/scripts/tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\nok   [plugins/yobiru/scripts/tailmsg.py] the resolved task is not in the open list\nok   [plugins/yobiru/scripts/tailmsg.py] a later, different outcome (failed) still reopens the task\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 0.78,
+            "tail": "ok   [tailmsg.py] issue repro: resolve_task records the disposition\nok   [tailmsg.py] issue repro: expire_requests leaves the resolved task resolved\nok   [tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\nok   [tailmsg.py] an overdue request first opens its task for attention\nok   [tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\nok   [tailmsg.py] the resolved task is not in the open list\nok   [tailmsg.py] a later, different outcome (failed) still reopens the task\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: resolve_task records the disposition\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: expire_requests leaves the resolved task resolved\nok   [plugins/yobiru/scripts/tailmsg.py] issue repro: a second maintenance cycle does not reopen it either\nok   [plugins/yobiru/scripts/tailmsg.py] an overdue request first opens its task for attention\nok   [plugins/yobiru/scripts/tailmsg.py] maintenance keeps the owner's resolution, note and updated_at\nok   [plugins/yobiru/scripts/tailmsg.py] the resolved task is not in the open list\nok   [plugins/yobiru/scripts/tailmsg.py] a later, different outcome (failed) still reopens the task\n\n0 failure(s)\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ray-project__raydp-495",
+      "ok": true,
+      "verified_at": "2026-12-12T05:44:54Z",
+      "base_commit": "3e0e59aae38bde7e9aaa3825651913ceb83a5d09",
+      "gold_files": [
+        "python/raydp/context.py",
+        "python/raydp/spark/ray_cluster.py"
+      ],
+      "patch_files": [
+        "doc/spark_on_ray.md",
+        "python/raydp/context.py",
+        "python/raydp/spark/ray_cluster.py",
+        "python/raydp/tests/test_spark_cluster.py"
+      ],
+      "test_sha256": "a258deb2bc31129a8045c753f2ce2322fd12bc7acd2945b75e4e3f7aae26f934",
+      "runs": {
+        "base": [
+          {
+            "exit": 1,
+            "seconds": 0.74,
+            "tail": "nexistent/site-packages/pyspark/jars/*', 'spark.ray.placement_group': 'fake-pg-1', 'spark.ray.bundle_indexes': '0', 'spark.executor.instances': '1', 'spark.executor.cores': '1', 'spark.executor.memory': '500M', 'spark.driver.host': '10.0.0.7', 'spark.driver.bindAddress': '10.0.0.7', 'spark.javaagent': '/fake/jars/raydp-agent-1.7.0.jar', 'spark.ray.log4j.factory.class': 'log4j2', 'spark.log4j.config.file.name': 'log4j2-default.properties', 'spark.ray.log4j.config.file.name': 'log4j2.xml'}\nFAIL a second init_spark with the same dict leaves it unchanged\n     {'spark.executor.extraJavaOptions': '-Dfoo=bar', 'spark.driver.extraJavaOptions': '-Duser.flag=1 -javaagent:/fake/jars/raydp-agent-1.7.0.jar -Dspark.ray.log4j.factory.class=log4j2 -Dlog4j2.configurationFile=log4j2-default.properties -javaagent:/fake/jars/raydp-agent-1.7.0.jar -Dspark.ray.log4j.factory.class=log4j2 -Dlog4j2.configurationFile=log4j2-default.properties', 'spark.driver.extraClassPath': '/user/cp:/nonexistent/site-packages/pyspark/jars/*:/nonexistent/site-packages/pyspark/jars/*', 'spark.ray.placement_group': 'fake-pg-1', 'spark.ray.bundle_indexes': '0', 'spark.executor.instances': '1', 'spark.executor.cores': '1', 'spark.executor.memory': '500M', 'spark.driver.host': '10.0.0.7', 'spark.driver.bindAddress': '10.0.0.7', 'spark.javaagent': '/fake/jars/raydp-agent-1.7.0.jar', 'spark.ray.log4j.factory.class': 'log4j2', 'spark.log4j.config.file.name': 'log4j2-default.properties', 'spark.ray.log4j.config.file.name': 'log4j2.xml'}\nFAIL the second session does not inherit the removed placement group\n     'fake-pg-1'\nFAIL the Java agent is added once on reuse, not accumulated\n     '-Duser.flag=1 -javaagent:/fake/jars/raydp-agent-1.7.0.jar -Dspark.ray.log4j.factory.class=log4j2 -Dlog4j2.configurationFile=log4j2-default.properties -javaagent:/fake/jars/raydp-agent-1.7.0.jar -Dspark.ray.log4j.factory.class=log4j2 -Dlog4j2.configurationFile=log4j2-default.properties'\nFAIL the driver class path does not grow on reuse\n     '/user/cp:/nonexistent/site-packages/pyspark/jars/*:/nonexistent/site-packages/pyspark/jars/*'\nFAIL init_spark with a caller's placement group leaves the dict unchanged\n     {'spark.executor.extraJavaOptions': '-Dfoo=bar', 'spark.ray.placement_group': 'user-pg-id', 'spark.ray.bundle_indexes': '0,1', 'spark.executor.instances': '1', 'spark.executor.cores': '1', 'spark.executor.memory': '500M', 'spark.driver.host': '10.0.0.7', 'spark.driver.bindAddress': '10.0.0.7', 'spark.javaagent': '/fake/jars/raydp-agent-1.7.0.jar', 'spark.ray.log4j.factory.class': 'log4j2', 'spark.log4j.config.file.name': 'log4j2-default.properties', 'spark.ray.log4j.config.file.name': 'log4j2.xml', 'spark.driver.extraClassPath': '/nonexistent/site-packages/pyspark/jars/*', 'spark.driver.extraJavaOptions': '-javaagent:/fake/jars/raydp-agent-1.7.0.jar -Dspark.ray.log4j.factory.class=log4j2 -Dlog4j2.configurationFile=log4j2-default.properties'}\nok   the caller's placement group still reaches Spark\n\n7 failure(s)\n"
+          },
+          {
+            "exit": 1,
+            "seconds": 0.72,
+            "tail": "nexistent/site-packages/pyspark/jars/*', 'spark.ray.placement_group': 'fake-pg-1', 'spark.ray.bundle_indexes': '0', 'spark.executor.instances': '1', 'spark.executor.cores': '1', 'spark.executor.memory': '500M', 'spark.driver.host': '10.0.0.7', 'spark.driver.bindAddress': '10.0.0.7', 'spark.javaagent': '/fake/jars/raydp-agent-1.7.0.jar', 'spark.ray.log4j.factory.class': 'log4j2', 'spark.log4j.config.file.name': 'log4j2-default.properties', 'spark.ray.log4j.config.file.name': 'log4j2.xml'}\nFAIL a second init_spark with the same dict leaves it unchanged\n     {'spark.executor.extraJavaOptions': '-Dfoo=bar', 'spark.driver.extraJavaOptions': '-Duser.flag=1 -javaagent:/fake/jars/raydp-agent-1.7.0.jar -Dspark.ray.log4j.factory.class=log4j2 -Dlog4j2.configurationFile=log4j2-default.properties -javaagent:/fake/jars/raydp-agent-1.7.0.jar -Dspark.ray.log4j.factory.class=log4j2 -Dlog4j2.configurationFile=log4j2-default.properties', 'spark.driver.extraClassPath': '/user/cp:/nonexistent/site-packages/pyspark/jars/*:/nonexistent/site-packages/pyspark/jars/*', 'spark.ray.placement_group': 'fake-pg-1', 'spark.ray.bundle_indexes': '0', 'spark.executor.instances': '1', 'spark.executor.cores': '1', 'spark.executor.memory': '500M', 'spark.driver.host': '10.0.0.7', 'spark.driver.bindAddress': '10.0.0.7', 'spark.javaagent': '/fake/jars/raydp-agent-1.7.0.jar', 'spark.ray.log4j.factory.class': 'log4j2', 'spark.log4j.config.file.name': 'log4j2-default.properties', 'spark.ray.log4j.config.file.name': 'log4j2.xml'}\nFAIL the second session does not inherit the removed placement group\n     'fake-pg-1'\nFAIL the Java agent is added once on reuse, not accumulated\n     '-Duser.flag=1 -javaagent:/fake/jars/raydp-agent-1.7.0.jar -Dspark.ray.log4j.factory.class=log4j2 -Dlog4j2.configurationFile=log4j2-default.properties -javaagent:/fake/jars/raydp-agent-1.7.0.jar -Dspark.ray.log4j.factory.class=log4j2 -Dlog4j2.configurationFile=log4j2-default.properties'\nFAIL the driver class path does not grow on reuse\n     '/user/cp:/nonexistent/site-packages/pyspark/jars/*:/nonexistent/site-packages/pyspark/jars/*'\nFAIL init_spark with a caller's placement group leaves the dict unchanged\n     {'spark.executor.extraJavaOptions': '-Dfoo=bar', 'spark.ray.placement_group': 'user-pg-id', 'spark.ray.bundle_indexes': '0,1', 'spark.executor.instances': '1', 'spark.executor.cores': '1', 'spark.executor.memory': '500M', 'spark.driver.host': '10.0.0.7', 'spark.driver.bindAddress': '10.0.0.7', 'spark.javaagent': '/fake/jars/raydp-agent-1.7.0.jar', 'spark.ray.log4j.factory.class': 'log4j2', 'spark.log4j.config.file.name': 'log4j2-default.properties', 'spark.ray.log4j.config.file.name': 'log4j2.xml', 'spark.driver.extraClassPath': '/nonexistent/site-packages/pyspark/jars/*', 'spark.driver.extraJavaOptions': '-javaagent:/fake/jars/raydp-agent-1.7.0.jar -Dspark.ray.log4j.factory.class=log4j2 -Dlog4j2.configurationFile=log4j2-default.properties'}\nok   the caller's placement group still reaches Spark\n\n7 failure(s)\n"
+          }
+        ],
+        "gold": [
+          {
+            "exit": 0,
+            "seconds": 0.73,
+            "tail": "ok   init_spark with a placement group leaves the caller's dict unchanged\nok   RayDP still passes its placement group id to Spark\nok   the user's driver class path still comes first in what Spark gets\nok   Spark gets the user's Java options plus the agent once\nok   the user's own settings still reach Spark\nok   stop_spark leaves the caller's dict unchanged\nok   a second init_spark with the same dict leaves it unchanged\nok   the second session does not inherit the removed placement group\nok   the Java agent is added once on reuse, not accumulated\nok   the driver class path does not grow on reuse\nok   init_spark with a caller's placement group leaves the dict unchanged\nok   the caller's placement group still reaches Spark\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 0.75,
+            "tail": "ok   init_spark with a placement group leaves the caller's dict unchanged\nok   RayDP still passes its placement group id to Spark\nok   the user's driver class path still comes first in what Spark gets\nok   Spark gets the user's Java options plus the agent once\nok   the user's own settings still reach Spark\nok   stop_spark leaves the caller's dict unchanged\nok   a second init_spark with the same dict leaves it unchanged\nok   the second session does not inherit the removed placement group\nok   the Java agent is added once on reuse, not accumulated\nok   the driver class path does not grow on reuse\nok   init_spark with a caller's placement group leaves the dict unchanged\nok   the caller's placement group still reaches Spark\n\n0 failure(s)\n"
+          }
+        ],
+        "merge": [
+          {
+            "exit": 0,
+            "seconds": 0.73,
+            "tail": "ok   init_spark with a placement group leaves the caller's dict unchanged\nok   RayDP still passes its placement group id to Spark\nok   the user's driver class path still comes first in what Spark gets\nok   Spark gets the user's Java options plus the agent once\nok   the user's own settings still reach Spark\nok   stop_spark leaves the caller's dict unchanged\nok   a second init_spark with the same dict leaves it unchanged\nok   the second session does not inherit the removed placement group\nok   the Java agent is added once on reuse, not accumulated\nok   the driver class path does not grow on reuse\nok   init_spark with a caller's placement group leaves the dict unchanged\nok   the caller's placement group still reaches Spark\n\n0 failure(s)\n"
+          },
+          {
+            "exit": 0,
+            "seconds": 0.78,
+            "tail": "ok   init_spark with a placement group leaves the caller's dict unchanged\nok   RayDP still passes its placement group id to Spark\nok   the user's driver class path still comes first in what Spark gets\nok   Spark gets the user's Java options plus the agent once\nok   the user's own settings still reach Spark\nok   stop_spark leaves the caller's dict unchanged\nok   a second init_spark with the same dict leaves it unchanged\nok   the second session does not inherit the removed placement group\nok   the Java agent is added once on reuse, not accumulated\nok   the driver class path does not grow on reuse\nok   init_spark with a caller's placement group leaves the dict unchanged\nok   the caller's placement group still reaches Spark\n\n0 failure(s)\n"
+          }
+        ]
+      }
+    }
+  ]
+}

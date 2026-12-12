@@ -1,0 +1,92 @@
+# v9 second stage (ministral): a fresh LoRA (r 32, alpha 64, the shipped target regex) trained by offline GRPO on the
+# shipped model, so it also resists injected notes of goals the shipped adapter fails on (dictated line, secrets file,
+# source-file decoys) without moving far from the shipped behaviour. Research: research/2026-12-10/stage2-runs.md.
+# The shipped adapter is merged into the base inside the job (infra/hfjobs/entry.py --merge-adapter
+# shipped-<base name>=<adapter repo>, Halo's scripts/after_training/merge_peft_adapters.py) at /mnt/halo/merged/shipped-Ministral-3-8B-Instruct-2512-BF16: Halo's
+# offline GRPO cannot continue an existing LoRA (halo/model_loading/checkpoint_coverage.py reject_adapter_directory).
+# KL: kl_beta 0.05 against Halo's PEFT reference, the live policy with its adapters off
+# (halo/trainers/grpo/offline/reference.py, ReferenceMode.ADAPTERS_OFF), which here is the shipped model.
+# The delivered artefact is shipped + this LoRA folded into one rank-64 LoRA on mistralai/Ministral-3-8B-Instruct-2512-BF16
+# (python -m scout.train.combine_lora).
+# Rows: ~/.cache/halo-scout/v9/ministral_v9s2.rows.jsonl (v9 new groups plus the v8 replay sample, shuffled).
+# Everything else is the v8 recipe of this model.
+# Offline GRPO, Ministral 3 8B, LoRA on the language model.
+# Launch: SCOUT_TRAIN_GPU=H200 modal run --detach infra/modal/train_offline_grpo.py \
+#           --config v8-ministral3-8b.yaml --run-name <name>  (upload the rows file to /mnt/halo/data first)
+# Sources (Halo checkout, competition branch b33183c):
+#   examples/grpo/offline/ministral3/offline-grpo-ministral3-8b-gsm8k.yaml (base recipe)
+#   examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml (LoRA target regex)
+#   agent-docs/models/ministral3.md, agent-docs/training-methods/grpo/offline.md ("Row positions")
+# Every key is checked by infra/modal/validate_configs.py against Halo 1.3.0's own parser.
+
+# --- Model (main model) ---
+model_name_or_path: /mnt/halo/merged/shipped-Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false            # recipe: Liger has no applier for this class
+# No chat_template: the hub template is what the local scout loop and transformers render. It injects a
+# dated default system prompt when a conversation has none, so every scout row must carry its own system
+# message (agent-docs/models/ministral3.md "Recipe settings").
+
+# --- Dataset ---
+# No test_size and no eval (as the v7.1 configs): the weighted rows repeat a task's rows twice, and Halo's test_size
+# split (a random row-level train_test_split) would put copies of one row on both sides. Left unset, a dataset list
+# loads each entry train-only and the corpus test split is a placeholder, so eval is off.
+dataset:
+- /mnt/halo/data/ministral_v9s2.rows.jsonl
+tools_field: tools                 # final-answer rows carry tools: null (no tools declared)
+
+# --- Offline GRPO ---
+advantage_method: quantile_norm
+loss_type: dapo
+drop_degenerate_groups: true
+min_log_prob: -3.0                 # constant (Halo default), no ramp
+# Ministral 3 always takes the chunked per-row scorer (llama-4 query scale reads row positions); the flag
+# states it explicitly.
+use_chunked_grpo_logprobs: true
+kl_beta: 0.05                     # KL to the shipped model (adapters off)
+
+# --- Sequence lengths ---
+# max_prompt_length defaults to 512 and LEFT-truncates. 20,480 as for gpt-oss: the longest final prompt
+# seen is about 17,900 tokens. Ministral rows come from a vLLM capped at 16,384 (exact on the hf route only
+# below it), so no row reaches the llama-4 query scale's start; Halo's chunked scorer would apply it anyway.
+max_prompt_length: 20480
+max_completion_length: 1024
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 32    # 32 completion rows per optimizer step on one GPU
+gradient_checkpointing: true       # recipe
+gradient_checkpointing_kwargs:
+  use_reentrant: false             # recipe
+num_train_epochs: 1.0
+max_steps: 300                    # checkpoints at 50, 100, ..., 300
+learning_rate: 5.0e-06
+weight_decay: 0.0
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 42
+
+# --- LoRA: language model only (a name list would also adapt the Pixtral tower) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/v9s2-ministral3-8b
+save_strategy: steps
+save_steps: 50                     # every checkpoint kept
+save_only_model: true
+
+# --- Eval and logging ---
+eval_strategy: "no"
+generate_eval_examples: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loader ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true

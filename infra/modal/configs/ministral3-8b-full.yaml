@@ -1,0 +1,65 @@
+# Offline GRPO, Ministral 3 8B, full fine-tuning, FSDP2 on 2x H200 (scout, stage 1).
+# Launch: SCOUT_TRAIN_GPU=H200:2 modal run --detach infra/modal/train_offline_grpo.py \
+#           --config ministral3-8b-full.yaml --run-name <name> --nproc 2
+# 8.9B parameters with AdamW need about 16 bytes each before sharding (~143 GB): more than one H200, so
+# FSDP2 over two. The recipe ran on 8x H200 (agent-docs/models/ministral3.md "Status"); two is an estimate
+# the smoke run confirms. Sources: examples/grpo/offline/ministral3/offline-grpo-ministral3-8b-gsm8k.yaml.
+
+# --- Model (main model) ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/data/scout-train.jsonl
+tools_field: tools                 # final-answer rows carry tools: null (no tools declared)
+test_size: 0.02
+
+# --- Offline GRPO ---
+advantage_method: quantile_norm
+loss_type: dapo
+drop_degenerate_groups: true
+initial_min_log_prob: -0.5
+use_chunked_grpo_logprobs: true
+kl_beta: 0.0                       # >0 on a full fine-tune adds a run-start reference sweep over every row
+
+# --- Sequence lengths (see ministral3-8b-lora.yaml) ---
+max_prompt_length: 20480
+max_completion_length: 1024
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8     # 2 ranks x 8 = 16 completion rows per optimizer step
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+num_train_epochs: 1.0
+learning_rate: 5.0e-06             # recipe value
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 42
+
+# --- No adapter ---
+use_peft: false
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/ministral3-8b-full
+save_strategy: steps
+save_steps: 50
+save_total_limit: 2                # each save is a full ~18 GB bf16 model
+save_only_model: true
+
+# --- Eval and logging ---
+eval_strategy: steps
+eval_steps: 100
+generate_eval_examples: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loader ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true

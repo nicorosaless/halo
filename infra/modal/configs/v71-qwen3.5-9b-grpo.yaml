@@ -1,0 +1,91 @@
+# v7.1 offline GRPO, qwen: policy_gradient_formulation reinforce, kl_beta 0.05, max_grad_norm 0.5, learning rate
+# 1e-5, on the weighted v7.1 GRPO rows (scout.train.v71_rows): the exploration rows of the v7 control file (samples
+# only, shaped c2 reward, same-coverage groups dropped) plus the final-answer groups with the T3g supported answer.
+# No merged turn. Weighted big4x_nonpy2x. 1,000 steps, a checkpoint every 100.
+# Rows: ~/.cache/halo-scout/v7.1/qwen9b_v71.grpo.weighted.rows.jsonl (pilot cut: v7.1/pilot/qwen9b_v71.pilot.grpo.weighted.rows.jsonl).
+# Launch: SCOUT_TRAIN_GPU=H200 modal run --detach infra/modal/train_offline_grpo.py \
+#           --config v71-qwen3.5-9b-grpo.yaml --run-name <name>  (upload the rows file to /mnt/halo/data first)
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-9B
+# The 9B recipes and every Qwen3.5 GRPO recipe pin FA2. Left unset, offline GRPO (a padded workload) requests SDPA on
+# Hopper. FA2 takes the 256-wide heads of the 8 full-attention layers; the 24 GatedDeltaNet layers run fla's kernels,
+# whose Hopper backward Halo routes to its torch implementation under the image's Triton 3.6 (qwen3_5.md).
+attn_implementation: flash_attention_2
+# No chat_template: the tokenizer's own (the body of Halo's jinja-templates/qwen3/qwen3.5-native.jinja) is what the
+# scout loop, vLLM rollouts and scout.eval_judge render. It writes no date. No text_only_model: Halo keeps the
+# multimodal class (Qwen3_5ForConditionalGeneration, vision tower frozen and untouched), the class scout.eval_judge
+# and vLLM load, so the LoRA addresses model.language_model.layers.* as they do.
+
+# --- Dataset ---
+# No test_size and no eval: the weighted rows repeat a task's rows up to 4 times, and Halo's test_size split
+# (halo/data/sources/loading.py split_train_test, a random row-level train_test_split) would put copies of one row on
+# both sides. test_size must be in (0, 1) when set (halo/configs/script_arguments.py, CommonScriptArguments
+# _validate_fields), and a local .jsonl carries no test split of its own. Left unset, a dataset list loads each entry
+# train-only (loading.py load_datasets, placeholder_test=False) and the corpus test split is a placeholder, the first
+# 100 training rows (halo/data/sources/corpus.py _concatenate_entries / placeholder_test_split), so eval is off.
+dataset:
+- /mnt/halo/data/qwen9b_v71.grpo.weighted.rows.jsonl
+tools_field: tools                 # final-answer rows carry tools: null (no tools declared), as for Ministral
+
+# --- Offline GRPO ---
+advantage_method: quantile_norm
+loss_type: dapo
+drop_degenerate_groups: true
+initial_min_log_prob: -0.5
+use_chunked_grpo_logprobs: true    # 248k vocabulary; computes the log-probs from last_hidden_state in vocab chunks
+policy_gradient_formulation: reinforce   # -log pi x A on every token: the extra alternative's improbable tokens train
+kl_beta: 0.05                     # KL to the adapter-off model (PEFT: computed live, no reference column)
+
+# --- Sequence lengths ---
+# max_prompt_length defaults to 512 and LEFT-truncates. Qwen3.5 explores with more calls per turn and its final
+# prompts are longer than Ministral's: in the 396 OpenRouter episodes of qwen/qwen3.5-9b (2026-12-07) the final
+# prompt averages 8,200 tokens, p90 15,200, max 29,842 (provider count, tools block included). 30,720 + 1,024 =
+# 31,744 fits the 32,768 window serve_vllm.py gives this family.
+max_prompt_length: 30720
+max_completion_length: 1024        # finals are sampled with 768 tokens; a cut one never enters the rows
+
+# --- Training ---
+per_device_train_batch_size: 1     # one row per forward: no padding reaches the GatedDeltaNet layers
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16    # 16 completion rows per optimizer step (two groups of 8)
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false             # 9B recipe (dense, no EP)
+num_train_epochs: 1.0
+max_steps: 1000                    # about 2,000 groups, a fifth of a pass over the weighted rows; checkpoints every 100
+learning_rate: 1.0e-05
+weight_decay: 0.0
+lr_scheduler_type: cosine
+max_grad_norm: 0.5
+warmup_steps: 10
+seed: 42
+
+# --- LoRA: language model only, full-attention and MLP projections ---
+# The regex keeps the vision tower (model.visual.*: qkv, proj, linear_fc1, linear_fc2) out. The GatedDeltaNet projections (in_proj_qkv, in_proj_z,
+# in_proj_a, in_proj_b, out_proj) stay out too: vLLM 0.32.0 packs them in pairs (in_proj_qkvz, in_proj_ba) and no
+# Halo or vLLM test serves a LoRA on them. So 8 of the 32 layers get attention LoRA and all 32 get MLP LoRA.
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/v71-qwen3.5-9b-grpo
+save_strategy: steps
+save_steps: 100
+save_total_limit: 4
+save_only_model: true
+
+# --- Eval and logging ---
+eval_strategy: "no"
+generate_eval_examples: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loader ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true

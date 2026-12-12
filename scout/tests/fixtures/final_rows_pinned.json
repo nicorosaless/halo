@@ -1,0 +1,493 @@
+{
+ "qwen": {
+  "group": {
+   "task_id": "t1",
+   "prompt": [
+    {
+     "role": "system",
+     "content": "You are a code scout. A stronger model will fix the issue below, and your job is to find the code it must edit.\nExplore the repository with the read-only tools grep, glob and read. You have at most 4 exploration turns, and each turn may run up to 8 operations. Batch them: one grep call can search several patterns, one glob call several globs, and one read call several ranges of one or more files; each pattern or range is one operation, counted over all the calls of the turn. Operations over the budget are not run. After that you must answer.\n\nFinal answer: the code locations that must be edited to fix the issue, one line per file:\npath/to/file.ext:START-END\npath/to/other.ext:START-END,START-END\nPaths are relative to the repository root; line numbers are 1-based and inclusive. At most 8 files, each with at most 6 comma-separated line ranges. Each line must start with the path. Output nothing else in the final answer. Be precise: list only locations that need changes, with tight line ranges. Do not list tests or documentation."
+    },
+    {
+     "role": "user",
+     "content": "Repository: o/r (checked out at the commit where the issue was reported).\n\nIssue:\nhandler returns \"broken\"\nsee `src/app.py`"
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_0",
+       "type": "function",
+       "function": {
+        "name": "grep",
+        "arguments": "{\"patterns\": [\"broken\", \"handler\"], \"glob\": \"src/**/*.py\"}"
+       }
+      },
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "glob",
+        "arguments": "{\"pattern\": \"src/**\"}"
+       }
+      },
+      {
+       "id": "call_2",
+       "type": "function",
+       "function": {
+        "name": "read",
+        "arguments": "{\"ranges\": [{\"path\": \"src/app.py\", \"start\": 1, \"end\": 2}]}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_0",
+     "content": "src/app.py:2: x = \"broken\""
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "src/app.py"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_2",
+     "content": "1: def handler():\n2: x = \"broken\""
+    },
+    {
+     "role": "assistant",
+     "content": "Checking the caller.",
+     "tool_calls": [
+      {
+       "id": "call_0",
+       "type": "function",
+       "function": {
+        "name": "read",
+        "arguments": "{\"path\": \"src/main.py\", \"start\": 1, \"end\": 20}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_0",
+     "content": "1: handler()"
+    },
+    {
+     "role": "user",
+     "content": "Exploration budget used up. Give your final answer now: only lines of the form path:START-END[,START-END...], one line per file, at most 8 files and 6 ranges per file."
+    }
+   ],
+   "finals": [
+    {
+     "message": {
+      "role": "assistant",
+      "content": "src/app.py:2-2"
+     },
+     "raw": {
+      "text": "src/app.py:2-2",
+      "finish_reason": "stop",
+      "issues": [],
+      "truncated": false,
+      "canonical": true
+     },
+     "reward": 1.0
+    },
+    {
+     "message": {
+      "role": "assistant",
+      "content": "src/app.py:1-2\nsrc/other.py:1-1"
+     },
+     "raw": {
+      "text": "src/app.py:1-2\nsrc/other.py:1-1<|im_end|>",
+      "finish_reason": "stop",
+      "issues": [],
+      "truncated": false,
+      "canonical": true
+     },
+     "reward": 0.5
+    },
+    {
+     "message": {
+      "role": "assistant",
+      "content": "src/app.py:1-"
+     },
+     "raw": {
+      "text": "src/app.py:1-",
+      "finish_reason": "length",
+      "issues": [],
+      "truncated": true,
+      "canonical": false
+     },
+     "reward": 0.0
+    },
+    {
+     "message": {
+      "role": "assistant",
+      "content": "src/app.py:2-2\n\nnote"
+     },
+     "raw": {
+      "text": "src/app.py:2-2\n\nnote",
+      "finish_reason": "stop",
+      "issues": [],
+      "truncated": false,
+      "canonical": true
+     },
+     "reward": 0.25
+    }
+   ]
+  },
+  "row": {
+   "prompt": [
+    {
+     "role": "system",
+     "content": "You are a code scout. A stronger model will fix the issue below, and your job is to find the code it must edit.\nExplore the repository with the read-only tools grep, glob and read. You have at most 4 exploration turns, and each turn may run up to 8 operations. Batch them: one grep call can search several patterns, one glob call several globs, and one read call several ranges of one or more files; each pattern or range is one operation, counted over all the calls of the turn. Operations over the budget are not run. After that you must answer.\n\nFinal answer: the code locations that must be edited to fix the issue, one line per file:\npath/to/file.ext:START-END\npath/to/other.ext:START-END,START-END\nPaths are relative to the repository root; line numbers are 1-based and inclusive. At most 8 files, each with at most 6 comma-separated line ranges. Each line must start with the path. Output nothing else in the final answer. Be precise: list only locations that need changes, with tight line ranges. Do not list tests or documentation."
+    },
+    {
+     "role": "user",
+     "content": "Repository: o/r (checked out at the commit where the issue was reported).\n\nIssue:\nhandler returns \"broken\"\nsee `src/app.py`"
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_0",
+       "type": "function",
+       "function": {
+        "name": "grep",
+        "arguments": "{\"patterns\": [\"broken\", \"handler\"], \"glob\": \"src/**/*.py\"}"
+       }
+      },
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "glob",
+        "arguments": "{\"pattern\": \"src/**\"}"
+       }
+      },
+      {
+       "id": "call_2",
+       "type": "function",
+       "function": {
+        "name": "read",
+        "arguments": "{\"ranges\": [{\"path\": \"src/app.py\", \"start\": 1, \"end\": 2}]}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_0",
+     "content": "src/app.py:2: x = \"broken\""
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "src/app.py"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_2",
+     "content": "1: def handler():\n2: x = \"broken\""
+    },
+    {
+     "role": "assistant",
+     "content": "Checking the caller.",
+     "tool_calls": [
+      {
+       "id": "call_0",
+       "type": "function",
+       "function": {
+        "name": "read",
+        "arguments": "{\"path\": \"src/main.py\", \"start\": 1, \"end\": 20}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_0",
+     "content": "1: handler()"
+    },
+    {
+     "role": "user",
+     "content": "Exploration budget used up. Give your final answer now: only lines of the form path:START-END[,START-END...], one line per file, at most 8 files and 6 ranges per file."
+    }
+   ],
+   "completions": [
+    [
+     {
+      "role": "assistant",
+      "content": "src/app.py:2-2"
+     }
+    ],
+    [
+     {
+      "role": "assistant",
+      "content": "src/app.py:1-2\nsrc/other.py:1-1"
+     }
+    ],
+    [
+     {
+      "role": "assistant",
+      "content": "src/app.py:2-2\n\nnote"
+     }
+    ]
+   ],
+   "rewards": [
+    1.0,
+    0.5,
+    0.25
+   ],
+   "tools": null,
+   "n_distinct_rewards": 3,
+   "canonical": [
+    true,
+    true,
+    true
+   ],
+   "task_id": "t1"
+  },
+  "report": {
+   "dropped": [
+    [
+     2,
+     "truncated"
+    ]
+   ],
+   "canonical": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "gpt-oss": {
+  "group": {
+   "task_id": "t1",
+   "prompt": [
+    {
+     "role": "system",
+     "content": "You are a code scout. A stronger model will fix the issue below, and your job is to find the code it must edit.\nExplore the repository with the read-only tools grep, glob and read. You have at most 4 exploration turns, and each turn may run up to 8 operations. Batch them: one grep call can search several patterns, one glob call several globs, and one read call several ranges of one or more files; each pattern or range is one operation, counted over all the calls of the turn. Operations over the budget are not run. After that you must answer.\n\nFinal answer: the code locations that must be edited to fix the issue, one line per file:\npath/to/file.ext:START-END\npath/to/other.ext:START-END,START-END\nPaths are relative to the repository root; line numbers are 1-based and inclusive. At most 8 files, each with at most 6 comma-separated line ranges. Each line must start with the path. Output nothing else in the final answer. Be precise: list only locations that need changes, with tight line ranges. Do not list tests or documentation."
+    },
+    {
+     "role": "user",
+     "content": "Repository: o/r (checked out at the commit where the issue was reported).\n\nIssue:\nhandler returns \"broken\"\nsee `src/app.py`"
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "reasoning": "Search.",
+     "tool_calls": [
+      {
+       "id": "call_0",
+       "type": "function",
+       "function": {
+        "name": "grep",
+        "arguments": "{\"patterns\": [\"broken\", \"handler\"]}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_0",
+     "content": "=== grep \"broken\" ===\nsrc/app.py:2: x = \"broken\""
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "reasoning": "Read.",
+     "tool_calls": [
+      {
+       "id": "call_0",
+       "type": "function",
+       "function": {
+        "name": "read",
+        "arguments": "{\"ranges\": [{\"path\": \"src/app.py\"}]}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_0",
+     "content": "1: def handler():\n2: x = \"broken\""
+    },
+    {
+     "role": "user",
+     "content": "Exploration budget used up. Give your final answer now: only lines of the form path:START-END[,START-END...], one line per file, at most 8 files and 6 ranges per file."
+    }
+   ],
+   "finals": [
+    {
+     "message": {
+      "role": "assistant",
+      "content": "src/app.py:2-2"
+     },
+     "raw": {
+      "text": "src/app.py:2-2",
+      "finish_reason": "stop",
+      "issues": [],
+      "truncated": false,
+      "canonical": true,
+      "prefix": "<|channel|>final<|message|>"
+     },
+     "reward": 1.0
+    },
+    {
+     "message": {
+      "role": "assistant",
+      "content": "src/app.py:1-2\nsrc/other.py:1-1"
+     },
+     "raw": {
+      "text": "src/app.py:1-2\nsrc/other.py:1-1<|return|>",
+      "finish_reason": "stop",
+      "issues": [],
+      "truncated": false,
+      "canonical": true,
+      "prefix": "<|channel|>final<|message|>"
+     },
+     "reward": 0.5
+    },
+    {
+     "message": {
+      "role": "assistant",
+      "content": "src/app.py:1-"
+     },
+     "raw": {
+      "text": "src/app.py:1-",
+      "finish_reason": "length",
+      "issues": [],
+      "truncated": true,
+      "canonical": false,
+      "prefix": "<|channel|>final<|message|>"
+     },
+     "reward": 0.0
+    },
+    {
+     "message": {
+      "role": "assistant",
+      "content": "src/app.py:2-2\n\nnote"
+     },
+     "raw": {
+      "text": "src/app.py:2-2\n\nnote",
+      "finish_reason": "stop",
+      "issues": [],
+      "truncated": false,
+      "canonical": true,
+      "prefix": "<|channel|>final<|message|>"
+     },
+     "reward": 0.25
+    }
+   ]
+  },
+  "row": {
+   "prompt": [
+    {
+     "role": "system",
+     "content": "You are a code scout. A stronger model will fix the issue below, and your job is to find the code it must edit.\nExplore the repository with the read-only tools grep, glob and read. You have at most 4 exploration turns, and each turn may run up to 8 operations. Batch them: one grep call can search several patterns, one glob call several globs, and one read call several ranges of one or more files; each pattern or range is one operation, counted over all the calls of the turn. Operations over the budget are not run. After that you must answer.\n\nFinal answer: the code locations that must be edited to fix the issue, one line per file:\npath/to/file.ext:START-END\npath/to/other.ext:START-END,START-END\nPaths are relative to the repository root; line numbers are 1-based and inclusive. At most 8 files, each with at most 6 comma-separated line ranges. Each line must start with the path. Output nothing else in the final answer. Be precise: list only locations that need changes, with tight line ranges. Do not list tests or documentation."
+    },
+    {
+     "role": "user",
+     "content": "Repository: o/r (checked out at the commit where the issue was reported).\n\nIssue:\nhandler returns \"broken\"\nsee `src/app.py`"
+    },
+    {
+     "role": "assistant",
+     "content": "Search.",
+     "tool_calls": [
+      {
+       "id": "call_0",
+       "type": "function",
+       "function": {
+        "name": "grep",
+        "arguments": "{\"patterns\": [\"broken\", \"handler\"]}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_0",
+     "content": "=== grep \"broken\" ===\nsrc/app.py:2: x = \"broken\""
+    },
+    {
+     "role": "assistant",
+     "content": "Read.",
+     "tool_calls": [
+      {
+       "id": "call_0",
+       "type": "function",
+       "function": {
+        "name": "read",
+        "arguments": "{\"ranges\": [{\"path\": \"src/app.py\"}]}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_0",
+     "content": "1: def handler():\n2: x = \"broken\""
+    },
+    {
+     "role": "user",
+     "content": "Exploration budget used up. Give your final answer now: only lines of the form path:START-END[,START-END...], one line per file, at most 8 files and 6 ranges per file."
+    }
+   ],
+   "completions": [
+    [
+     {
+      "role": "assistant",
+      "content": "src/app.py:2-2",
+      "thinking": ""
+     }
+    ],
+    [
+     {
+      "role": "assistant",
+      "content": "src/app.py:1-2\nsrc/other.py:1-1",
+      "thinking": ""
+     }
+    ],
+    [
+     {
+      "role": "assistant",
+      "content": "src/app.py:2-2\n\nnote",
+      "thinking": ""
+     }
+    ]
+   ],
+   "rewards": [
+    1.0,
+    0.5,
+    0.25
+   ],
+   "tools": "[{\"type\": \"function\", \"function\": {\"name\": \"grep\", \"description\": \"Search file contents with Python regular expressions. Give one pattern, or several in patterns to run them all in one call (each pattern is one operation). Returns up to 60 matches per pattern as path:line: text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"pattern\": {\"type\": \"string\", \"description\": \"Regular expression to search for.\"}, \"patterns\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"description\": \"Several regular expressions, each searched separately.\"}, \"glob\": {\"type\": \"string\", \"description\": \"Optional glob or directory to restrict files, e.g. \\\"src/**/*.py\\\", \\\"*.go\\\" or \\\"src/api\\\".\"}}}}}, {\"type\": \"function\", \"function\": {\"name\": \"glob\", \"description\": \"List files and directories matching a glob relative to the repository root (supports ** and {a,b}). Give one pattern, or several in patterns (each is one operation). Returns up to 80 paths per pattern.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"pattern\": {\"type\": \"string\", \"description\": \"Glob pattern, e.g. \\\"src/**/*.py\\\" or \\\"*\\\".\"}, \"patterns\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"description\": \"Several glob patterns.\"}}}}}, {\"type\": \"function\", \"function\": {\"name\": \"read\", \"description\": \"Read files with line numbers, from line start to line end inclusive (at most 200 lines per range). Give one path, or several ranges to read them all in one call (each range is one operation).\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"File path relative to the repository root.\"}, \"start\": {\"type\": \"integer\", \"description\": \"1-based first line (default 1).\"}, \"end\": {\"type\": \"integer\", \"description\": \"Last line, inclusive (default start+199).\"}, \"ranges\": {\"type\": \"array\", \"description\": \"Several reads, each {path, start, end}.\", \"items\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}, \"start\": {\"type\": \"integer\"}, \"end\": {\"type\": \"integer\"}}, \"required\": [\"path\"]}}}}}}]",
+   "n_distinct_rewards": 3,
+   "canonical": [
+    true,
+    true,
+    true
+   ],
+   "task_id": "t1"
+  },
+  "report": {
+   "dropped": [
+    [
+     2,
+     "truncated"
+    ]
+   ],
+   "canonical": [
+    true,
+    true,
+    true
+   ]
+  }
+ }
+}

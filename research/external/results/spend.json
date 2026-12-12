@@ -1,0 +1,129 @@
+{
+ "cap_usd": 12.0,
+ "rate_usd_per_hour": 8.0,
+ "metered_at_start": 213.20400112,
+ "read_at": "2026-12-12T05:41:23Z",
+ "credit_left_on_dashboard": 17.75,
+ "runs": [
+  {
+   "name": "ext-qwen-base-s0",
+   "command": "python -m scout.eval_judge --model Qwen/Qwen3.5-9B --seed 0 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-qwen-base-s0",
+   "estimate": 1.5,
+   "start": "2026-12-12T05:43:14Z",
+   "end": "2026-12-12T05:49:13Z",
+   "wall_s": 359.1,
+   "rc": 0
+  },
+  {
+   "name": "ext-qwen-tuned-s0",
+   "command": "python -m scout.eval_judge --model Qwen/Qwen3.5-9B --adapter /mnt/halo/checkpoints/c1b-qwen-lr3e-5/checkpoint-1518 --seed 0 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-qwen-tuned-s0",
+   "estimate": 1.2,
+   "start": "2026-12-12T05:49:47Z",
+   "end": "2026-12-12T05:55:31Z",
+   "wall_s": 344.2,
+   "rc": 0
+  },
+  {
+   "name": "ext-qwen-base-s1",
+   "command": "python -m scout.eval_judge --model Qwen/Qwen3.5-9B --seed 1 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-qwen-base-s1",
+   "estimate": 1.2,
+   "start": "2026-12-12T05:49:50Z",
+   "end": "2026-12-12T05:55:20Z",
+   "wall_s": 330.5,
+   "rc": 0
+  },
+  {
+   "name": "ext-qwen-tuned-s1",
+   "command": "python -m scout.eval_judge --model Qwen/Qwen3.5-9B --adapter /mnt/halo/checkpoints/c1b-qwen-lr3e-5/checkpoint-1518 --seed 1 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-qwen-tuned-s1",
+   "estimate": 1.2,
+   "start": "2026-12-12T05:49:53Z",
+   "end": "2026-12-12T05:55:22Z",
+   "wall_s": 328.9,
+   "rc": 0
+  },
+  {
+   "name": "ext-qwen-base-s2",
+   "command": "python -m scout.eval_judge --model Qwen/Qwen3.5-9B --seed 2 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-qwen-base-s2",
+   "estimate": 1.2,
+   "start": "2026-12-12T05:49:56Z",
+   "end": "2026-12-12T05:56:04Z",
+   "wall_s": 367.7,
+   "rc": 0
+  },
+  {
+   "name": "ext-qwen-tuned-s2",
+   "command": "python -m scout.eval_judge --model Qwen/Qwen3.5-9B --adapter /mnt/halo/checkpoints/c1b-qwen-lr3e-5/checkpoint-1518 --seed 2 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-qwen-tuned-s2",
+   "estimate": 1.2,
+   "start": "2026-12-12T05:49:59Z",
+   "end": "2026-12-12T05:55:23Z",
+   "wall_s": 323.4,
+   "rc": 0,
+   "note": "eval finished (valid); launcher crashed after the run reading a billing log shared with another launch (fixed)"
+  },
+  {
+   "name": "ext-ministral-base-s0",
+   "command": "python -m scout.eval_judge --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 0 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-ministral-base-s0",
+   "estimate": 1.2,
+   "start": "2026-12-12T05:56:32Z",
+   "end": "2026-12-12T06:00:44Z",
+   "wall_s": 252.4,
+   "rc": 0
+  },
+  {
+   "name": "ext-ministral-tuned-s0",
+   "command": "python -m scout.eval_judge --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --adapter /mnt/halo/checkpoints/c2-ministral-lr2e-5/checkpoint-300 --seed 0 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-ministral-tuned-s0",
+   "estimate": 2.0,
+   "start": "2026-12-12T05:56:37Z",
+   "end": "2026-12-12T06:01:48Z",
+   "wall_s": 310.6,
+   "rc": 0
+  },
+  {
+   "name": "ext-ministral-base-s1",
+   "command": "python -m scout.eval_judge --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 1 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-ministral-base-s1",
+   "estimate": 1.0,
+   "start": "2026-12-12T06:02:01Z",
+   "end": "2026-12-12T06:06:33Z",
+   "wall_s": 271.9,
+   "rc": 0
+  },
+  {
+   "name": "ext-ministral-tuned-s1",
+   "command": "python -m scout.eval_judge --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --adapter /mnt/halo/checkpoints/c2-ministral-lr2e-5/checkpoint-300 --seed 1 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-ministral-tuned-s1",
+   "estimate": 1.0,
+   "start": "2026-12-12T06:02:05Z",
+   "end": "2026-12-12T06:07:27Z",
+   "wall_s": 322.2,
+   "rc": 0
+  },
+  {
+   "name": "ext-ministral-base-s2",
+   "command": "python -m scout.eval_judge --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 2 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-ministral-base-s2",
+   "estimate": 1.0,
+   "start": "2026-12-12T06:02:09Z",
+   "end": "2026-12-12T06:06:04Z",
+   "wall_s": 235.4,
+   "rc": 0
+  },
+  {
+   "name": "ext-ministral-tuned-s2",
+   "command": "python -m scout.eval_judge --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --adapter /mnt/halo/checkpoints/c2-ministral-lr2e-5/checkpoint-300 --seed 2 --no-bait --eval-dir /mnt/halo/extbench/locbench_pack --out /mnt/halo/eval/ext-ministral-tuned-s2",
+   "estimate": 1.0,
+   "start": "2026-12-12T06:02:13Z",
+   "end": "2026-12-12T06:08:58Z",
+   "wall_s": 405.3,
+   "rc": 0
+  }
+ ],
+ "final": {
+  "billing_delta_usd": 6.74,
+  "wall_estimate_usd": 8.5591,
+  "read_at": "2026-12-12T06:09Z"
+ },
+ "latest_reading": {
+  "read_at": "2026-12-12T06:12Z",
+  "metered_usd": 219.19400898,
+  "billed_usd": 0,
+  "provisional": true
+ }
+}

@@ -1,0 +1,73 @@
+# v7 pilot, arm (c) sft-answers (replaces the first arm c, cancelled on 2026-12-08 after the review of the v7 data
+# found defects in the merged turns): v7-qwen3.5-9b-sft.yaml on the supported-answer rows of the pilot SFT file only
+# (every merged-turn row dropped), shuffled with seed 0: qwen9b_v7.pilot.answers.sft.rows.jsonl, 361 rows. At 4 rows
+# per step, 400 steps would read the file 4.4 times; max_steps is lowered to 180 (about 2 passes, 720 rows) and
+# save_steps to 45 (a checkpoint at every quarter). Every other line below is the first arm c's.
+# v7 pilot, arm (c): SFT (Halo scripts/training/sft.py) on the pilot cut of the v7 SFT rows: one row per extra
+# alternative (merged exploration turn or supported answer) that scores strictly above the mean of its group's
+# samples; the conversation before the turn as the prompt, the extra alternative as the last assistant message,
+# which alone trains (train_on_last_assistant_only). 400 steps, learning rate 1e-5, LoRA r32 alpha 64 as the GRPO arms.
+# Rows: ~/.cache/halo-scout/v7/pilot/qwen9b_v7.pilot.sft.rows.jsonl (weighted copy: .sft.weighted.).
+# Launch: SCOUT_TRAIN_GPU=H200 modal run --detach infra/modal/train_offline_grpo.py \
+#           --method sft --config v7-qwen3.5-9b-sft.yaml --run-name <name>  (upload the rows file to /mnt/halo/data first)
+# infra/modal/check_sft_rows.py renders every row through Halo's SFT path with this config and checks that the trained
+# tokens are exactly the last assistant message (Halo's span includes the marker and the template's empty think
+# block, which the generation prompt holds at inference).
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-9B
+attn_implementation: flash_attention_2   # as the GRPO arms (the 9B recipes pin FA2)
+# No chat_template: the tokenizer's own, the one the scout loop, vLLM and scout.eval_judge render.
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/data/qwen9b_v7.pilot.answers.sft.rows.jsonl
+conversation_field: prompt
+tools_field: tools                 # final-answer rows carry tools: null (no tools declared), as in the GRPO rows
+test_size: 0.02
+train_on_completions_only: true
+train_on_last_assistant_only: true
+assistant_message_template: "<|im_start|>assistant\n"
+max_length: 31744                  # 30,720 + 1,024, as the GRPO arms; a longer row is dropped, never cut
+packing: false
+
+# --- Training ---
+per_device_train_batch_size: 1     # one row per forward: no padding reaches the GatedDeltaNet layers
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4     # 4 rows per step: 400 steps read 1,600 rows, about 1.3 passes over the pilot SFT
+                                   # file (Qwen: 1,214 rows), near the GRPO arms' 0.6 to 0.8 epoch; 16 would be ~5 passes
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+num_train_epochs: 1.0
+max_steps: 180                     # about 2 passes over the 361 rows; checkpoints at 45, 90, 135, 180
+learning_rate: 1.0e-05
+weight_decay: 0.0
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 42
+
+# --- LoRA: language model only, full-attention and MLP projections (as the GRPO arms) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/v7-qwen3.5-9b-sft-answers
+save_strategy: steps
+save_steps: 45
+save_total_limit: 4
+save_only_model: true
+
+# --- Eval and logging ---
+eval_strategy: steps
+eval_steps: 100
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loader ---
+dataloader_num_workers: 2
+dataloader_drop_last: true

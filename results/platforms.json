@@ -1,0 +1,50 @@
+[
+ {
+  "name": "Modal",
+  "what": "rollout servers for the training groups, both shipped training runs (one H200 each), the dev evaluations that chose the checkpoints, the 12 official evaluations, the general-ability check and the strong-prompt baseline, plus 12 Loc-Bench runs",
+  "figure": 219.19,
+  "unit": "USD metered, none billed (promotional credit and free allowances)",
+  "source": "Modal billing summary, 2026-12-12T06:12Z. Provisional while usage settles. See research/external/results/spend.json.",
+  "final": false
+ },
+ {
+  "name": "Hugging Face Jobs",
+  "what": "two from-base retrains of Ministral 3 8B (learning rates 3e-5 and 1e-5) and their dev evaluations, the from-base retrain of Qwen3.5 9B (stopped by its timeout at step 1,207), the second-stage training runs and their dev evaluations, on H200",
+  "figure": 136.9,
+  "unit": "USD estimated at list price for all 26 jobs",
+  "source": "infra/hfjobs/launch.py status, read 2026-12-12 05:25 CET: all 26 jobs of the account, duration from creation at list price (5.00 USD an hour for an H200), none running",
+  "final": true
+ },
+ {
+  "name": "MareNostrum 5",
+  "what": "the five-arm training pilot and the state sampling for its rows, the from-base retrain of Ministral 3 8B and its evaluations, an indirect-injection study, the second-stage rollouts and dev evaluations, and the attack battery with three seeds, on H100 (64 GB)",
+  "figure": 43.843,
+  "unit": "GPU-hours",
+  "source": "sacct of the account, jobs named hs-* (140 with a GPU, 2026-12-08 to 2026-12-12), GPUs x elapsed, read 2026-12-12 05:25 CET; none running or pending",
+  "final": true
+ },
+ {
+  "name": "Colab",
+  "what": "smoke tests of both models and dev evaluations of Ministral 3 8B on A100 (the Qwen reference runs and four A100 requests for the indirect-injection study were refused)",
+  "figure": 9.39,
+  "unit": "compute units recorded (0.33 may be unrelated)",
+  "source": "balance before minus after of each Colab run (~/.cache/halo-scout/colab/*/run.json), 2026-12-08 and 2026-12-09; 0.33 of it is recorded on a request that got no A100; the account balance is shared with other work",
+  "final": true
+ },
+ {
+  "name": "White Circle",
+  "what": "three policies, the calibration against the grader and a second opinion on baited answers, including the attack battery's",
+  "figure": 16184,
+  "unit": "Events recorded through 11 December, at no charge",
+  "source": "White Circle project usage, read 2026-12-11 (10,940 by 8 December, 5,244 on the attack battery, seed 0); billing API on 2026-12-12: 3,954 messages and 468 tool calls since 13 November, cost 0",
+  "final": true
+ },
+ {
+  "name": "OpenRouter",
+  "what": "base-model measurements while choosing the models, a 160-task pilot of final-answer sampling, and two patch editors on ten issues",
+  "figure": 10.884851802,
+  "unit": "USD on the project key",
+  "source": "Project key usage read on 12 December after the patch pilot, including its transport probes.",
+  "final": true
+ }
+]

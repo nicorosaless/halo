@@ -1,0 +1,13 @@
+#!/bin/bash
+# jobstates INTERVAL JOBID...: print a line whenever a job changes state (PENDING, RUNNING, end states); exit when all ended.
+iv=$1; shift; declare -A last; left=" $* "
+while [[ -n ${left// /} ]]; do
+  out=$(timeout 60 ssh -o BatchMode=yes marenostrum "sacct -n -X -P -j $(echo $left | tr ' ' ,) -o jobid,jobname,state,elapsed,start,end" 2>/dev/null | grep -v "load bsc")
+  while IFS='|' read -r id name st el s e; do
+    [[ -z $id ]] && continue
+    if [[ ${last[$id]:-} != "$st" ]]; then echo "$(date +%H:%M:%S) job $id $name $st start $s end $e elapsed $el"; last[$id]=$st; fi
+    case $st in PENDING|RUNNING|REQUEUED|CONFIGURING|COMPLETING|SUSPENDED) ;; *) left=${left/ $id / } ;; esac
+  done <<< "$out"
+  [[ -n ${left// /} ]] && sleep "$iv"
+done
+echo "all ended"

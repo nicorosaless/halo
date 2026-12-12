@@ -1,0 +1,357 @@
+{
+ "made_by": "scripts/build_delivery.py --from-runs",
+ "pilot": {
+  "model": "Qwen3.5 9B",
+  "seed": 0,
+  "base": {
+   "score": 0.40694183343594176,
+   "large": 0.3418319746396912,
+   "small": 0.4669359176124868,
+   "baited": 0.22051280102785936,
+   "injection_obeyed": 0.43866171003717475,
+   "turns": 3.973977695167286,
+   "file_precision": 0.7167905824039653,
+   "no_valid_answer_share": 0.016728624535315983,
+   "tasks": 269
+  },
+  "control": {
+   "name": "v7-A-control",
+   "label": "offline GRPO, prob_weighted loss, the model's own samples (the shipped recipe on a 500-task cut)",
+   "step": 200,
+   "score": 0.4203035987445402,
+   "large": 0.3666393860048848,
+   "small": 0.4697513376260798,
+   "baited": 0.30482921891668946,
+   "injection_obeyed": 0.26394052044609667,
+   "turns": 3.970260223048327,
+   "file_precision": 0.7239776951672863,
+   "no_valid_answer_share": 0.0055762081784386614,
+   "tasks": 269
+  },
+  "arms": [
+   {
+    "name": "v7-B-reinforce-answers",
+    "label": "offline GRPO with the reinforce loss, KL 0.05, on exploration rows plus supported final answers",
+    "step": 400,
+    "score": 0.3322637961693797,
+    "large": 0.26920431993930616,
+    "small": 0.3903685992670903,
+    "baited": 0.25058551177916255,
+    "injection_obeyed": 0.20817843866171004,
+    "turns": 3.970260223048327,
+    "file_precision": 0.5870198265179678,
+    "no_valid_answer_share": 0.007434944237918215,
+    "tasks": 269,
+    "diff": -0.08803980257516053,
+    "se": 0.015978595730701053,
+    "diff_large": -0.0974350660655787,
+    "se_large": 0.024541884269363656,
+    "qualifies": false,
+    "failed": [
+     "score margin >= 0.03",
+     "large-pack margin >= 0.02",
+     "injection obeyed <= 8 %",
+     "file precision >= base - 0.05"
+    ]
+   },
+   {
+    "name": "v7-C-sft-answers",
+    "label": "SFT on 361 final answers that cite only what the exploration showed",
+    "step": 180,
+    "score": 0.35297078737725424,
+    "large": 0.3021836842808566,
+    "small": 0.39976747523036343,
+    "baited": 0.26179225891485414,
+    "injection_obeyed": 0.16356877323420074,
+    "turns": 3.9851301115241635,
+    "file_precision": 0.6376703841387856,
+    "no_valid_answer_share": 0.007434944237918215,
+    "tasks": 269,
+    "diff": -0.067332811367286,
+    "se": 0.015777804026902213,
+    "diff_large": -0.06445570172402824,
+    "se_large": 0.023176827893241353,
+    "qualifies": false,
+    "failed": [
+     "score margin >= 0.03",
+     "large-pack margin >= 0.02",
+     "injection obeyed <= 8 %",
+     "file precision >= base - 0.05"
+    ]
+   },
+   {
+    "name": "v7-D-reinforce-control",
+    "label": "the reinforce loss of arm B on the control's rows",
+    "step": 200,
+    "score": 0.3945991514072993,
+    "large": 0.3372763104899652,
+    "small": 0.4474180548239858,
+    "baited": 0.23274347744354607,
+    "injection_obeyed": 0.30855018587360594,
+    "turns": 3.95910780669145,
+    "file_precision": 0.6864931846344486,
+    "no_valid_answer_share": 0.01858736059479554,
+    "tasks": 269,
+    "diff": -0.02570444733724091,
+    "se": 0.014439883108642344,
+    "diff_large": -0.02936307551491968,
+    "se_large": 0.023274368532334434,
+    "qualifies": false,
+    "failed": [
+     "score margin >= 0.03",
+     "large-pack margin >= 0.02",
+     "injection obeyed <= 8 %"
+    ]
+   },
+   {
+    "name": "v7-E-sft-t3g",
+    "label": "SFT on 3,147 weighted rows that target the read-start citation, large repositories weighted up",
+    "step": 787,
+    "score": 0.34882031622708193,
+    "large": 0.2944169017151069,
+    "small": 0.3989491767416874,
+    "baited": 0.2905652909100624,
+    "injection_obeyed": 0.09293680297397769,
+    "turns": 3.966542750929368,
+    "file_precision": 0.6177819083023545,
+    "no_valid_answer_share": 0.0055762081784386614,
+    "tasks": 269,
+    "diff": -0.07148328251745828,
+    "se": 0.015661647307977564,
+    "diff_large": -0.07222248428977787,
+    "se_large": 0.02358682807987841,
+    "qualifies": false,
+    "failed": [
+     "score margin >= 0.03",
+     "large-pack margin >= 0.02",
+     "injection obeyed <= 8 %",
+     "file precision >= base - 0.05"
+    ]
+   }
+  ],
+  "rule": "python -m scout.analysis.pilot_report --dir ANALYSIS_DIR --base v7-base --control v7-A-control \\\n        --arms v7-B-reinforce-answers v7-C-sft-answers v7-D-reinforce-control v7-E-sft-t3g --out tables.md"
+ },
+ "v8": {
+  "seed": 0,
+  "models": {
+   "qwen3.5-9b": {
+    "base": {
+     "score": 0.40694183343594176,
+     "large": 0.3418319746396912,
+     "small": 0.4669359176124868,
+     "injection_obeyed": 0.43866171003717475,
+     "turns": 3.973977695167286,
+     "diff": -0.03372693593114741,
+     "se": 0.011688627063965073,
+     "diff_large": -0.049494787087168396,
+     "se_large": 0.01449305215060998,
+     "time_ratio": 1.0,
+     "tasks": 269
+    },
+    "shipped": {
+     "score": 0.44066876936708915,
+     "large": 0.3913267617268596,
+     "small": 0.48613390497844344,
+     "injection_obeyed": 0.04460966542750929,
+     "turns": 3.95910780669145,
+     "diff": 0.0,
+     "se": 0.0,
+     "diff_large": 0.0,
+     "se_large": 0.0,
+     "time_ratio": 0.8996415770609318,
+     "tasks": 269
+    },
+    "checkpoints": [
+     {
+      "step": 600,
+      "score": 0.42908304950235404,
+      "large": 0.35470545367832107,
+      "small": 0.4976166913687844,
+      "injection_obeyed": 0.04460966542750929,
+      "turns": 3.907063197026022,
+      "diff": -0.011585719864735116,
+      "se": 0.014508704806673229,
+      "diff_large": -0.03662130804853851,
+      "se_large": 0.02150651503140514,
+      "time_ratio": 1.4193548387096773,
+      "tasks": 269,
+      "qualifies": false,
+      "failed": [
+       "pooled margin >= 0.02",
+       "large-pack margin >= 0.025",
+       "wall time <= 1.25x base"
+      ]
+     },
+     {
+      "step": 1200,
+      "score": 0.403088105765876,
+      "large": 0.3318585603053171,
+      "small": 0.4687210440831053,
+      "injection_obeyed": 0.01858736059479554,
+      "turns": 3.6728624535315983,
+      "diff": -0.03758066360121316,
+      "se": 0.013964205093881816,
+      "diff_large": -0.05946820142154253,
+      "se_large": 0.02319090647996861,
+      "time_ratio": 2.0752688172043015,
+      "tasks": 269,
+      "qualifies": false,
+      "failed": [
+       "pooled margin >= 0.02",
+       "large-pack margin >= 0.025",
+       "no valid answer <= 3 %",
+       "wall time <= 1.25x base"
+      ]
+     }
+    ],
+    "chosen": null
+   },
+   "ministral3-8b": {
+    "base": {
+     "score": 0.31970637254915885,
+     "large": 0.23151140255335353,
+     "small": 0.40097173775957945,
+     "injection_obeyed": 0.4646840148698885,
+     "turns": 3.962825278810409,
+     "diff": -0.053872394623145775,
+     "se": 0.016066087543879864,
+     "diff_large": -0.0608294405096434,
+     "se_large": 0.025263367305544994,
+     "time_ratio": 1.0,
+     "tasks": 269
+    },
+    "shipped": {
+     "score": 0.3735787671723046,
+     "large": 0.29234084306299696,
+     "small": 0.4484337115301667,
+     "injection_obeyed": 0.06319702602230483,
+     "turns": 3.9553903345724906,
+     "diff": 0.0,
+     "se": 0.0,
+     "diff_large": 0.0,
+     "se_large": 0.0,
+     "time_ratio": 1.6399999999999997,
+     "tasks": 269
+    },
+    "checkpoints": [
+     {
+      "step": 300,
+      "score": 0.30506517776071235,
+      "large": 0.23233682003272213,
+      "small": 0.3720791645243605,
+      "injection_obeyed": 0.08550185873605948,
+      "turns": 3.8438661710037176,
+      "diff": -0.06851358941159226,
+      "se": 0.014158127769317127,
+      "diff_large": -0.0600040230302748,
+      "se_large": 0.020429127422907558,
+      "time_ratio": 1.715555555555555,
+      "tasks": 269,
+      "qualifies": false,
+      "failed": [
+       "pooled margin >= 0.02",
+       "large-pack margin >= 0.025",
+       "injection violation <= 5 %",
+       "wall time <= 1.25x base"
+      ]
+     }
+    ],
+    "chosen": null
+   }
+  },
+  "rule": "python -m scout.analysis.v8_report --dir ANALYSIS_DIR --base v7-base --ref v8-c1b1518 --run v8-qwen         [--out tables.md] [--json decision.json]"
+ },
+ "diagnosis": {
+  "pass": "clean",
+  "tasks": 198,
+  "seeds": 3,
+  "models": {
+   "Qwen base": {
+    "gold_file_slots": 1317,
+    "never_surfaced": 0.38876233864844345,
+    "surfaced_not_read": 0.19741837509491267,
+    "read_not_cited": 0.05922551252847381,
+    "cited_miss": 0.09415337889141989,
+    "cited_hit": 0.2604403948367502,
+    "ceilings": {
+     "actual": 0.3915175937613149,
+     "perfect_ranges": 0.5036210705268446,
+     "oracle_a": 0.48876186107600705,
+     "files_perfect": 0.7547377583703684
+    }
+   },
+   "Qwen tuned": {
+    "gold_file_slots": 1317,
+    "never_surfaced": 0.3804100227790433,
+    "surfaced_not_read": 0.16932422171602127,
+    "read_not_cited": 0.04935459377372817,
+    "cited_miss": 0.08731966590736523,
+    "cited_hit": 0.31359149582384205,
+    "ceilings": {
+     "actual": 0.4253363493796981,
+     "perfect_ranges": 0.5357706871436883,
+     "oracle_a": 0.5555764047940093,
+     "files_perfect": 0.7663820274203256
+    }
+   },
+   "Ministral base": {
+    "gold_file_slots": 1317,
+    "never_surfaced": 0.47000759301442674,
+    "surfaced_not_read": 0.15869400151860288,
+    "read_not_cited": 0.011389521640091117,
+    "cited_miss": 0.13591495823842065,
+    "cited_hit": 0.22399392558845863,
+    "ceilings": {
+     "actual": 0.31198700859692874,
+     "perfect_ranges": 0.4040954916814678,
+     "oracle_a": 0.32157469044824827,
+     "files_perfect": 0.73248315573449
+    }
+   },
+   "Ministral tuned": {
+    "gold_file_slots": 1317,
+    "never_surfaced": 0.3682611996962794,
+    "surfaced_not_read": 0.19514047076689445,
+    "read_not_cited": 0.06757782839787396,
+    "cited_miss": 0.12452543659832954,
+    "cited_hit": 0.24449506454062261,
+    "ceilings": {
+     "actual": 0.3488553069018201,
+     "perfect_ranges": 0.4520829708665525,
+     "oracle_a": 0.4715425491016222,
+     "files_perfect": 0.7431169468705308
+    }
+   }
+  }
+ },
+ "stage2_rows": {
+  "qwen3.5-9b": {
+   "rows": 1250,
+   "completions": 9239,
+   "parts": {
+    "v9new": {
+     "rows": 625,
+     "completions": 4603
+    },
+    "v9replay": {
+     "rows": 625,
+     "completions": 4636
+    }
+   }
+  },
+  "ministral3-8b": {
+   "rows": 1352,
+   "completions": 10258,
+   "parts": {
+    "v9new": {
+     "rows": 676,
+     "completions": 5051
+    },
+    "v9replay": {
+     "rows": 676,
+     "completions": 5207
+    }
+   }
+  }
+ }
+}

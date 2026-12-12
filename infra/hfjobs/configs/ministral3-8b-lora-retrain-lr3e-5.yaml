@@ -1,0 +1,81 @@
+# Ministral 3 8B scout, clean retrain (track ft-mistral), run A. The Qwen recipe (final-qwen3.5-9b-lora.yaml: one
+# epoch of branch-reward rows, learning rate 3e-5, accumulation 32, cosine, 10 warmup steps, test_size 0.02, every
+# checkpoint kept with optimizer state) with Ministral's model block and prompt window (final-ministral3-8b-lora.yaml).
+# Data: ministral_c1.fit.rows.jsonl, 6,953 groups and 54,302 completions (final answers and exploration turns 1 to 4,
+# branch reward), the Ministral analogue of qwen9b_c1.fit.rows.jsonl.
+# Run B is the same file with learning_rate 1.0e-05 (ministral3-8b-lora-retrain-lr1e-5.yaml).
+# Hugging Face Jobs (one H200): python infra/hfjobs/launch.py train --run <name> \
+#   --config ministral3-8b-lora-retrain-lr3e-5.yaml --rows ministral_c1.fit.rows.jsonl --timeout 8.5h
+# Modal: upload it with infra/modal/upload.py configs, then
+#   SCOUT_TRAIN_GPU=H200 SCOUT_TRAIN_TIMEOUT_HOURS=9 modal run infra/modal/train_offline_grpo.py \
+#     --config ministral3-8b-lora-retrain-lr3e-5.yaml --run-name <name>
+
+# --- Model (main model) ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false            # recipe: Liger has no applier for this class
+# No chat_template: the hub template is what the local scout loop and transformers render. It injects a
+# dated default system prompt when a conversation has none, so every scout row must carry its own system
+# message (agent-docs/models/ministral3.md "Recipe settings").
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/data/ministral_c1.fit.rows.jsonl
+tools_field: tools                 # final-answer rows carry tools: null (no tools declared)
+test_size: 0.02
+
+# --- Offline GRPO ---
+advantage_method: quantile_norm
+loss_type: dapo
+drop_degenerate_groups: true
+initial_min_log_prob: -0.5
+# Ministral 3 always takes the chunked per-row scorer (llama-4 query scale reads row positions); the flag
+# states it explicitly.
+use_chunked_grpo_logprobs: true
+kl_beta: 0.0
+
+# --- Sequence lengths ---
+# max_prompt_length defaults to 512 and LEFT-truncates. 20,480 as for gpt-oss: the longest final prompt
+# seen is about 17,900 tokens. Ministral rows come from a vLLM capped at 16,384.
+max_prompt_length: 20480
+max_completion_length: 1024
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 32    # 32 completion rows per optimizer step
+gradient_checkpointing: true       # recipe
+gradient_checkpointing_kwargs:
+  use_reentrant: false             # recipe
+num_train_epochs: 1.0              # no max_steps: one whole epoch, as for Qwen
+learning_rate: 3.0e-05
+weight_decay: 0.0
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 42
+
+# --- LoRA: language model only (a name list would also adapt the Pixtral tower) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/ministral3-8b-lora
+save_strategy: steps
+save_steps: 100
+save_total_limit: 40    # every checkpoint of the run is kept
+save_only_model: false    # optimizer state too, so a preempted run resumes exactly
+
+# --- Eval and logging ---
+eval_strategy: "no"    # checkpoints are compared on the dev tasks with scout.eval_judge, not by eval loss
+eval_steps: 100
+generate_eval_examples: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loader ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true

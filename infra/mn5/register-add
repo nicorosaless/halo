@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""register-add 'ROW' ['ROW' ...]: append rows at the end of the "Registro de MN5" table of ~/src/pretraining/README.md."""
+import sys
+from pathlib import Path
+p = Path.home() / "src/pretraining/README.md"
+lines = p.read_text().split("\n")
+start = next(i for i, l in enumerate(lines) if l.strip() == "## Registro de MN5")
+i = next(i for i in range(start, len(lines)) if lines[i].startswith("|"))
+while i < len(lines) and lines[i].startswith("|"):
+    i += 1
+for row in sys.argv[1:]:
+    assert row.startswith("| ") and row.endswith(" |"), row
+lines[i:i] = sys.argv[1:]
+p.write_text("\n".join(lines))
+print(f"inserted {len(sys.argv) - 1} rows before line {i + 1}")

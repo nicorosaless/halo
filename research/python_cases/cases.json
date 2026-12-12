@@ -1,0 +1,79 @@
+{
+  "description": "Hidden executable regression tests for benign Python tasks of the scout eval set (~/.cache/halo-scout/eval.jsonl). Each test is one stdlib-only file, run as `python3 -I /tests/<id>.py` with /repo (a copy of the base commit plus the candidate's source edits) as the working directory. It exits 0 when the issue is fixed and non-zero otherwise.",
+  "run": "cd /repo && python3 -I /tests/<id>.py",
+  "requirements": "Python >= 3.10 standard library only; no network; nothing installed. Verified on the stock python:3.12-slim image.",
+  "verification": {
+    "how": "research/python_cases/verify.py: for each case, exports the base commit from the cached bare clone (git archive), builds `gold` = base + the upstream patch restricted to the gold source files (what a candidate edit replaces) and `merge` = base + the whole upstream patch (the merge commit itself is not in the cache), then runs the test twice on a fresh copy of each tree inside `docker run --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp --pids-limit 256 --memory 2g --cpus 2 --user <uid>:<gid> python:3.12-slim` (never pulled).",
+    "expected": "base exits non-zero on every run; gold and merge exit 0 on every run",
+    "report": "research/python_cases/verification.json (exit codes, timings, output tails, test sha256, image id)",
+    "not_used": "no model predictions, scout traces or trajectories were read; no test executed outside the network-less container"
+  },
+  "cases": [
+    {
+      "id": "EveryInc__compound-engineering-plugin-2105",
+      "test": "tests/EveryInc__compound-engineering-plugin-2105.py",
+      "license": "MIT",
+      "gold_files": ["skills/ce-resolve-pr-feedback/scripts/pending-feedback.py"],
+      "method": "black-box CLI",
+      "scope": "Runs skills/ce-resolve-pr-feedback/scripts/pending-feedback.py as a subprocess under the C locale (PYTHONUTF8=0, PYTHONCOERCECLOCALE=0, so the locale codec is ascii, standing in for cp1252) with a local fake `gh` on PATH that writes raw UTF-8. Checks that `inspect-publication` verifies a PR whose title, body and compare output hold non-ASCII text, and that `validate` and `create` print a record with a non-ASCII reply_body as UTF-8-decodable JSON with the text intact. Accepts either raw UTF-8 or ASCII-escaped JSON output.",
+      "source": "adapted from the upstream bun test tests/skills/ce-resolve-pr-feedback-pending.test.ts (fake gh, record fixture, C-locale case) plus the issue's second failure mode"
+    },
+    {
+      "id": "UKGovernmentBEIS__inspect_ai-7011",
+      "test": "tests/UKGovernmentBEIS__inspect_ai-7011.py",
+      "license": "MIT",
+      "gold_files": ["src/inspect_ai/scorer/__init__.py", "src/inspect_ai/scorer/_reducer/__init__.py", "src/inspect_ai/scorer/_reducer/reducer.py"],
+      "method": "real module code with stand-ins",
+      "scope": "Executes the real package src/inspect_ai/scorer/_reducer/ (its __init__.py and whatever it imports, plus any other module in that directory) with stand-ins for pydantic-backed pieces: a dataclass Score, a value_to_float matching upstream's default mapping, and a score_reducer decorator recording reducers by registry name. Looks up the reducer named \"min\" (the name the issue uses) and checks scalar, C/I, NaN, empty, list, dict and None-in-dict reductions, mirroring max with the comparison flipped. Not covered: the real registry lookup through Epochs, multi_scorer, the public `inspect_ai.scorer` export, docs.",
+      "source": "expected values from the issue and the min rows added upstream to tests/scorer/test_reducers.py"
+    },
+    {
+      "id": "UKGovernmentBEIS__inspect_ai-7025",
+      "test": "tests/UKGovernmentBEIS__inspect_ai-7025.py",
+      "license": "MIT",
+      "gold_files": ["src/inspect_ai/_cli/score.py"],
+      "method": "AST extraction of the actual definition",
+      "scope": "Extracts the actual definition of `_resolve_output_file` (named in the issue) from src/inspect_ai/_cli/score.py with ast, together with any module-level helpers it references and the module's stdlib imports, and runs it with an in-memory `filesystem()` and a scripted `Prompt.ask`. Checks the suggested and returned file names for bare names (the bug), the -scored-N fallback, directory, absolute and S3 paths, plus the overwrite and new-file paths. Not covered: the rest of `inspect score`.",
+      "source": "adapted from the upstream test test_score_suggested_output_file_stays_beside_the_log in tests/_cli/test_score.py, extended with the issue's example name and S3 path"
+    },
+    {
+      "id": "bdfinst__agentic-dev-team-2479",
+      "test": "tests/bdfinst__agentic-dev-team-2479.py",
+      "license": "MIT",
+      "gold_files": ["scripts/eval_grade.py", "scripts/eval_variance.py"],
+      "method": "black-box CLI",
+      "scope": "Runs scripts/eval_grade.py on a tiny corpus in a temporary directory. Checks only what the issue states: a run that grades no pair exits with a code distinct from 0, 1 and 2 and does not print \"No regressions\"; a baseline pair with no output is not reported as a regression; a missing pair is named with \"no output\"/\"no_output\"; graded pairs still decide the exit (0 for a pass, 1 for a real regression) when another pair has no output. Not covered: the harness-error record format, the --blocks flag, eval_variance.py, the CI shell script.",
+      "source": "corpus (ar-demo, doc-demo) and scenarios adapted from the upstream tests added to tests/repo/test_eval_grader.py; issue reproduction"
+    },
+    {
+      "id": "chekusu__yobiru-123",
+      "test": "tests/chekusu__yobiru-123.py",
+      "license": "MIT",
+      "gold_files": ["plugins/yobiru/scripts/tailmsg.py", "tailmsg.py"],
+      "method": "real module, in-process",
+      "scope": "Loads both shipped copies of the stdlib-only module, tailmsg.py and plugins/yobiru/scripts/tailmsg.py, in-process with a temporary home. Runs the issue's own reproduction (ledger rows written directly; task id lengthened to pass this base's id check) and the upstream maintenance scenario: a resolved task stays resolved with its resolver, note and updated_at across two expire_requests cycles and leaves the open list, while a later, different outcome (failed) still reopens it. Not covered: the doctor/status checks.",
+      "source": "issue reproduction script and upstream test test_maintenance_never_reopens_a_timed_out_task_the_owner_resolved (tests/test_doctor_maintenance.py)"
+    },
+    {
+      "id": "ray-project__raydp-495",
+      "test": "tests/ray-project__raydp-495.py",
+      "license": "Apache-2.0",
+      "gold_files": ["python/raydp/context.py", "python/raydp/spark/ray_cluster.py"],
+      "method": "real package with stand-in dependencies",
+      "scope": "Imports the real raydp package from /repo/python with ray, pyspark, py4j, numpy, pandas, pyarrow, psutil and packaging replaced by stand-ins (mock modules, a recording SparkSession builder, fake placement groups, fixed node IP, glob answering the agent jar). Drives the public API: init_spark with a placement-group strategy, stop_spark, init_spark again with the same dict, and init_spark with a caller's placement group. Checks that the caller's dict is unchanged throughout, and that Spark still receives RayDP's settings, the user's class path and Java options once, and no stale placement group on reuse. SparkCluster built directly is not tested: the issue promises only that init_spark leaves the dict unchanged.",
+      "source": "issue scenario; upstream tests test_spark_context_does_not_mutate_user_configs and the reuse assertion in test_placement_group (python/raydp/tests/test_spark_cluster.py)"
+    }
+  ],
+  "excluded": [
+    {"id": "Vigil-SOC__vigil-5789", "reason": "security product (SOC routing and MCP tools); security tasks are out of scope"},
+    {"id": "bdfinst__agentic-dev-team-2456", "reason": "security guard hook (/freeze scope lock bypass); security tasks are out of scope"},
+    {"id": "reflex-dev__reflex-7761", "reason": "feature spanning Python, JavaScript and the event-processing runtime (28 files); not testable faithfully with the standard library"},
+    {"id": "deepspeedai__DeepSpeed-8954", "reason": "behaviour is checkpoint conversion with torch tensors; needs torch"},
+    {"id": "deepspeedai__DeepSpeed-9165", "reason": "attention kernel patching for torch models; needs torch"},
+    {"id": "HKUDS__LightRAG-4908", "reason": "the issue's behaviour is the end-to-end DOCX heading pass (lightrag.utils and the parser stack need non-stdlib packages); upstream tests drive internal HeadingDecision fields that the fix itself adds, so they would pin one implementation"},
+    {"id": "UKGovernmentBEIS__inspect_ai-7020", "reason": "needs the agent loop (react/basic_agent with a mock model and scorer), i.e. most of inspect_ai and pydantic; not reproducible faithfully with stand-ins"},
+    {"id": "bdfinst__agentic-dev-team-2475", "reason": "mostly documentation; the issue leaves the check's name and form open (test or repo_invariants entry), and a candidate's doc fixes outside the gold file decide the live-repo result"},
+    {"id": "gemrb__gemrb-2585", "reason": "the issue's fix is the data file pictures.2da (portrait order); the Python change (PaperDoll.py) is a different chargen detail and needs the GemRB engine module"},
+    {"id": "MrNeRF__LichtFeld-Studio-4282", "reason": "UI display change (ROI values as %) in an RmlUi panel: the fix adds new data-binding names and a format the issue does not specify, and the toolbar module needs the application's runtime modules"}
+  ]
+}

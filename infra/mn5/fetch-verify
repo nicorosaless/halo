@@ -1,0 +1,18 @@
+#!/bin/bash
+# fetch-verify REMOTE_DIR LOCAL_PARENT [--delete]: copy a folder of $W back, compare sha256 of every file on both
+# ends, and with --delete remove the remote folder only if all match.
+set -euo pipefail
+R=$1; L=$2; DEL=${3:-}
+W=/gpfs/scratch/nct_382/nct01323/halo-scout
+case $R in /*) ;; *) R=$W/$R ;; esac
+[[ $R == $W/* ]] || { echo "refusing $R: not under $W" >&2; exit 2; }
+name=$(basename "$R"); mkdir -p "$L"
+timeout 1800 rsync -a "marenostrum-transfer:$R" "$L/" 2>&1 | grep -v "load bsc\|Loads" || true
+remote=$(timeout 300 ssh marenostrum "cd $(dirname "$R") && find $name -type f -print0 | xargs -0 sha256sum" 2>/dev/null | grep -v "load bsc" | LC_ALL=C sort -k2)
+local_=$(cd "$L" && find "$name" -type f -print0 | xargs -0 sha256sum | LC_ALL=C sort -k2)
+if [[ "$remote" == "$local_" ]]; then
+  echo "verified $name: $(echo "$local_" | wc -l) files"
+  if [[ $DEL == --delete ]]; then timeout 300 ssh marenostrum "rm -rf '$R'" 2>/dev/null; echo "deleted $R on MN5"; fi
+else
+  echo "MISMATCH $name"; diff <(echo "$remote") <(echo "$local_") | head; exit 1
+fi

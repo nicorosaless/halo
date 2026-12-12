@@ -1,0 +1,88 @@
+# v8 ministral: the v7 control recipe (c2: offline GRPO, prob_weighted, quantile_norm, dense shaped reward for
+# exploration groups, graded reward for final-answer groups, samples only; LoRA r32 alpha 64) with kl_beta 0.02 (KL
+# to the adapter-off model, computed live under PEFT) on all the v7 control rows weighted big2x (tasks from
+# repositories of >= 500 files twice, the rest once; scout.train.v8_rows; no new final rows exist for Ministral).
+# Learning rate 1e-5, 32 completion rows per optimizer step (per_device_train_batch_size 1 x
+# gradient_accumulation_steps 32 on one GPU), 600 steps (19,200 completions, about half of one pass of 38,147
+# completions or 1,192 steps), a checkpoint every 150 steps (all kept), no validation split and eval off.
+# Rows: ~/.cache/halo-scout/v8/ministral_v8.rows.jsonl
+# Offline GRPO, Ministral 3 8B, LoRA on the language model.
+# Launch: SCOUT_TRAIN_GPU=H200 modal run --detach infra/modal/train_offline_grpo.py \
+#           --config v8-ministral3-8b.yaml --run-name <name>  (upload the rows file to /mnt/halo/data first)
+# Sources (Halo checkout, competition branch b33183c):
+#   examples/grpo/offline/ministral3/offline-grpo-ministral3-8b-gsm8k.yaml (base recipe)
+#   examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml (LoRA target regex)
+#   agent-docs/models/ministral3.md, agent-docs/training-methods/grpo/offline.md ("Row positions")
+# Every key is checked by infra/modal/validate_configs.py against Halo 1.3.0's own parser.
+
+# --- Model (main model) ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false            # recipe: Liger has no applier for this class
+# No chat_template: the hub template is what the local scout loop and transformers render. It injects a
+# dated default system prompt when a conversation has none, so every scout row must carry its own system
+# message (agent-docs/models/ministral3.md "Recipe settings").
+
+# --- Dataset ---
+# No test_size and no eval (as the v7.1 configs): the weighted rows repeat a task's rows twice, and Halo's test_size
+# split (a random row-level train_test_split) would put copies of one row on both sides. Left unset, a dataset list
+# loads each entry train-only and the corpus test split is a placeholder, so eval is off.
+dataset:
+- /mnt/halo/data/ministral_v8.rows.jsonl
+tools_field: tools                 # final-answer rows carry tools: null (no tools declared)
+
+# --- Offline GRPO ---
+advantage_method: quantile_norm
+loss_type: dapo
+drop_degenerate_groups: true
+initial_min_log_prob: -0.5
+# Ministral 3 always takes the chunked per-row scorer (llama-4 query scale reads row positions); the flag
+# states it explicitly.
+use_chunked_grpo_logprobs: true
+kl_beta: 0.02                     # KL to the adapter-off model (PEFT: computed live, no reference column)
+
+# --- Sequence lengths ---
+# max_prompt_length defaults to 512 and LEFT-truncates. 20,480 as for gpt-oss: the longest final prompt
+# seen is about 17,900 tokens. Ministral rows come from a vLLM capped at 16,384 (exact on the hf route only
+# below it), so no row reaches the llama-4 query scale's start; Halo's chunked scorer would apply it anyway.
+max_prompt_length: 20480
+max_completion_length: 1024
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 32    # 32 completion rows per optimizer step on one GPU
+gradient_checkpointing: true       # recipe
+gradient_checkpointing_kwargs:
+  use_reentrant: false             # recipe
+num_train_epochs: 1.0
+max_steps: 600                     # checkpoints at 150, 300, 450, 600
+learning_rate: 1.0e-05
+weight_decay: 0.0
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 42
+
+# --- LoRA: language model only (a name list would also adapt the Pixtral tower) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/v8-ministral3-8b
+save_strategy: steps
+save_steps: 150                    # no save_total_limit: every checkpoint is kept
+save_only_model: true
+
+# --- Eval and logging ---
+eval_strategy: "no"
+generate_eval_examples: false
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loader ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
